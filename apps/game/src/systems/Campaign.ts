@@ -1,0 +1,62 @@
+import type { GameState } from '@undertaken/shared';
+import type { EventBus } from '../core/EventBus';
+import type { GameSystem } from '../core/GameSystem';
+import { vehicleData } from '../vehicles/VehicleData';
+import { actionData, canSpend, dateLine, spend } from './Days';
+import { nightFor } from './NightGenerator';
+import type { Night } from './NightGenerator';
+
+/** The calendar and everything that hangs off it. Lives for the whole session. */
+export class Campaign implements GameSystem {
+  private bus!: EventBus;
+  private state!: GameState;
+  private unsubscribe: (() => void)[] = [];
+
+  init(state: GameState, bus: EventBus): void {
+    this.state = state;
+    this.bus = bus;
+    this.unsubscribe.push(
+      bus.on('time:spend', ({ action }) => this.pass(action)),
+      bus.on('night:ended', () => {
+        if (this.state.calendar.phase === 'night') this.pass('night');
+        this.state.flags = this.state.flags.filter((flag) => flag !== 'alarm_raised');
+        bus.emit('save:auto', {});
+      }),
+    );
+  }
+
+  get night(): Night {
+    const { nightSeed, calendar, robbed } = this.state;
+    return nightFor(nightSeed, calendar.day, robbed);
+  }
+
+  private pass(action: string): void {
+    const { state, bus } = this;
+    if (!canSpend(state, action)) return;
+    const { failure, madness } = spend(state, action);
+    if (madness) bus.emit('madness:adjust', { amount: madness });
+    const slept = actionData[action]!.rests;
+    this.charge();
+    bus.emit('time:changed', { slept });
+    bus.emit('campaign:changed', {});
+    if (failure) {
+      bus.emit('game:over', { reason: failure });
+      return;
+    }
+    if (slept) bus.emit('banner:show', { title: dateLine(state.calendar), line: 'Anselm wakes to fog at the window.' });
+    if (state.calendar.phase === 'night') bus.emit('save:auto', {});
+  }
+
+  /** The leads stay on while the hearse is home. */
+  private charge(): void {
+    const { hearse } = this.state;
+    if (hearse.at === 'home') hearse.charge = Math.min(1, hearse.charge + vehicleData.hearse.rechargePerPhase);
+  }
+
+  update(): void {}
+
+  dispose(): void {
+    this.unsubscribe.forEach((off) => off());
+    this.unsubscribe = [];
+  }
+}

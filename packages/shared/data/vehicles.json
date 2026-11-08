@@ -1,0 +1,42 @@
+{
+  "hearse": {
+    "topSpeed": 13,
+    "reverseSpeed": 4,
+    "acceleration": 4.2,
+    "braking": 12,
+    "drag": 1.4,
+    "turnRate": 1.5,
+    "turnFade": 0.55,
+    "grip": 4.5,
+    "chargePerMetre": 0.0009,
+    "flatSpeed": 3,
+    "rechargePerPhase": 0.4,
+    "hideSeconds": 3.5
+  },
+  "runabout": {
+    "topSpeed": 18,
+    "reverseSpeed": 5,
+    "acceleration": 6.5,
+    "braking": 11,
+    "drag": 1.2,
+    "turnRate": 1.75,
+    "turnFade": 0.6,
+    "grip": 3.6,
+    "chargePerMetre": 0,
+    "flatSpeed": 3,
+    "rechargePerPhase": 0,
+    "hideSeconds": 0,
+    "stallPerSecond": 0.012,
+    "stallSeconds": 2.2
+  },
+  "pursuit": {
+    "speed": 13.6,
+    "trailSeconds": 0.7,
+    "catchDistance": 4.5,
+    "catchSeconds": 2.4,
+    "catchBelowSpeed": 5,
+    "fadeSeconds": 7,
+    "sight": 34
+  },
+  "roadblock": { "chance": 0.4, "alwaysFromLevel": 2, "stopDistance": 9, "breakSpeed": 6 }
+}

@@ -1,0 +1,19 @@
+{
+  "location": "kovar_house",
+  "version": "0.4.0",
+  "sizeBytes": 4945772,
+  "assets": {
+    "models": [
+      "env_kovar_house.glb",
+      "prop_hearse.glb",
+      "prop_runabout.glb"
+    ],
+    "textures": [],
+    "audio": [
+      "amb_parlor"
+    ]
+  },
+  "shared": [
+    "chr_anselm.glb"
+  ]
+}

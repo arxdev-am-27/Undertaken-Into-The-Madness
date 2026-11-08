@@ -1,0 +1,17 @@
+{
+  "levels": [
+    { "id": "unnoticed", "name": "Unnoticed", "from": 0 },
+    { "id": "observed", "name": "Observed", "from": 15 },
+    { "id": "suspected", "name": "Suspected", "from": 30 },
+    { "id": "under_inquiry", "name": "Under Inquiry", "from": 50 },
+    { "id": "sought", "name": "Sought", "from": 70 },
+    { "id": "pursued", "name": "Pursued", "from": 90 }
+  ],
+  "raises": { "witness": 12, "alarm": 16, "kill": 18, "gunshot": 20, "evidence_found": 14, "ran_roadblock": 24, "failed_check": 26, "hearse_after_dark": 3, "harmed_constable": 22, "runabout": 4 },
+  "hoodShed": 0.6,
+  "decayPerDay": 7,
+  "discovery": { "chance": 0.45, "perLevel": 0.1 },
+  "arrest": { "level": 5, "evidence": 3 },
+  "watchedFrom": 2,
+  "searchPerLevel": 0.12
+}

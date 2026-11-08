@@ -1,0 +1,26 @@
+{
+  "states": [
+    { "id": "composed", "from": 0 },
+    { "id": "uneasy", "from": 25 },
+    { "id": "agitated", "from": 50 },
+    { "id": "unstable", "from": 75 },
+    { "id": "frenzy", "from": 100 }
+  ],
+  "gains": { "hurt": 1.5, "knockout": 2, "kill": 7, "execution": 12, "perverseExecution": 20, "grave": 3, "child": 14 },
+  "decayPerSecond": 0.25,
+  "calmAfterSeconds": 12,
+  "agitatedDamage": 1.15,
+  "frenzyDamage": 1.8,
+  "frenzySeconds": 12,
+  "crashTo": 60,
+  "perverseFloorRise": 5,
+  "impLines": [
+    "One more swing.",
+    "He would have done the same to you.",
+    "You have your father's hands. Use them.",
+    "Listen. He's still breathing.",
+    "Why stop now?",
+    "Nevermore."
+  ],
+  "falseAlerts": ["A constable's whistle?", "Someone at the gate?", "Was that a lantern?", "A tapping, as of someone gently rapping?"]
+}

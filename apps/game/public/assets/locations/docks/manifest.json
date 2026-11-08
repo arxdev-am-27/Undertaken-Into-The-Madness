@@ -1,0 +1,20 @@
+{
+  "location": "docks",
+  "version": "0.4.0",
+  "sizeBytes": 7093680,
+  "assets": {
+    "models": [
+      "env_docks.glb"
+    ],
+    "textures": [],
+    "audio": [
+      "amb_street"
+    ]
+  },
+  "shared": [
+    "chr_anselm.glb",
+    "chr_rival.glb",
+    "chr_bruiser.glb",
+    "prop_weapons.glb"
+  ]
+}

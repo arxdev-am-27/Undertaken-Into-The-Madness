@@ -1,0 +1,15 @@
+{
+  "where": ["ashcombe", "college_hill", "ashcombe_mansion"],
+  "scandal": [
+    { "standing": 0, "line": "" },
+    { "standing": -2, "title": "Grave dirt on your cuffs", "line": "Two men on the steps look at your boots, then at each other. Change at the attic wardrobe before you come up the Hill." },
+    { "standing": -7, "title": "Blood on your collar", "line": "A woman draws her son across the street. It will be all over the Hill by supper." }
+  ],
+  "suit": { "item": "good_suit", "standing": 1 },
+  "calls": [
+    { "id": "clara_first", "dialogue": "clara_first", "minStanding": 8, "standing": 4, "clara": 1 },
+    { "id": "clara_second", "dialogue": "clara_second", "minStanding": 14, "standing": 4, "clara": 1 },
+    { "id": "clara_third", "dialogue": "clara_third", "minStanding": 20, "standing": 5, "clara": 1 }
+  ],
+  "repeat": { "dialogue": "clara_again", "standing": 1 }
+}

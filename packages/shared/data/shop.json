@@ -1,0 +1,8 @@
+{
+  "saw": { "name": "Amputation saw", "price": 9, "line": "Second-hand, and honest about it. High damage, slow, and it won't block.", "once": true, "shelf": "errand" },
+  "tonic": { "name": "Nerve tonic", "price": 3, "line": "Bromide and bitter orange. Settles the mind a little.", "madness": -15, "shelf": "medical" },
+  "pepperbox": { "name": "Pepperbox pistol", "price": 18, "line": "Four barrels, one bad idea. Loud, and slow to reload.", "once": true, "shots": 4, "shelf": "gunsmith" },
+  "shells": { "name": "Box of caps and balls", "price": 2, "line": "Four more shots.", "shots": 4, "shelf": "gunsmith" },
+  "good_suit": { "name": "A proper suit", "price": 22, "line": "Dark wool, cut for you. People on the Hill will stop looking at your cuffs.", "once": true, "shelf": "tailor" },
+  "runabout": { "name": "Gasoline runabout", "price": 85, "line": "A repossessed two-seater. Fast, loud, temperamental, and nowhere to hide a body.", "once": true, "shelf": "auction", "after": "hale_met" }
+}

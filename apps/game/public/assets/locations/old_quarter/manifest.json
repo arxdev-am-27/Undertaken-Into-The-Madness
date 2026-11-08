@@ -1,0 +1,23 @@
+{
+  "location": "old_quarter",
+  "version": "0.4.0",
+  "sizeBytes": 9613420,
+  "assets": {
+    "models": [
+      "env_old_quarter.glb",
+      "prop_rider.glb",
+      "prop_carriage.glb",
+      "prop_runabout.glb",
+      "prop_hearse.glb"
+    ],
+    "textures": [],
+    "audio": [
+      "amb_street"
+    ]
+  },
+  "shared": [
+    "chr_anselm.glb",
+    "chr_townsman.glb",
+    "chr_student.glb"
+  ]
+}

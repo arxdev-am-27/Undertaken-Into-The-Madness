@@ -1,0 +1,420 @@
+{
+  "id": "pike_meet",
+  "title": "His Father's Saw",
+  "crowd": "courtyard",
+  "shots": [
+    {
+      "location": "college_hill",
+      "duration": 3.0,
+      "camera": {
+        "from": [
+          -35,
+          3.4,
+          2.5
+        ],
+        "to": [
+          -36.2,
+          3.1,
+          1.4
+        ],
+        "lookFrom": [
+          -44,
+          1.0,
+          -3.4
+        ],
+        "lookTo": [
+          -43.6,
+          1.0,
+          -3.2
+        ]
+      },
+      "actors": {
+        "student": {
+          "from": [
+            -44,
+            0.15,
+            -3.8
+          ],
+          "clip": "sit",
+          "faces": [
+            -44,
+            0
+          ]
+        }
+      },
+      "lines": [],
+      "card": {
+        "title": "The Green",
+        "subtitle": "Ashcombe College"
+      },
+      "fadeIn": 0.8
+    },
+    {
+      "location": "college_hill",
+      "duration": 11.9,
+      "camera": {
+        "from": [
+          -35,
+          3.4,
+          2.5
+        ],
+        "to": [
+          -36.2,
+          3.1,
+          1.4
+        ],
+        "lookFrom": [
+          -44,
+          1.0,
+          -3.4
+        ],
+        "lookTo": [
+          -43.6,
+          1.0,
+          -3.2
+        ]
+      },
+      "actors": {
+        "student": {
+          "from": [
+            -44,
+            0.15,
+            -3.8
+          ],
+          "clip": "sit",
+          "faces": [
+            -44,
+            0
+          ]
+        },
+        "anselm": {
+          "from": [
+            -37.5,
+            0.15,
+            -2.0
+          ],
+          "to": [
+            -42.9,
+            0.15,
+            -2.4
+          ],
+          "clip": "walk",
+          "then": "idle",
+          "moveEnd": 5.0,
+          "faces": [
+            -44,
+            -3.3
+          ]
+        }
+      },
+      "lines": [
+        {
+          "at": 0.5,
+          "until": 11.3,
+          "text": "A student sat on the bench by the path with his head in his hands, the way men sit after their first morning in the theatre."
+        }
+      ],
+      "fadeIn": 0
+    },
+    {
+      "location": "college_hill",
+      "duration": 6.9,
+      "camera": {
+        "from": [
+          -41.2,
+          1.7,
+          -4.6
+        ],
+        "to": [
+          -41.4,
+          1.7,
+          -4.4
+        ],
+        "lookFrom": [
+          -43.45,
+          1.45,
+          -2.85
+        ],
+        "lookTo": [
+          -43.45,
+          1.45,
+          -2.85
+        ]
+      },
+      "actors": {
+        "student": {
+          "from": [
+            -44,
+            0.15,
+            -3.3
+          ],
+          "clip": "worried",
+          "faces": [
+            -42.9,
+            -2.4
+          ]
+        },
+        "anselm": {
+          "from": [
+            -42.9,
+            0.15,
+            -2.4
+          ],
+          "clip": "idle",
+          "faces": [
+            -44,
+            -3.3
+          ]
+        }
+      },
+      "lines": [
+        {
+          "at": 0.5,
+          "until": 6.3,
+          "text": "You're the new man. Kovary. You didn't faint this morning. I did. Twice.",
+          "speaker": "EDMUND PIKE"
+        }
+      ]
+    },
+    {
+      "location": "college_hill",
+      "duration": 10.36,
+      "camera": {
+        "from": [
+          -42.5,
+          1.78,
+          -2.0
+        ],
+        "to": [
+          -42.6,
+          1.76,
+          -2.15
+        ],
+        "lookFrom": [
+          -44,
+          1.65,
+          -3.3
+        ],
+        "lookTo": [
+          -44,
+          1.65,
+          -3.3
+        ]
+      },
+      "actors": {
+        "student": {
+          "from": [
+            -44,
+            0.15,
+            -3.3
+          ],
+          "clip": "talk",
+          "faces": [
+            -42.9,
+            -2.4
+          ]
+        },
+        "anselm": {
+          "from": [
+            -42.9,
+            0.15,
+            -2.4
+          ],
+          "clip": "idle",
+          "faces": [
+            -44,
+            -3.3
+          ]
+        }
+      },
+      "lines": [
+        {
+          "at": 0.5,
+          "until": 9.76,
+          "text": "Edmund Pike. My father is a surgeon in Hartford, and his father before him. I am a great disappointment to them both.",
+          "speaker": "EDMUND PIKE"
+        }
+      ]
+    },
+    {
+      "location": "college_hill",
+      "duration": 5.36,
+      "camera": {
+        "from": [
+          -43.7,
+          1.75,
+          -3.1
+        ],
+        "to": [
+          -43.6,
+          1.75,
+          -3.0
+        ],
+        "lookFrom": [
+          -42.9,
+          1.65,
+          -2.4
+        ],
+        "lookTo": [
+          -42.9,
+          1.65,
+          -2.4
+        ]
+      },
+      "actors": {
+        "student": {
+          "from": [
+            -44,
+            0.15,
+            -3.3
+          ],
+          "clip": "worried",
+          "faces": [
+            -42.9,
+            -2.4
+          ]
+        },
+        "anselm": {
+          "from": [
+            -42.9,
+            0.15,
+            -2.4
+          ],
+          "clip": "idle",
+          "faces": [
+            -44,
+            -3.3
+          ]
+        }
+      },
+      "lines": [
+        {
+          "at": 0.5,
+          "until": 4.76,
+          "text": "He looked at my hands the way Wren had."
+        }
+      ]
+    },
+    {
+      "location": "college_hill",
+      "duration": 9.59,
+      "camera": {
+        "from": [
+          -42.4,
+          1.8,
+          -1.9
+        ],
+        "to": [
+          -42.6,
+          1.78,
+          -2.1
+        ],
+        "lookFrom": [
+          -44,
+          1.65,
+          -3.3
+        ],
+        "lookTo": [
+          -44,
+          1.65,
+          -3.3
+        ]
+      },
+      "actors": {
+        "student": {
+          "from": [
+            -44,
+            0.15,
+            -3.3
+          ],
+          "clip": "talk",
+          "faces": [
+            -42.9,
+            -2.4
+          ]
+        },
+        "anselm": {
+          "from": [
+            -42.9,
+            0.15,
+            -2.4
+          ],
+          "clip": "idle",
+          "faces": [
+            -44,
+            -3.3
+          ]
+        }
+      },
+      "lines": [
+        {
+          "at": 0.5,
+          "until": 8.99,
+          "text": "I pawned his instruments to pay the bursar. The whole case, at Marsh's on Merchants Row. He visits on Sunday.",
+          "speaker": "EDMUND PIKE"
+        }
+      ]
+    },
+    {
+      "location": "college_hill",
+      "duration": 10.36,
+      "camera": {
+        "from": [
+          -45.6,
+          1.7,
+          -1.0
+        ],
+        "to": [
+          -45.4,
+          1.7,
+          -1.2
+        ],
+        "lookFrom": [
+          -43.4,
+          1.3,
+          -2.9
+        ],
+        "lookTo": [
+          -43.4,
+          1.3,
+          -2.9
+        ]
+      },
+      "actors": {
+        "student": {
+          "from": [
+            -44,
+            0.15,
+            -3.3
+          ],
+          "clip": "worried",
+          "faces": [
+            -42.9,
+            -2.4
+          ]
+        },
+        "anselm": {
+          "from": [
+            -42.9,
+            0.15,
+            -2.4
+          ],
+          "clip": "idle",
+          "faces": [
+            -44,
+            -3.3
+          ]
+        }
+      },
+      "lines": [
+        {
+          "at": 0.5,
+          "until": 9.76,
+          "text": "Get it back for me and you can keep the saw. I can't bear to touch it. Two dollars on the ticket.",
+          "speaker": "EDMUND PIKE"
+        }
+      ],
+      "fadeOut": 1.0
+    }
+  ]
+}

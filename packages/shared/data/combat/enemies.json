@@ -1,0 +1,6 @@
+{
+  "watchman": { "name": "Cemetery watchman", "health": 80, "poise": 60, "weapon": "club", "walkSpeed": 1.5, "runSpeed": 3.9, "sight": 13, "heavyChance": 0.3, "morale": { "breakAt": 0.3, "response": "alarm" } },
+  "constable": { "name": "Constable", "health": 100, "poise": 75, "weapon": "club", "walkSpeed": 1.6, "runSpeed": 4.4, "sight": 15, "heavyChance": 0.35, "morale": { "breakAt": 0.15, "response": "alarm" } },
+  "rival": { "name": "Rival resurrectionist", "health": 60, "poise": 50, "weapon": "pick", "walkSpeed": 1.7, "runSpeed": 4.3, "sight": 13, "heavyChance": 0.2, "morale": { "breakAt": 0.25, "response": "flee", "fleesWithPartner": true } },
+  "bruiser": { "name": "Moll's bruiser", "health": 130, "poise": 90, "weapon": "hammer", "walkSpeed": 1.5, "runSpeed": 3.8, "sight": 12, "heavyChance": 0.5, "morale": { "breakAt": 0.15, "response": "flee" } }
+}

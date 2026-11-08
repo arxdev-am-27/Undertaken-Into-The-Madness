@@ -1,0 +1,20 @@
+{
+  "location": "ashcombe",
+  "version": "0.4.0",
+  "sizeBytes": 8615632,
+  "assets": {
+    "models": [
+      "env_ashcombe.glb"
+    ],
+    "textures": [],
+    "audio": [
+      "amb_parlor"
+    ]
+  },
+  "shared": [
+    "chr_anselm.glb",
+    "chr_wren.glb",
+    "chr_townsman.glb",
+    "chr_student.glb"
+  ]
+}

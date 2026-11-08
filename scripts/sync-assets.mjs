@@ -1,0 +1,48 @@
+// Copies exported art into the game and writes each location's manifest, so manifests can't drift by hand.
+import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const exportsDir = join(root, 'art/exports');
+const assetsDir = join(root, 'apps/game/public/assets');
+const { version } = JSON.parse(await import('node:fs').then((fs) => fs.readFileSync(join(root, 'apps/game/package.json'), 'utf8')));
+
+const locations = {
+  test_street: { models: [], textures: [], audio: ['amb_street'], shared: [] },
+  old_quarter: { models: ['env_old_quarter.glb', 'prop_rider.glb', 'prop_carriage.glb', 'prop_runabout.glb', 'prop_hearse.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_townsman.glb', 'chr_student.glb'] },
+  kovar_parlor: { models: ['env_kovar_parlor.glb'], textures: [], audio: ['amb_parlor'], shared: ['chr_anselm.glb', 'chr_tobias.glb', 'chr_hale.glb', 'chr_prosper.glb'] },
+  kovar_house: { models: ['env_kovar_house.glb', 'prop_hearse.glb', 'prop_runabout.glb'], textures: [], audio: ['amb_parlor'], shared: ['chr_anselm.glb'] },
+  ashcombe: { models: ['env_ashcombe.glb'], textures: [], audio: ['amb_parlor'], shared: ['chr_anselm.glb', 'chr_wren.glb', 'chr_townsman.glb', 'chr_student.glb'] },
+  college_hill: { models: ['env_college_hill.glb', 'prop_rider.glb', 'prop_carriage.glb', 'prop_runabout.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_townsman.glb', 'chr_student.glb'] },
+  ashcombe_mansion: { models: ['env_ashcombe_mansion.glb'], textures: [], audio: ['amb_parlor'], shared: ['chr_anselm.glb', 'chr_clara.glb'] },
+  merchants_row: { models: ['env_merchants_row.glb', 'prop_rider.glb', 'prop_carriage.glb', 'prop_runabout.glb', 'prop_van.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_townsman.glb', 'chr_student.glb'] },
+  docks: { models: ['env_docks.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_rival.glb', 'chr_bruiser.glb', 'prop_weapons.glb'] },
+  moll_warehouse: { models: ['env_moll_warehouse.glb'], textures: [], audio: ['amb_parlor'], shared: ['chr_anselm.glb', 'chr_moll.glb', 'chr_bruiser.glb'] },
+  city_roads: { models: ['env_city_roads.glb', 'prop_hearse.glb', 'prop_runabout.glb', 'prop_mounted.glb', 'prop_rider.glb', 'prop_carriage.glb'], textures: [], audio: ['amb_street'], shared: ['chr_constable.glb', 'chr_townsman.glb', 'chr_student.glb'] },
+  st_ambrose: { models: ['env_st_ambrose.glb'], textures: [], audio: ['amb_churchyard'], shared: ['chr_anselm.glb', 'chr_watchman.glb', 'chr_constable.glb', 'chr_rival.glb', 'chr_bruiser.glb', 'prop_grave.glb', 'prop_weapons.glb'] },
+};
+
+mkdirSync(join(assetsDir, 'models'), { recursive: true });
+mkdirSync(join(assetsDir, 'textures'), { recursive: true });
+
+function publish(file, folder) {
+  const source = join(exportsDir, file);
+  if (!existsSync(source)) throw new Error(`Missing export: ${file}`);
+  const target = join(assetsDir, folder, file);
+  copyFileSync(source, target);
+  return statSync(target).size;
+}
+
+for (const [location, { models, textures, audio, shared }] of Object.entries(locations)) {
+  if (location === 'kovar_parlor' && !existsSync(join(exportsDir, models[0]))) continue;
+  let sizeBytes = 0;
+  for (const file of [...models, ...shared]) sizeBytes += publish(file, 'models');
+  for (const file of textures) sizeBytes += publish(file, 'textures');
+  for (const name of audio) if (!existsSync(join(assetsDir, 'audio', `${name}.ogg`))) throw new Error(`Missing sound: ${name} (run pnpm audio)`);
+  const dir = join(assetsDir, 'locations', location);
+  mkdirSync(dir, { recursive: true });
+  const manifest = { location, version, sizeBytes, assets: { models, textures, audio }, shared };
+  writeFileSync(join(dir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+  console.log(`${location}: ${(sizeBytes / 1048576).toFixed(1)} MB`);
+}

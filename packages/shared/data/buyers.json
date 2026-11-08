@@ -1,0 +1,60 @@
+{
+  "wren": {
+    "name": "Dr. Silas Wren",
+    "base": {
+      "whole": 36,
+      "parts": 15,
+      "head": 11
+    },
+    "minFreshness": 0.4,
+    "traits": {
+      "unmarked": 1.25,
+      "young": 1.1,
+      "strong": 1.1,
+      "wasted lungs": 0.8,
+      "living": 2.0
+    },
+    "phases": [
+      "morning",
+      "afternoon",
+      "evening"
+    ]
+  },
+  "moll": {
+    "name": "Moll's fence",
+    "base": {
+      "whole": 14,
+      "parts": 18,
+      "head": 15
+    },
+    "minFreshness": 0.05,
+    "traits": {
+      "strong": 1.2,
+      "young": 1.1
+    },
+    "phases": [
+      "morning",
+      "afternoon",
+      "evening"
+    ]
+  },
+  "masque": {
+    "name": "Mr. Prosper",
+    "base": {
+      "whole": 70,
+      "parts": 0,
+      "head": 0
+    },
+    "minFreshness": 0.6,
+    "traits": {
+      "young": 1.2,
+      "strong": 1.1
+    },
+    "requires": [
+      "unmarked"
+    ],
+    "phases": [
+      "evening"
+    ]
+  }
+}

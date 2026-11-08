@@ -1,0 +1,24 @@
+{
+  "open": 2,
+  "costs": [1, 2, 3, 4],
+  "tracks": {
+    "body": [
+      { "name": "Deep Breath", "line": "More stamina.", "stamina": 18 },
+      { "name": "Second Wind", "line": "Stamina comes back faster.", "regen": 1.25 },
+      { "name": "Quick Feet", "line": "A longer dodge window." },
+      { "name": "Thick Skin", "line": "More health." }
+    ],
+    "steel": [
+      { "name": "Steady Guard", "line": "A wider parry window.", "parryWindow": 1.35 },
+      { "name": "Recover", "line": "Heavy swings end sooner.", "heavyRecovery": 0.8 },
+      { "name": "Weight of It", "line": "Bigger stagger." },
+      { "name": "The Trade", "line": "A finisher for each weapon." }
+    ],
+    "mind": [
+      { "name": "Cold Eye", "line": "Madness gathers more slowly.", "madnessGain": 0.8 },
+      { "name": "Stubborn", "line": "A longer Resolve window.", "resolveWindow": 1.35 },
+      { "name": "Surgeon's Hand", "line": "Steadier aim." },
+      { "name": "Field Dressing", "line": "Better wound treatment." }
+    ]
+  }
+}
