@@ -1,0 +1,13 @@
+{
+  "startDate": "1898-10-03",
+  "startMoney": 7,
+  "startGrades": 60,
+  "lectureMissed": 3,
+  "sleeplessMadness": 6,
+  "freshnessLossPerPhase": 0.035,
+  "terms": [
+    { "name": "Michaelmas", "tuition": 40, "dueDay": 6, "passingGrades": 40 },
+    { "name": "Lent", "tuition": 70, "dueDay": 34, "passingGrades": 45, "examFrom": 30 },
+    { "name": "Trinity", "tuition": 90, "dueDay": 62, "passingGrades": 50 }
+  ]
+}

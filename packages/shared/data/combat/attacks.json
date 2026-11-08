@@ -1,0 +1,134 @@
+{
+  "shovel_light": {
+    "windupMs": 300,
+    "activeStartMs": 300,
+    "activeEndMs": 430,
+    "recoveryMs": 800,
+    "shape": "arc",
+    "range": 2.1,
+    "arcDegrees": 110,
+    "damage": 14,
+    "stagger": 22
+  },
+  "shovel_heavy": {
+    "windupMs": 720,
+    "activeStartMs": 720,
+    "activeEndMs": 870,
+    "recoveryMs": 1350,
+    "shape": "arc",
+    "range": 2.4,
+    "arcDegrees": 80,
+    "damage": 28,
+    "stagger": 60
+  },
+  "saw_light": {
+    "windupMs": 340,
+    "activeStartMs": 340,
+    "activeEndMs": 470,
+    "recoveryMs": 900,
+    "shape": "arc",
+    "range": 1.7,
+    "arcDegrees": 95,
+    "damage": 22,
+    "stagger": 14
+  },
+  "saw_heavy": {
+    "windupMs": 820,
+    "activeStartMs": 820,
+    "activeEndMs": 960,
+    "recoveryMs": 1500,
+    "shape": "arc",
+    "range": 1.8,
+    "arcDegrees": 70,
+    "damage": 44,
+    "stagger": 34
+  },
+  "pepperbox_light": {
+    "windupMs": 120,
+    "activeStartMs": 120,
+    "activeEndMs": 200,
+    "recoveryMs": 1000,
+    "shape": "arc",
+    "range": 14,
+    "arcDegrees": 26,
+    "damage": 42,
+    "stagger": 70
+  },
+  "pepperbox_heavy": {
+    "windupMs": 300,
+    "activeStartMs": 300,
+    "activeEndMs": 420,
+    "recoveryMs": 800,
+    "shape": "arc",
+    "range": 1.7,
+    "arcDegrees": 90,
+    "damage": 8,
+    "stagger": 30
+  },
+  "club_light": {
+    "windupMs": 650,
+    "activeStartMs": 650,
+    "activeEndMs": 790,
+    "recoveryMs": 1200,
+    "shape": "arc",
+    "range": 2.0,
+    "arcDegrees": 85,
+    "damage": 13,
+    "stagger": 30
+  },
+  "club_heavy": {
+    "windupMs": 1100,
+    "activeStartMs": 1100,
+    "activeEndMs": 1250,
+    "recoveryMs": 1800,
+    "shape": "arc",
+    "range": 2.2,
+    "arcDegrees": 75,
+    "damage": 24,
+    "stagger": 75
+  },
+  "pick_light": {
+    "windupMs": 520,
+    "activeStartMs": 520,
+    "activeEndMs": 640,
+    "recoveryMs": 1000,
+    "shape": "arc",
+    "range": 1.9,
+    "arcDegrees": 80,
+    "damage": 11,
+    "stagger": 20
+  },
+  "pick_heavy": {
+    "windupMs": 950,
+    "activeStartMs": 950,
+    "activeEndMs": 1090,
+    "recoveryMs": 1600,
+    "shape": "arc",
+    "range": 2.1,
+    "arcDegrees": 70,
+    "damage": 20,
+    "stagger": 55
+  },
+  "hammer_light": {
+    "windupMs": 520,
+    "activeStartMs": 520,
+    "activeEndMs": 640,
+    "recoveryMs": 1120,
+    "shape": "arc",
+    "range": 1.9,
+    "arcDegrees": 80,
+    "damage": 14,
+    "stagger": 20
+  },
+  "hammer_heavy": {
+    "windupMs": 950,
+    "activeStartMs": 950,
+    "activeEndMs": 1090,
+    "recoveryMs": 1750,
+    "shape": "arc",
+    "range": 2.1,
+    "arcDegrees": 70,
+    "damage": 26,
+    "stagger": 55
+  }
+}

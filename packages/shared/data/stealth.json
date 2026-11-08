@@ -1,0 +1,14 @@
+{
+  "digSeconds": 14,
+  "fillSeconds": 7,
+  "digCycleSeconds": 1.8,
+  "carrySpeed": 0.62,
+  "crouchSpeed": 0.5,
+  "noise": { "crouch": 1.5, "walk": 5, "run": 11, "dodge": 7, "dig": 12, "fill": 8, "fight": 15, "sackDrop": 6, "gunshot": 36 },
+  "sight": { "coneDegrees": 120, "lanternOpen": 1, "lanternShut": 0.55, "crouched": 0.65, "running": 1.15, "agitated": 1.25 },
+  "awareness": { "gainPerSecond": 1.1, "lossPerSecond": 0.3, "investigateAt": 0.4 },
+  "hood": { "sight": 0.85, "sprintDrain": 0.7 },
+  "searchSeconds": 4,
+  "loseSightSeconds": 6,
+  "patrolPauseSeconds": 2.5
+}

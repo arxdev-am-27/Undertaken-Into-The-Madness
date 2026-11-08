@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Undertaken</string>
+    <string name="title_activity_main">Undertaken</string>
+    <string name="package_name">com.arxtek.undertaken</string>
+    <string name="custom_url_scheme">com.arxtek.undertaken</string>
+</resources>

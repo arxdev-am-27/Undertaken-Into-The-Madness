@@ -1,0 +1,94 @@
+{
+  "lecture": {
+    "label": "Attend the lecture",
+    "phases": 1,
+    "only": [
+      "morning",
+      "afternoon"
+    ],
+    "grades": 4,
+    "attends": true
+  },
+  "exam": {
+    "label": "Sit the exam",
+    "phases": 1,
+    "only": [
+      "morning",
+      "afternoon"
+    ],
+    "attends": true
+  },
+  "study": {
+    "label": "Study at the desk",
+    "phases": 1,
+    "only": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "grades": 2,
+    "prepares": true
+  },
+  "preserve": {
+    "label": "Embalm a specimen",
+    "phases": 1,
+    "only": [
+      "morning",
+      "afternoon",
+      "evening"
+    ]
+  },
+  "shop": {
+    "label": "Go to Merchant's Row",
+    "phases": 1,
+    "only": [
+      "morning",
+      "afternoon"
+    ]
+  },
+  "call": {
+    "label": "Pay a call",
+    "phases": 1,
+    "only": [
+      "morning",
+      "afternoon",
+      "evening"
+    ]
+  },
+  "social": {
+    "label": "Sit with Tobias",
+    "phases": 1,
+    "only": [
+      "evening"
+    ],
+    "madness": -6
+  },
+  "night": {
+    "label": "The night's work",
+    "phases": 1,
+    "only": [
+      "night"
+    ],
+    "insight": 1,
+    "tires": true
+  },
+  "sleep": {
+    "label": "Sleep until morning",
+    "toMorning": true,
+    "madness": -22,
+    "rests": true
+  },
+  "sleep_in": {
+    "label": "Sleep off the night",
+    "phases": 1,
+    "only": [
+      "morning"
+    ],
+    "madness": -14,
+    "rests": true
+  },
+  "job": {
+    "label": "See the job through",
+    "phases": 1
+  }
+}

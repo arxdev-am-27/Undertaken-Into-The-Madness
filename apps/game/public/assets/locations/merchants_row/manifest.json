@@ -1,0 +1,23 @@
+{
+  "location": "merchants_row",
+  "version": "0.4.0",
+  "sizeBytes": 10326204,
+  "assets": {
+    "models": [
+      "env_merchants_row.glb",
+      "prop_rider.glb",
+      "prop_carriage.glb",
+      "prop_runabout.glb",
+      "prop_van.glb"
+    ],
+    "textures": [],
+    "audio": [
+      "amb_street"
+    ]
+  },
+  "shared": [
+    "chr_anselm.glb",
+    "chr_townsman.glb",
+    "chr_student.glb"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "shovel": { "name": "Grave shovel", "canBlock": true, "lightCost": 12, "heavyCost": 25, "blockCost": 11 },
+  "saw": { "name": "Amputation saw", "canBlock": false, "lightCost": 14, "heavyCost": 28, "blockCost": 0 },
+  "pepperbox": { "name": "Pepperbox pistol", "canBlock": false, "lightCost": 0, "heavyCost": 8, "blockCost": 0 },
+  "club": { "name": "Watchman's club", "canBlock": false, "lightCost": 0, "heavyCost": 0, "blockCost": 0 },
+  "hammer": { "name": "Dock hammer", "canBlock": false, "lightCost": 0, "heavyCost": 0, "blockCost": 0 },
+  "pick": { "name": "Grave pick", "canBlock": false, "lightCost": 0, "heavyCost": 0, "blockCost": 0 }
+}

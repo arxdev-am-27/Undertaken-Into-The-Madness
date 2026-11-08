@@ -1,0 +1,18 @@
+{
+  "location": "ashcombe_mansion",
+  "version": "0.4.0",
+  "sizeBytes": 4012004,
+  "assets": {
+    "models": [
+      "env_ashcombe_mansion.glb"
+    ],
+    "textures": [],
+    "audio": [
+      "amb_parlor"
+    ]
+  },
+  "shared": [
+    "chr_anselm.glb",
+    "chr_clara.glb"
+  ]
+}

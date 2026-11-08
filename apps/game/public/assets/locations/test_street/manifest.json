@@ -1,0 +1,13 @@
+{
+  "location": "test_street",
+  "version": "0.4.0",
+  "sizeBytes": 0,
+  "assets": {
+    "models": [],
+    "textures": [],
+    "audio": [
+      "amb_street"
+    ]
+  },
+  "shared": []
+}

@@ -1,0 +1,1101 @@
+{
+  "demonstration": {
+    "start": "a",
+    "wary": "He looks at the hood until you take the hint. Nobody here wears one indoors.",
+    "nodes": {
+      "a": {
+        "text": "Under the sheet on the table was a man no one in the room had known.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "DR. WREN",
+        "text": "Gentlemen. A sailor, drowned on Tuesday. He will not complain of your hands, so I expect you to learn from them. The new man. Kovary. Come down.",
+        "next": "c"
+      },
+      "c": {
+        "text": "I went down. Sixty men watched the foreigner walk to the table.",
+        "next": "d"
+      },
+      "d": {
+        "speaker": "DR. WREN",
+        "text": "The arm. Which nerve runs behind the medial epicondyle?",
+        "choices": [
+          {
+            "text": "The ulnar nerve.",
+            "next": "right1",
+            "grades": 3
+          },
+          {
+            "text": "The radial nerve.",
+            "next": "wrong1"
+          },
+          {
+            "text": "The median, I think.",
+            "next": "wrong1"
+          }
+        ]
+      },
+      "right1": {
+        "speaker": "DR. WREN",
+        "text": "Vesz teaches something, then. The wrist. Open it, without touching the artery.",
+        "next": "e"
+      },
+      "wrong1": {
+        "speaker": "DR. WREN",
+        "text": "The ulnar. Every child who has struck his elbow knows it. The wrist, then. Open it, without touching the artery.",
+        "next": "e"
+      },
+      "e": {
+        "text": "The scalpel was poor. My hands were not. They have never been anything but steady, and I have never been able to say why.",
+        "choices": [
+          {
+            "text": "Work slowly, and show him the flexor tendons one by one.",
+            "next": "slow",
+            "grades": 3
+          },
+          {
+            "text": "Cut quickly and cleanly, the way your father did.",
+            "next": "quick",
+            "grades": 2,
+            "set": [
+              "father_hands"
+            ]
+          }
+        ]
+      },
+      "slow": {
+        "speaker": "DR. WREN",
+        "text": "Correct, and dull. It will do.",
+        "next": "f"
+      },
+      "quick": {
+        "speaker": "DR. WREN",
+        "text": "Where did you learn that cut?",
+        "next": "quick2"
+      },
+      "quick2": {
+        "speaker": "ANSELM",
+        "text": "From my father, sir.",
+        "next": "f"
+      },
+      "f": {
+        "text": "He read the name from the class list. Then he looked up at me, and for a moment longer than the name required, he went on looking.",
+        "next": "g"
+      },
+      "g": {
+        "speaker": "DR. WREN",
+        "text": "Kovary. Yes. We are short of material this term, gentlemen. Share what we have. That will be all.",
+        "end": true
+      }
+    }
+  },
+  "tuition_notice": {
+    "start": "a",
+    "wary": "The clerk's pen stops. \"The hood, sir, if you please.\"",
+    "nodes": {
+      "a": {
+        "speaker": "CLERK",
+        "text": "Kovary, A. Michaelmas fees, forty dollars. There is no allowance on record, and the College extends no credit to foreign students.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "ANSELM",
+        "text": "My father was an Ashcombe man.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "CLERK",
+        "text": "Then he will have paid his fees. Saturday, Mr. Kovary. Saturday, or your name comes off the rolls.",
+        "end": true
+      }
+    }
+  },
+  "wren_offer": {
+    "start": "a",
+    "wary": "He doesn't look up from his papers. \"Take that off in my office. I don't speak to shapes.\"",
+    "nodes": {
+      "a": {
+        "text": "A skeleton on a stand, a gold beetle under glass, and a fire too small for the room. He did not ask me to sit.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "DR. WREN",
+        "text": "The clerk tells me you cannot pay. I told you we are short of material. Each body I obtain lawfully, I obtain from the almshouse, and the almshouse has begun to want a fee.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "DR. WREN",
+        "text": "Your uncle hears of a death before the Chronicle does. He has a hearse no constable would stop, and a room with a drain in it. I pay thirty dollars for a fresh subject, at my back door, with no questions in either direction.",
+        "next": "d"
+      },
+      "d": {
+        "text": "It took me a moment to understand him. I think that was what he wanted to see.",
+        "choices": [
+          {
+            "text": "\"You are asking me to rob a grave.\"",
+            "next": "e"
+          },
+          {
+            "text": "Say nothing. Wait for him to say it plainly.",
+            "next": "e2"
+          }
+        ]
+      },
+      "e": {
+        "speaker": "DR. WREN",
+        "text": "I am asking nothing. I am describing a market.",
+        "next": "f"
+      },
+      "e2": {
+        "speaker": "DR. WREN",
+        "text": "Good. You don't fill a silence. That is rarer than steady hands.",
+        "next": "f"
+      },
+      "f": {
+        "speaker": "DR. WREN",
+        "text": "You have until Saturday. Well, Mr. Kovary?",
+        "choices": [
+          {
+            "text": "\"I will think on it.\" (Accept, without saying so.)",
+            "next": "yes",
+            "set": [
+              "accepted_wren"
+            ]
+          },
+          {
+            "text": "\"I am a Kovary. I do not dig up the dead.\"",
+            "next": "no",
+            "set": [
+              "refused_wren"
+            ]
+          }
+        ]
+      },
+      "yes": {
+        "speaker": "DR. WREN",
+        "text": "Do. Fresh, mind. And never by the front door.",
+        "end": true
+      },
+      "no": {
+        "speaker": "DR. WREN",
+        "text": "No. Of course not. Good day, Mr. Kovary. Do mind the Saturday.",
+        "next": "no2"
+      },
+      "no2": {
+        "text": "He smiled at his papers as I left. I did not understand that until much later.",
+        "end": true
+      }
+    }
+  },
+  "tobias_pushes": {
+    "start": [
+      {
+        "if": "refused_wren",
+        "node": "refused"
+      },
+      {
+        "node": "accepted"
+      }
+    ],
+    "wary": "Tobias flinches at the hood, then laughs too loudly. \"Good God, boy, take that off. You look like, well. Take it off.\"",
+    "nodes": {
+      "refused": {
+        "speaker": "ANSELM",
+        "text": "A man at the college has offered me money to rob graves. I refused him.",
+        "next": "r2"
+      },
+      "r2": {
+        "speaker": "TOBIAS",
+        "text": "Did you? Good. Good boy. And on Saturday, what will you tell the bursar?",
+        "next": "c"
+      },
+      "accepted": {
+        "speaker": "ANSELM",
+        "text": "A man at the college wants bodies. He knew about your hearse. He knew about the notices.",
+        "next": "a2"
+      },
+      "a2": {
+        "speaker": "TOBIAS",
+        "text": "Wren. Yes. He would.",
+        "next": "c"
+      },
+      "c": {
+        "text": "He did not ask which man. He did not ask what kind of bodies. I noted it.",
+        "next": "d"
+      },
+      "d": {
+        "speaker": "TOBIAS",
+        "text": "Listen. The hearse goes quietly and no one stops a hearse. The shovel is in the carriage house. There is a lantern with a shutter on it.",
+        "next": "e"
+      },
+      "e": {
+        "speaker": "ANSELM",
+        "text": "A shutter.",
+        "next": "f"
+      },
+      "f": {
+        "speaker": "TOBIAS",
+        "text": "For the wind. And here. The cellar key. You will want somewhere cold.",
+        "next": "g"
+      },
+      "g": {
+        "speaker": "ANSELM",
+        "text": "You told me the stairs were rotten.",
+        "next": "h"
+      },
+      "h": {
+        "speaker": "TOBIAS",
+        "text": "They are sound enough, if you keep to the shelves and don't go poking at the far wall. The notices are on my desk. They come to me first. They always have.",
+        "end": true
+      }
+    }
+  },
+  "imp_first": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "text": "It was done. My hands had stopped being steady somewhere on the way, and they had started again by the time I set the sack down. That was the part I did not care for.",
+        "next": "b"
+      },
+      "b": {
+        "text": "There was no one near me. I want that written down. There was no one, and someone laughed, very quietly, with my mouth.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "THE IMP",
+        "text": "Well. That wasn't so hard.",
+        "next": "d"
+      },
+      "d": {
+        "text": "I looked for him. I looked in the dark and in the glass of the lantern. In the glass I found a pale young man, grinning, who was not grinning when I touched my face.",
+        "choices": [
+          {
+            "text": "\"Who is there?\"",
+            "next": "e"
+          },
+          {
+            "text": "Say nothing. Shut the lamp.",
+            "next": "f"
+          }
+        ]
+      },
+      "e": {
+        "speaker": "THE IMP",
+        "text": "You'd like that, wouldn't you. Someone else.",
+        "end": true
+      },
+      "f": {
+        "speaker": "THE IMP",
+        "text": "Good. Keep your head down. You'll want to tell someone, soon. I'll remind you.",
+        "end": true
+      }
+    }
+  },
+  "hale_first": {
+    "start": "a",
+    "wary": "He looks at the hood a long moment, then writes something down before he says a word.",
+    "nodes": {
+      "a": {
+        "text": "A brown leather case on Tobias's desk, set down with care on the bills. The man who owned it wore a plain dark coat, and he was reading the Final Notices without touching them.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "HALE",
+        "text": "Inspector Hale. You'd be the nephew. Sorry for your loss, Mr. Kovary. I read about the Aurelia. Terrible thing, the fog.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "HALE",
+        "text": "I'm calling on the undertakers, and the churchyards. There's a mound at St. Ambrose that was opened and shut. Or it may be a sexton's bad back. Were you out last night, sir?",
+        "choices": [
+          {
+            "text": "\"I was studying. The term is hard on a foreign student.\"",
+            "check": {
+              "chance": 0.8,
+              "pass": "calm",
+              "fail": "doubt"
+            }
+          },
+          {
+            "text": "\"Out on an errand for my uncle. A late collection, in the hearse.\"",
+            "check": {
+              "chance": 0.6,
+              "pass": "plausible",
+              "fail": "doubt"
+            }
+          },
+          {
+            "text": "\"Am I accused of something, Inspector?\"",
+            "next": "proud",
+            "suspicion": "witness"
+          }
+        ]
+      },
+      "calm": {
+        "speaker": "HALE",
+        "text": "I'm sure it is. My sister's boy read law. It took him the same way, all hours. Thank you, sir.",
+        "next": "end"
+      },
+      "plausible": {
+        "speaker": "HALE",
+        "text": "At that hour? Yes. People will die at their convenience. I'll make a note of it.",
+        "next": "end"
+      },
+      "doubt": {
+        "speaker": "HALE",
+        "text": "Is that so. Your boots have seen more than a book, I'd say, but then it's a wet city. I'll make a note of it.",
+        "suspicion": "witness",
+        "next": "end"
+      },
+      "proud": {
+        "speaker": "HALE",
+        "text": "Not at all, sir. Though I notice that I hadn't said so.",
+        "next": "end"
+      },
+      "end": {
+        "speaker": "HALE",
+        "text": "Good day, Mr. Kovar. Mr. Kovary. Forgive me. I mean to get the name right. I always do, in the end.",
+        "end": true
+      }
+    }
+  },
+  "wren_pays": {
+    "start": "a",
+    "wary": "He holds the lamp to the hood. \"I would not go about the College in that.\"",
+    "nodes": {
+      "a": {
+        "text": "He drew back the sack and looked for some time, the way I had seen men look at a good horse.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "DR. WREN",
+        "text": "Clean. You took your time at the shoulders, and you didn't tear the hands. No, I'll not ask how. Your father had the same hands.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "ANSELM",
+        "text": "You knew my father.",
+        "next": "d"
+      },
+      "d": {
+        "speaker": "DR. WREN",
+        "text": "Everyone at Ashcombe knew your father. The bursar closes at six, Mr. Kovary.",
+        "end": true
+      }
+    }
+  },
+  "tuition_paid": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "speaker": "CLERK",
+        "text": "Kovary, A. Paid in full, Michaelmas term. Good day.",
+        "next": "b"
+      },
+      "b": {
+        "text": "He stamped it without looking up. Forty dollars of a seaman's or a seamstress's last possessions, and the College took it with a stamp. I was a student of Ashcombe. I had never been so tired, and I had never been so well.",
+        "end": true
+      }
+    }
+  },
+  "imp_coda": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "text": "I lit the candle at the desk and took out my father's last letter. I had meant to write and tell someone what I had done. I had the pen in my hand.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "THE IMP",
+        "text": "Go on, then. Write it down. Sign it. Think how light you'd feel.",
+        "next": "c"
+      },
+      "c": {
+        "text": "I want it understood that I did not write it. But I sat there with the pen a long while, and I could not have told you which of us wanted to.",
+        "choices": [
+          {
+            "text": "Burn the page.",
+            "next": "d"
+          },
+          {
+            "text": "Put the page in the drawer, for now.",
+            "next": "e",
+            "set": [
+              "kept_confession"
+            ],
+            "madness": 3
+          }
+        ]
+      },
+      "d": {
+        "speaker": "THE IMP",
+        "text": "Next time, then. There will be a next time. The term has only begun.",
+        "end": true
+      },
+      "e": {
+        "speaker": "THE IMP",
+        "text": "There. Now we have a secret. Next term is seventy dollars, you know.",
+        "end": true
+      }
+    }
+  },
+  "burial_notice": {
+    "start": "a",
+    "wary": "Tobias looks at the hood and shuts the door behind you before he says a word.",
+    "nodes": {
+      "a": {
+        "speaker": "TOBIAS",
+        "text": "The term's bill is paid, then. And the next is seventy. I don't say it to press you.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "ANSELM",
+        "text": "You say it to press me.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "TOBIAS",
+        "text": "There's a fresh notice on the desk. Put in the ground in a hurry, this one. The family wanted it done before the fever got about. They always want it done quickly.",
+        "next": "d"
+      },
+      "d": {
+        "text": "He did not look at me when he said it. He looked at his hands, and then at the cellar door, and then he asked if I had eaten.",
+        "end": true
+      }
+    }
+  },
+  "premature_burial": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "text": "The lid came up too easily. I had drawn enough of Tobias's nails to know how they ought to feel, and these had been worked at. From the other side.",
+        "next": "b"
+      },
+      "b": {
+        "text": "The shroud was torn at the hands. I held the lantern lower. The chest rose, and stopped, and after a long while rose again.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "THE IMP",
+        "text": "Oh, that is good. That is very good. Nobody knows but you. He's dead already. Ask anyone. It's in the paper.",
+        "next": "d"
+      },
+      "d": {
+        "text": "His eyes opened, and did not find me, and closed. I do not know how long I stood there. The fog came down into the grave and I watched it go in at his mouth.",
+        "choices": [
+          {
+            "text": "Get him out. Get him breathing, whatever it costs tonight.",
+            "next": "rescue",
+            "set": [
+              "premature_rescued"
+            ],
+            "madness": -8,
+            "suspicion": "witness"
+          },
+          {
+            "text": "Close the lid. You never saw this. Fill it in and go home.",
+            "next": "rebury",
+            "set": [
+              "premature_reburied"
+            ],
+            "madness": 14
+          },
+          {
+            "text": "Finish what the grave started. The Imp is right: no one will ever know.",
+            "next": "silence",
+            "set": [
+              "premature_silenced"
+            ],
+            "madness": 22
+          },
+          {
+            "text": "He is the freshest subject Wren will ever see. Take him as he is.",
+            "next": "sell",
+            "set": [
+              "premature_sold"
+            ],
+            "madness": 16
+          }
+        ]
+      },
+      "rescue": {
+        "text": "I got my arms under him. He weighed nothing, and he took hold of my sleeve and would not let it go. He would remember a lantern, and a coat, and a face. I knew that as I lifted him.",
+        "end": true
+      },
+      "rebury": {
+        "text": "I set the lid back on. It sat true. I took up the shovel, and I found that I was counting, and I did not stop until I reached a number I shall not write down.",
+        "end": true
+      },
+      "silence": {
+        "speaker": "THE IMP",
+        "text": "There. It took less time than the digging, didn't it? Your hands are perfectly steady. Look at them. Look.",
+        "end": true
+      },
+      "sell": {
+        "text": "I told myself it was a kindness, that a surgeon would know what to do for him. I told myself that all the way to the sack, and I told it well.",
+        "end": true
+      }
+    }
+  },
+  "premature_after": {
+    "start": [
+      {
+        "if": "premature_rescued",
+        "node": "rescued"
+      },
+      {
+        "if": "premature_reburied",
+        "node": "reburied"
+      },
+      {
+        "node": "other"
+      }
+    ],
+    "nodes": {
+      "rescued": {
+        "text": "I left him on the step of the sexton's house with my coat over him and rang the bell and ran. There is a man in New Providence who was buried on a Tuesday, and who knows what the Undertaker's lantern looks like.",
+        "next": "end"
+      },
+      "reburied": {
+        "text": "I washed in the yard until the water ran clear, and then for some time after that. I could still hear it. I expect that was only my own blood.",
+        "next": "end"
+      },
+      "other": {
+        "text": "Nobody stopped me. Nobody ever stops a hearse. I have begun to wonder what it would take.",
+        "next": "end"
+      },
+      "end": {
+        "speaker": "THE IMP",
+        "text": "That's the trouble with the dead in this town. They will not stay where they're put. You ought to know.",
+        "end": true
+      }
+    }
+  },
+  "moll_terms": {
+    "start": "a",
+    "wary": "\"Hood off,\" she says, without looking up. \"I've buried better men than you for less manners.\"",
+    "nodes": {
+      "a": {
+        "text": "A table of crates, a ledger kept in pencil, and a very large man who did not stop looking at my hands. She went on writing until she had finished the line.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "MOLL GARRITY",
+        "text": "So you're the Undertaker. That's what they're calling you in the Captain's Rest. Silly name. Your uncle's the undertaker. You're just a student with a shovel.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "MOLL GARRITY",
+        "text": "St. Ambrose has fed my crew for nine years. Then a hearse starts turning up at the side gate, and the anatomy men stop answering my notes. I don't hold it against you. It's a good hearse.",
+        "next": "d"
+      },
+      "d": {
+        "speaker": "MOLL GARRITY",
+        "text": "Here's how this goes. I'm not your enemy and I'm not your friend. I'm a business. Fifteen cents on every dollar Wren pays you, and my boys are somewhere else on your nights.",
+        "choices": [
+          {
+            "text": "\"Fifteen cents. And your men stay out of my way.\"",
+            "next": "pay",
+            "set": [
+              "moll_cut"
+            ],
+            "relation": {
+              "who": "moll",
+              "by": 1
+            }
+          },
+          {
+            "text": "\"No cut. But I will bring you what Wren won't buy. We both profit.\"",
+            "next": "fence",
+            "set": [
+              "moll_fence"
+            ]
+          },
+          {
+            "text": "\"The dead of St. Ambrose don't belong to you, Mrs. Garrity.\"",
+            "next": "defy",
+            "set": [
+              "moll_defied"
+            ],
+            "relation": {
+              "who": "moll",
+              "by": -2
+            }
+          }
+        ]
+      },
+      "pay": {
+        "speaker": "MOLL GARRITY",
+        "text": "Sensible. There's a boy on Fore Street who'll collect. And when one's gone off too far for Wren, bring it here. Teeth and hair keep. So does a good skeleton.",
+        "next": "end"
+      },
+      "fence": {
+        "speaker": "MOLL GARRITY",
+        "text": "Ha. A student who can count. All right. My door's open, and the churchyard's a free country. If you meet my boys out there, you'd best be polite.",
+        "next": "end"
+      },
+      "defy": {
+        "speaker": "MOLL GARRITY",
+        "text": "Mrs. Nobody's Wife, as it happens. Big Dunn here will see you to the quay. Don't come down after dark, Mr. Kovary. And I'd bring a friend to St. Ambrose.",
+        "next": "end"
+      },
+      "end": {
+        "text": "Outside the fog had a taste of coal in it. Somebody on the quay was whistling a hymn. I had come to America to study medicine.",
+        "end": true
+      }
+    }
+  },
+  "particular_heart": {
+    "start": "a",
+    "wary": "He looks at the hood with mild interest. \"Whatever makes you comfortable. It won't be necessary, with me.\"",
+    "nodes": {
+      "a": {
+        "text": "He had taken Tobias's chair. His hat was on his knee and he had the look of a man who has never in his life been asked to wait. Behind me, Tobias's feet went away down the hall.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "MR. PROSPER",
+        "text": "Mr. Kovary. Prosper. I call on behalf of certain gentlemen. Please don't trouble about the cellar door, I know it sticks. Thirteen steps, I believe, and a poor light on the turn.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "ANSELM",
+        "text": "You have the advantage of me, sir.",
+        "next": "d"
+      },
+      "d": {
+        "speaker": "MR. PROSPER",
+        "text": "Yes. My principals have an interest in your studies. They wish to obtain a heart. A sound one, untouched by sickness, from someone who was in health until very recently. They will pay several times what Dr. Wren pays, and in gold.",
+        "next": "e"
+      },
+      "e": {
+        "speaker": "THE IMP",
+        "text": "Listen to the way he doesn't ask how you do it. Who else has he talked to like that? Who sat in that chair?",
+        "next": "f"
+      },
+      "f": {
+        "text": "I ought to have asked him to leave. I want that noted. I knew what the cellar steps numbered only because I had counted them myself.",
+        "choices": [
+          {
+            "text": "\"What do they want with a heart?\"",
+            "next": "ask"
+          },
+          {
+            "text": "\"Several times what Wren pays.\"",
+            "next": "take",
+            "relation": {
+              "who": "masque",
+              "by": 1
+            }
+          },
+          {
+            "text": "\"Get out of my uncle's chair.\"",
+            "next": "refuse",
+            "standing": 1
+          }
+        ]
+      },
+      "ask": {
+        "speaker": "MR. PROSPER",
+        "text": "To keep it, Mr. Kovary. Beyond that I'm only the man with the hat. They would like to see your work first. One subject, unmarked. I call here of an evening.",
+        "next": "g"
+      },
+      "take": {
+        "speaker": "MR. PROSPER",
+        "text": "A practical young man. I had been told so. First they would like to see your work. One subject, unmarked. I call here of an evening.",
+        "next": "g"
+      },
+      "refuse": {
+        "speaker": "MR. PROSPER",
+        "text": "Of course. It's a very fine chair. I'll leave my card, and in a few days you will have looked at the Lent bill again. One subject, unmarked, to begin with. I call here of an evening.",
+        "next": "g"
+      },
+      "g": {
+        "text": "He stood and put on his hat, and at the door he paused and looked up at the bust above the cellar, and at the raven on it, and he smiled as one does at an old acquaintance.",
+        "end": true
+      }
+    }
+  },
+  "masque_sold": {
+    "start": "a",
+    "nodes": {
+      "a": {
+        "text": "He did not draw back the sheet. He rested two fingers on it for a moment, as a doctor does, and then he put a small heavy purse on Tobias's desk among the bills.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "MR. PROSPER",
+        "text": "My principals will be pleased. They were confident. A Kovary has never once been late with a delivery.",
+        "next": "c"
+      },
+      "c": {
+        "speaker": "ANSELM",
+        "text": "What did you say?",
+        "next": "d"
+      },
+      "d": {
+        "speaker": "MR. PROSPER",
+        "text": "Did I say something? Good evening, Mr. Kovary. You'll hear from us about the heart.",
+        "next": "e"
+      },
+      "e": {
+        "text": "When he had gone I found that I had opened the purse, and that I had stacked the coins by size, neatly, the way my father used to stack his. I do not know when I began doing that.",
+        "next": "f"
+      },
+      "f": {
+        "speaker": "THE IMP",
+        "text": "Well, well. Look who's in service.",
+        "end": true
+      }
+    }
+  },
+  "clara_first": {
+    "start": "a",
+    "wary": "The maid looks at the hood and keeps the door on its chain until you take it off.",
+    "nodes": {
+      "a": {
+        "text": "A long pale room above the fog, with electric lamps that made no sound. I had not seen a clean window since Vesz. She was reading, and she put the book face down, which my mother never allowed.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "CLARA ASHCOMBE",
+        "text": "You're the student from Varenna. My grandfather built your lecture hall, so I'm told I must be polite. Is it true you had to cross on the same line as the Aurelia?",
+        "choices": [
+          {
+            "text": "\"My parents were aboard her, Miss Ashcombe.\"",
+            "next": "true",
+            "relation": {
+              "who": "clara",
+              "by": 1
+            }
+          },
+          {
+            "text": "\"I came by another ship. New Providence is very kind to strangers.\"",
+            "next": "false"
+          }
+        ]
+      },
+      "true": {
+        "speaker": "CLARA ASHCOMBE",
+        "text": "Oh. Forgive me. People here say a thing like that to have something to say. I'm sorry for it. Sit down, please, and tell me anything else at all.",
+        "next": "end"
+      },
+      "false": {
+        "speaker": "CLARA ASHCOMBE",
+        "text": "Is it? You must tell me which New Providence you've found. I should like to visit.",
+        "next": "end"
+      },
+      "end": {
+        "text": "I stayed the quarter hour that manners allowed. On the way out I looked at my hands, to see that they were clean, and I looked twice.",
+        "end": true
+      }
+    }
+  },
+  "clara_second": {
+    "start": "a",
+    "wary": "The maid looks at the hood and keeps the door on its chain until you take it off.",
+    "nodes": {
+      "a": {
+        "speaker": "CLARA ASHCOMBE",
+        "text": "Mr. Kovary. I've been to the Old Quarter. Don't look like that, I go with the Ladies' Relief. There's a street by the fish market where the water comes out brown, and my father's friends own it.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "CLARA ASHCOMBE",
+        "text": "They tell me a doctor can do nothing for those people but sign the certificate. You'll be a doctor. Is that what you'll do?",
+        "choices": [
+          {
+            "text": "\"I don't know yet what I'll do.\"",
+            "next": "honest",
+            "relation": {
+              "who": "clara",
+              "by": 1
+            }
+          },
+          {
+            "text": "\"I will do what I can. Anyone would.\"",
+            "next": "kind"
+          }
+        ]
+      },
+      "honest": {
+        "speaker": "CLARA ASHCOMBE",
+        "text": "That's the first true thing anyone has said in this room since Easter.",
+        "next": "end"
+      },
+      "kind": {
+        "speaker": "CLARA ASHCOMBE",
+        "text": "Anyone wouldn't, you know. I hope you're the exception.",
+        "next": "end"
+      },
+      "end": {
+        "text": "There are people who look at you and see the man you are pretending to be, and are glad of him. I had not known how heavy that could be.",
+        "end": true
+      }
+    }
+  },
+  "clara_third": {
+    "start": "a",
+    "wary": "The maid looks at the hood and keeps the door on its chain until you take it off.",
+    "nodes": {
+      "a": {
+        "speaker": "CLARA ASHCOMBE",
+        "text": "You look tired. All you students look like clerks at a wake, but you look as if you'd been up all night with the patient.",
+        "next": "b"
+      },
+      "b": {
+        "speaker": "THE IMP",
+        "text": "Go on. Tell her. Tell her what's under your fingernails. Think how she'd look at you. Think how light you'd feel.",
+        "next": "c"
+      },
+      "c": {
+        "text": "She had poured my tea. She had remembered that I take it without milk. There was a moment, and I want it recorded that it was a long one.",
+        "choices": [
+          {
+            "text": "\"The term is hard, that's all.\"",
+            "next": "keep"
+          },
+          {
+            "text": "\"Miss Ashcombe, if you knew what I have been doing to stay here\"",
+            "next": "edge",
+            "madness": 5,
+            "set": [
+              "clara_nearly"
+            ],
+            "relation": {
+              "who": "clara",
+              "by": 1
+            }
+          }
+        ]
+      },
+      "keep": {
+        "speaker": "CLARA ASHCOMBE",
+        "text": "Then rest. It's the only medicine I've ever seen work.",
+        "next": "end"
+      },
+      "edge": {
+        "speaker": "CLARA ASHCOMBE",
+        "text": "If I knew? Mr. Kovary, everyone on this hill is doing something to stay here. Drink your tea.",
+        "next": "end"
+      },
+      "end": {
+        "speaker": "THE IMP",
+        "text": "Next time, then.",
+        "end": true
+      }
+    }
+  },
+  "clara_again": {
+    "start": "a",
+    "wary": "The maid looks at the hood and keeps the door on its chain until you take it off.",
+    "nodes": {
+      "a": {
+        "text": "We talked of nothing, of her Relief ladies and the price of coal. It was the only quarter of an hour that week in which I was not lying about anything in particular.",
+        "end": true
+      }
+    }
+  },
+  "guide_hearse": {
+    "start": [
+      {
+        "node": "n0"
+      }
+    ],
+    "nodes": {
+      "n0": {
+        "speaker": "TOBIAS",
+        "text": "She runs on the charge from that dynamo, so mind how far you take her. Climb up and she'll be out on the street in front of the shop.",
+        "next": "n1"
+      },
+      "n1": {
+        "speaker": "TOBIAS",
+        "text": "Bring her back the same way. Pull up by the garage doors, and you can park her and walk in.",
+        "end": true
+      }
+    }
+  },
+  "guide_driving": {
+    "start": [
+      {
+        "node": "n0"
+      }
+    ],
+    "nodes": {
+      "n0": {
+        "speaker": "TOBIAS",
+        "text": "Forward and back to go and to reverse, left and right to steer, and the brake to stop. She's heavier than she looks.",
+        "next": "n1"
+      },
+      "n1": {
+        "speaker": "TOBIAS",
+        "text": "The red mark on your compass is where you're bound. Stop at a place and you'll be offered the way in. Stop outside the garage to park her.",
+        "end": true
+      }
+    }
+  },
+  "guide_streetcar": {
+    "start": [
+      {
+        "node": "n0"
+      }
+    ],
+    "nodes": {
+      "n0": {
+        "speaker": "CONDUCTOR",
+        "text": "Step up, sir. This line runs to College Hill. Same car brings you back down when you're done.",
+        "next": "n1"
+      },
+      "n1": {
+        "speaker": "CONDUCTOR",
+        "text": "No need of a hearse for an honest trip. Walk up to the car at either end of the line and ride.",
+        "end": true
+      }
+    }
+  },
+  "guide_classes": {
+    "start": [
+      {
+        "node": "n0"
+      }
+    ],
+    "nodes": {
+      "n0": {
+        "speaker": "DR. WREN",
+        "text": "Lectures are held by day, and a day missed is marked down. Each term there is a paper as well, set in the lecture hall.",
+        "next": "n1"
+      },
+      "n1": {
+        "speaker": "DR. WREN",
+        "text": "Study at the desk in your room, then sleep a full night. A man who has done both will find he knows every answer. A man who has not will know none of them.",
+        "next": "n2"
+      },
+      "n2": {
+        "speaker": "DR. WREN",
+        "text": "Fall below the pass mark at the end of term, Mr. Kovary, and you are finished here.",
+        "end": true
+      }
+    }
+  },
+  "guide_study": {
+    "start": [
+      {
+        "node": "n0"
+      }
+    ],
+    "nodes": {
+      "n0": {
+        "text": "Gray's Anatomy, a lamp, and whatever is left of the day. Study here, then sleep the night through, and the paper will hold no surprises.",
+        "end": true
+      }
+    }
+  },
+  "guide_grave": {
+    "start": [
+      {
+        "node": "n0"
+      }
+    ],
+    "nodes": {
+      "n0": {
+        "speaker": "TOBIAS",
+        "text": "Fresh earth digs easiest, and the fresh ones fetch the most. Keep the lantern shuttered and watch for the watchman's light.",
+        "next": "n1"
+      },
+      "n1": {
+        "speaker": "TOBIAS",
+        "text": "Dig down, open the lid, lift out what's there and carry it to the hearse. Leave nothing behind that can be found.",
+        "end": true
+      }
+    }
+  },
+  "guide_selling": {
+    "start": [
+      {
+        "node": "n0"
+      }
+    ],
+    "nodes": {
+      "n0": {
+        "speaker": "TOBIAS",
+        "text": "You've brought one home. It won't keep. Embalm it in the back room, or load the coffin bay now and go straight to the college.",
+        "next": "n1"
+      },
+      "n1": {
+        "speaker": "TOBIAS",
+        "text": "Dr. Wren buys at his back door, and pays for freshness. A gentleman pays his tuition out of that, and asks no questions of himself.",
+        "end": true
+      }
+    }
+  },
+  "guide_controls": {
+    "start": [
+      {
+        "node": "n0"
+      }
+    ],
+    "nodes": {
+      "n0": {
+        "speaker": "TOBIAS",
+        "text": "Before you go wandering about my house. I'll say this once, so listen.",
+        "next": "n1"
+      },
+      "n1": {
+        "speaker": "TOBIAS",
+        "text": "When there's a thing to be done, a door, a desk, a man to talk to, the hand shows. Press it. The little book is your ledger: your money, the days, what's owed and when.",
+        "next": "n2"
+      },
+      "n2": {
+        "speaker": "TOBIAS",
+        "text": "The red bar is your health. The one with the brain is your wits, and the eye is how hard the law is looking at you. Keep those two low.",
+        "next": "n3"
+      },
+      "n3": {
+        "speaker": "TOBIAS",
+        "text": "The compass points where you're bound, and the clock only tells the hour. Nothing gets done till you go and do it.",
+        "next": "n4"
+      },
+      "n4": {
+        "speaker": "TOBIAS",
+        "text": "Here. I wrote the rest down. If you lose it, it's under Settings.",
+        "end": true
+      }
+    }
+  },
+  "pike_ask": {
+    "start": [
+      {
+        "node": "n0"
+      }
+    ],
+    "nodes": {
+      "n0": {
+        "speaker": "EDMUND PIKE",
+        "text": "Will you? I know what I'm asking. You've no reason to.",
+        "choices": [
+          {
+            "text": "I'll fetch it.",
+            "next": "yes",
+            "set": [
+              "pike_asked"
+            ]
+          },
+          {
+            "text": "It's not my affair.",
+            "next": "no"
+          }
+        ]
+      },
+      "yes": {
+        "speaker": "EDMUND PIKE",
+        "text": "Bless you. Marsh's Auction Rooms, on Merchants Row. Tell them it's Pike's ticket. Two dollars, and I swear I'll pay you back.",
+        "end": true
+      },
+      "no": {
+        "speaker": "EDMUND PIKE",
+        "text": "No. Of course not. I'll be here if you change your mind. I'm always here.",
+        "end": true
+      }
+    }
+  }
+}

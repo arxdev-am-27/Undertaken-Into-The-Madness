@@ -1,0 +1,7 @@
+{
+  "batteries": { "name": "Second battery bank", "price": 24, "line": "Half again the range on a charge.", "chargeFactor": 0.66 },
+  "deep_floor": { "name": "Deeper false floor", "price": 16, "line": "A constable has to know where to look. Searches find half as much.", "searchFactor": 0.5 },
+  "shutters": { "name": "Lamp shutters", "price": 10, "line": "Dark lamps. A rider loses you sooner.", "sightFactor": 0.75 },
+  "wheels": { "name": "Reinforced wheels", "price": 14, "line": "Holds a corner, and shrugs off a wall.", "gripFactor": 1.25 },
+  "ram": { "name": "Iron grille ram", "price": 20, "line": "A trestle is only timber. Goes through it at a lower speed.", "breakFactor": 0.65 }
+}

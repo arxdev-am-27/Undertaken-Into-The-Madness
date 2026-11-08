@@ -1,0 +1,19 @@
+{
+  "location": "moll_warehouse",
+  "version": "0.4.0",
+  "sizeBytes": 5132412,
+  "assets": {
+    "models": [
+      "env_moll_warehouse.glb"
+    ],
+    "textures": [],
+    "audio": [
+      "amb_parlor"
+    ]
+  },
+  "shared": [
+    "chr_anselm.glb",
+    "chr_moll.glb",
+    "chr_bruiser.glb"
+  ]
+}

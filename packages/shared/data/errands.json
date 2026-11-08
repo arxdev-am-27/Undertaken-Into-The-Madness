@@ -1,0 +1,11 @@
+{
+  "bone_saw": {
+    "title": "His father's saw",
+    "giver": "Edmund Pike",
+    "asked": "Edmund Pike pawned his father's surgical case at Marsh's Auction Rooms on Merchants Row. Redeem it for $2 and bring it to him on the college green.",
+    "fetched": "You have Edmund Pike's case. He waits on a bench on the college green, by day.",
+    "cost": 2,
+    "reward": "saw",
+    "flags": { "met": "pike_met", "asked": "pike_asked", "fetched": "pike_case", "done": "pike_done" }
+  }
+}

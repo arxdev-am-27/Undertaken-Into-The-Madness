@@ -1,0 +1,190 @@
+{
+  "id": "pike_thanks",
+  "title": "His Father's Saw",
+  "crowd": "courtyard",
+  "shots": [
+    {
+      "location": "college_hill",
+      "duration": 5.36,
+      "camera": {
+        "from": [
+          -41.2,
+          1.7,
+          -4.6
+        ],
+        "to": [
+          -41.4,
+          1.7,
+          -4.4
+        ],
+        "lookFrom": [
+          -43.45,
+          1.45,
+          -2.85
+        ],
+        "lookTo": [
+          -43.45,
+          1.45,
+          -2.85
+        ]
+      },
+      "actors": {
+        "student": {
+          "from": [
+            -44,
+            0.15,
+            -3.3
+          ],
+          "clip": "proud",
+          "faces": [
+            -42.9,
+            -2.4
+          ]
+        },
+        "anselm": {
+          "from": [
+            -42.9,
+            0.15,
+            -2.4
+          ],
+          "clip": "reach",
+          "loop": false,
+          "faces": [
+            -44,
+            -3.3
+          ]
+        }
+      },
+      "lines": [
+        {
+          "at": 0.5,
+          "until": 4.76,
+          "text": "You found it. All of it. He'll never know.",
+          "speaker": "EDMUND PIKE"
+        }
+      ],
+      "fadeIn": 0.8
+    },
+    {
+      "location": "college_hill",
+      "duration": 10.36,
+      "camera": {
+        "from": [
+          -43.7,
+          1.75,
+          -3.1
+        ],
+        "to": [
+          -43.6,
+          1.75,
+          -3.0
+        ],
+        "lookFrom": [
+          -42.9,
+          1.65,
+          -2.4
+        ],
+        "lookTo": [
+          -42.9,
+          1.65,
+          -2.4
+        ]
+      },
+      "actors": {
+        "student": {
+          "from": [
+            -44,
+            0.15,
+            -3.3
+          ],
+          "clip": "reach",
+          "loop": false,
+          "faces": [
+            -42.9,
+            -2.4
+          ]
+        },
+        "anselm": {
+          "from": [
+            -42.9,
+            0.15,
+            -2.4
+          ],
+          "clip": "idle",
+          "faces": [
+            -44,
+            -3.3
+          ]
+        }
+      },
+      "lines": [
+        {
+          "at": 0.5,
+          "until": 9.76,
+          "text": "He opened the case, took out the saw as if it might bite him, and held it out to me handle first."
+        }
+      ]
+    },
+    {
+      "location": "college_hill",
+      "duration": 8.82,
+      "camera": {
+        "from": [
+          -42.4,
+          1.8,
+          -1.9
+        ],
+        "to": [
+          -42.6,
+          1.78,
+          -2.1
+        ],
+        "lookFrom": [
+          -44,
+          1.65,
+          -3.3
+        ],
+        "lookTo": [
+          -44,
+          1.65,
+          -3.3
+        ]
+      },
+      "actors": {
+        "student": {
+          "from": [
+            -44,
+            0.15,
+            -3.3
+          ],
+          "clip": "talk",
+          "faces": [
+            -42.9,
+            -2.4
+          ]
+        },
+        "anselm": {
+          "from": [
+            -42.9,
+            0.15,
+            -2.4
+          ],
+          "clip": "idle",
+          "faces": [
+            -44,
+            -3.3
+          ]
+        }
+      },
+      "lines": [
+        {
+          "at": 0.5,
+          "until": 8.22,
+          "text": "Take it. I mean it. A saw like that wants a steady hand, and mine never will be.",
+          "speaker": "EDMUND PIKE"
+        }
+      ],
+      "fadeOut": 1.0
+    }
+  ]
+}

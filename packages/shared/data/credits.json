@@ -1,0 +1,75 @@
+{
+  "studio": "Arx Labz",
+  "line": "An Arx Labz Production",
+  "footer": "Arx Labz 2026",
+  "people": [
+    {
+      "role": "Created by",
+      "name": "Anderson C. Marcano"
+    },
+    {
+      "role": "Story and Writing",
+      "name": "Anderson C. Marcano"
+    },
+    {
+      "role": "Game Design",
+      "name": "Anderson C. Marcano"
+    },
+    {
+      "role": "Art Direction",
+      "name": "Anderson C. Marcano"
+    },
+    {
+      "role": "Made with",
+      "name": "Claude Code"
+    }
+  ],
+  "dedication": {
+    "role": "After the works of",
+    "name": "Edgar Allan Poe",
+    "dates": "1809 – 1849",
+    "works": [
+      "The Imp of the Perverse",
+      "The Premature Burial",
+      "The Tell-Tale Heart",
+      "The Facts in the Case of M. Valdemar",
+      "The Cask of Amontillado",
+      "The Black Cat",
+      "The Masque of the Red Death",
+      "William Wilson",
+      "The Fall of the House of Usher"
+    ]
+  },
+  "audio": [
+    {
+      "work": "Footsteps, doors and paper",
+      "by": "Kenney",
+      "license": "CC0",
+      "source": "opengameart.org/content/50-rpg-sound-effects"
+    },
+    {
+      "work": "Horror Atmosphere",
+      "by": "Juhani Junkala (SubspaceAudio)",
+      "license": "CC0",
+      "source": "opengameart.org/content/horror-atmosphere"
+    },
+    {
+      "work": "Emotional piano loop",
+      "by": "extenz",
+      "license": "CC0",
+      "source": "opengameart.org/content/emotional-piano-loop"
+    },
+    {
+      "work": "windy ambient noise",
+      "by": "Some Weirdo",
+      "license": "CC0",
+      "source": "opengameart.org/content/windy-ambient-noise"
+    },
+    {
+      "work": "Loopable Dungeon Ambience",
+      "by": "JaggedStone",
+      "license": "CC0",
+      "source": "opengameart.org/content/loopable-dungeon-ambience"
+    }
+  ]
+}

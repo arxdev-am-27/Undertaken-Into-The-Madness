@@ -1,0 +1,22 @@
+{
+  "location": "college_hill",
+  "version": "0.4.0",
+  "sizeBytes": 12025284,
+  "assets": {
+    "models": [
+      "env_college_hill.glb",
+      "prop_rider.glb",
+      "prop_carriage.glb",
+      "prop_runabout.glb"
+    ],
+    "textures": [],
+    "audio": [
+      "amb_street"
+    ]
+  },
+  "shared": [
+    "chr_anselm.glb",
+    "chr_townsman.glb",
+    "chr_student.glb"
+  ]
+}

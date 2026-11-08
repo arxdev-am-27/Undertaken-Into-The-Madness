@@ -1,0 +1,74 @@
+[
+  {
+    "id": "a_poor_welcome",
+    "title": "A Poor Welcome",
+    "steps": [
+      { "objective": "Find your bed. The attic stairs are at the back of the house.", "until": "use:bed" }
+    ]
+  },
+  {
+    "id": "the_anatomy_demonstration",
+    "title": "The Anatomy Demonstration",
+    "steps": [
+      { "objective": "Take the streetcar to College Hill from the stop at the south end of the street, and go in at the college doors.", "until": "enter:ashcombe" },
+      { "objective": "Find the anatomy theatre. Dr. Wren demonstrates this morning.", "until": "lecture:attended", "dialogue": "demonstration" },
+      { "objective": "The bursar's clerk has sent for you, along the corridor.", "until": "use:bursar", "dialogue": "tuition_notice" }
+    ]
+  },
+  {
+    "id": "three_days_grace",
+    "title": "Three Days' Grace",
+    "steps": [
+      { "objective": "Dr. Wren wants a word. His office is off the corridor.", "until": "use:wren_door", "dialogue": "wren_offer", "flags": ["wren_offer"] },
+      { "objective": "Go home and talk to Tobias.", "until": "use:talk_tobias", "dialogue": "tobias_pushes", "flags": ["cellar_key"] },
+      { "objective": "Read the death notices on Tobias's desk.", "until": "target:chosen" }
+    ]
+  },
+  {
+    "id": "st_ambrose",
+    "title": "St. Ambrose",
+    "steps": [
+      { "objective": "Wait for dark, then go to St. Ambrose for {target}. The bench will pass the day. Go by the street gate, or take the hearse.", "until": "enter:st_ambrose" },
+      { "until": "body:taken" },
+      { "objective": "Get the body home before anyone sees.", "until": "night:ended", "needsBody": true, "dialogue": "imp_first", "flags": ["first_night_done"], "madness": 8 }
+    ]
+  },
+  {
+    "id": "fresh_material",
+    "title": "Fresh Material",
+    "steps": [
+      { "objective": "Someone is asking for you in the front parlor.", "until": "use:talk_hale", "dialogue": "hale_first", "flags": ["hale_met"] },
+      { "objective": "Load the hearse in the carriage house and drive round to the college's back door.", "until": "sold", "dialogue": "wren_pays" },
+      { "objective": "Pay the bursar.", "until": "tuition:paid", "dialogue": "tuition_paid" },
+      { "objective": "Go home. You have earned a night's sleep.", "until": "use:bed", "dialogue": "imp_coda", "madness": 6 }
+    ]
+  },
+  {
+    "id": "the_premature_burial",
+    "title": "The Premature Burial",
+    "steps": [
+      { "objective": "Tobias wants a word, and he won't say it in front of the customers.", "until": "use:talk_tobias", "dialogue": "burial_notice" },
+      { "objective": "Read the death notices on Tobias's desk.", "until": "target:chosen" },
+      { "objective": "Wait for dark, then go to St. Ambrose for {target}.", "until": "enter:st_ambrose" },
+      { "objective": "Dig for {target}.", "until": "grave:opened", "dialogue": "premature_burial", "madness": 6 },
+      { "objective": "See to the grave, then be home before light.", "until": "night:ended", "dialogue": "premature_after" }
+    ]
+  },
+  {
+    "id": "sack_em_up",
+    "title": "Sack-'Em-Up Men",
+    "steps": [
+      { "objective": "An unsigned note came under the door: the warehouse on the quay, by daylight. Walk down to the Docks from the alley off the street.", "until": "enter:docks" },
+      { "objective": "Find the warehouse with the chalk mark on its door.", "until": "enter:moll_warehouse" },
+      { "objective": "Speak to the woman at the table.", "until": "use:talk_moll", "dialogue": "moll_terms" }
+    ]
+  },
+  {
+    "id": "a_particular_heart",
+    "title": "A Particular Heart",
+    "steps": [
+      { "objective": "There's a visitor in the front parlor. Tobias won't go in.", "until": "use:talk_prosper", "dialogue": "particular_heart", "flags": ["masque_buyer"] },
+      { "objective": "Bring Mr. Prosper one unmarked subject, fresh. Keep it embalmed if you must wait. He calls at the parlor of an evening.", "until": "sold:masque", "dialogue": "masque_sold", "madness": 6 }
+    ]
+  }
+]

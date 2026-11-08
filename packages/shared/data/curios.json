@@ -1,0 +1,124 @@
+{
+  "st_ambrose": [
+    {
+      "id": "stone_lenore",
+      "x": 9.6,
+      "z": -50,
+      "prompt": "Read the stone",
+      "title": "LENORE",
+      "line": "Nameless here for evermore."
+    },
+    {
+      "id": "stone_annabel",
+      "x": 9.8,
+      "z": -58,
+      "prompt": "Read the stone",
+      "title": "ANNABEL LEE",
+      "line": "In her sepulchre there by the sea."
+    },
+    {
+      "id": "stone_madeline",
+      "x": 10,
+      "z": -80,
+      "prompt": "Read the stone",
+      "title": "MADELINE USHER",
+      "line": "We have put her living in the tomb!"
+    },
+    {
+      "id": "stone_fortunato",
+      "x": -16,
+      "z": -55,
+      "prompt": "Read the stone",
+      "title": "FORTUNATO",
+      "line": "In pace requiescat!"
+    },
+    {
+      "id": "stone_ligeia",
+      "x": -16.5,
+      "z": -78,
+      "prompt": "Read the stone",
+      "title": "LIGEIA",
+      "line": "Man doth not yield himself to the angels, nor unto death utterly."
+    },
+    {
+      "id": "stone_eap",
+      "x": -8.5,
+      "z": -91,
+      "prompt": "Read the stone",
+      "title": "E. A. P.",
+      "line": "All that we see or seem is but a dream within a dream."
+    }
+  ],
+  "old_quarter": [
+    {
+      "id": "cask_amontillado",
+      "x": 4.3,
+      "z": 18.6,
+      "prompt": "Read the cask",
+      "title": "AMONTILLADO",
+      "line": "Stencilled on the head of the cask. For the love of God, Montresor."
+    }
+  ],
+  "kovar_parlor": [
+    {
+      "id": "curio_raven",
+      "x": 0.7,
+      "z": -9.2,
+      "prompt": "Look up at the bust",
+      "title": "PALLAS",
+      "line": "A plaster bust above the cellar door, and on it a stuffed raven no one remembers buying. It looks at you. Nevermore, says the card on the shelf."
+    },
+    {
+      "id": "curio_letter",
+      "x": -5.5,
+      "z": -6.05,
+      "prompt": "Look at the card rack",
+      "title": "A LETTER",
+      "line": "Soiled, torn nearly across, and stuck in the rack in plain sight, where no one would ever think to look."
+    },
+    {
+      "id": "curio_clock",
+      "x": -2.26,
+      "z": -9.0,
+      "prompt": "Look at the clock",
+      "title": "THE TALL CLOCK",
+      "line": "Tobias won't wind it. The pendulum is a crescent of steel, and it hangs a little lower than it did yesterday."
+    }
+  ],
+  "kovar_house": [
+    {
+      "id": "curio_wall",
+      "x": 32,
+      "z": -11.9,
+      "prompt": "Run a hand over the brick",
+      "title": "THE NORTH WALL",
+      "line": "The rest of the cellar is old stone. This stretch is brick, and the mortar is newer than the house deserves."
+    },
+    {
+      "id": "curio_cat",
+      "x": 6.6,
+      "z": -20.6,
+      "prompt": "Look behind the barrels",
+      "title": "A BLACK CAT",
+      "line": "One eye, and a white mark on its chest in the shape of nothing in particular. It was gone when you looked again."
+    }
+  ],
+  "ashcombe": [
+    {
+      "id": "curio_beetle",
+      "x": -2.0,
+      "z": -14.2,
+      "prompt": "Look under the glass",
+      "title": "A GOLD BEETLE",
+      "line": "Under the dome, a beetle of uncommon weight. The card reads only: Sullivan's Island. A death's-head on the back, if the light is right."
+    },
+    {
+      "id": "curio_morgue",
+      "x": 0,
+      "z": -15.4,
+      "prompt": "Read the brass plate",
+      "title": "THE DUPIN PRIZE",
+      "line": "For analysis, awarded to the student who can tell a killer from an ape. The case is empty this year."
+    }
+  ]
+}

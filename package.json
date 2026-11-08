@@ -1,0 +1,21 @@
+{
+  "name": "undertaken",
+  "version": "0.4.0",
+  "private": true,
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @undertaken/game dev",
+    "build": "node scripts/sync-assets.mjs && pnpm --filter @undertaken/game build",
+    "test": "pnpm --filter @undertaken/game test",
+    "test:e2e": "pnpm --filter @undertaken/game test:e2e",
+    "typecheck": "pnpm --filter @undertaken/game typecheck",
+    "cap:android": "pnpm --filter @undertaken/game cap:android",
+    "apk": "bash scripts/build-apk.sh",
+    "assets": "node scripts/sync-assets.mjs",
+    "audio": "node scripts/make-audio.mjs",
+    "site": "node apps/website/build.mjs"
+  }
+}
