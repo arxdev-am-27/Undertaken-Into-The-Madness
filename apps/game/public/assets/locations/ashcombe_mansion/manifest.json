@@ -1,7 +1,7 @@
 {
   "location": "ashcombe_mansion",
-  "version": "0.4.0",
-  "sizeBytes": 4012004,
+  "version": "0.6.0",
+  "sizeBytes": 6059028,
   "assets": {
     "models": [
       "env_ashcombe_mansion.glb"

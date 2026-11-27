@@ -22,7 +22,7 @@ If a request conflicts with these docs, say so and ask before deviating.
 - Characters use the custom kinematic controller. Havok is for selected props only.
 - Every location has a `manifest.json`. Load and dispose by manifest.
 - Game over (unpaid tuition, failed grades, failed mission, arrest) reloads a save and never deletes one.
-- Keep combat and skills simple: one light, one heavy, dodge, simple parry, finisher, and 3×4 linear skills.
+- Keep combat and skills simple: one light, one heavy, dodge, simple parry, finisher, and 3×4 linear skills. Light blows chain up to three (`CombatActor`), and four practice skills grow with use (`systems/Practice.ts`), both the owner's call on 2026-11-08.
 - Autosave must never overwrite the only valid save. A bad save must never block launch.
 - Load one location at a time. Never build a single continuous world.
 - Use primitive placeholders until Blender `.glb` assets are provided. Don't generate complex 3D assets in game code. Blender models are built by scripts in `art/blender`, and only the ones the owner asks for.
@@ -35,7 +35,7 @@ If a request conflicts with these docs, say so and ask before deviating.
 - This is an official Arx Labz Production. It opens with the logo sting (`art/blender/build_logo_sting.py`), and credits live in `packages/shared/data/credits.json`. Edgar Allan Poe is always credited.
 - Poe nods are data in `packages/shared/data/curios.json`, and the list is in GDD §6. Add more as locations are built.
 - No voice acting, ever. Dialogue and response choices are text.
-- 35% is reached, so builds can go to the owner's phone. A public release is still the owner's call.
+- 35% is reached, so builds can go to the owner's phone. The website is public (2026-11-08); a store release is still the owner's call.
 - Both night outfits are canon: the long coat, and the same coat with a hooded cloak over it.
 - The forward dodge is a plain somersault covering 3 m. The back dodge is 2.7 m, 1.5 of Anselm's height, so it clears attacks.
 - Inspector Hale wears a plain suit. The helmet and tunic belong to constables. The newspaper is the *Chronicle*, the moored ship is the *Margarita*, and Clara's home is on College Hill.
@@ -43,13 +43,22 @@ If a request conflicts with these docs, say so and ask before deviating.
 - Only front doors have a prompt. Rooms and stairs are crossed by walking through a `Threshold`.
 - Exams test preparation, not knowledge: study at the attic desk and sleep, and every answer is right. Otherwise every answer is wrong.
 - Lessons are taught once, by a character, when they first matter (`guides.json`). Jobs come from people, not a board (`jobs.json`): Tobias offers recovery jobs, debts and pickups from homes and crime scenes.
-- The Kovar building is the pointed gable with the oval attic window and the stone garage, from `kovar_exterior_gable_garage.jpg`, at the same spot on the street.
-- Music and recorded sound are CC0 or credited CC-BY, and every source is listed in `credits.json`.
+- The Kovar building is the pointed gable with the oval attic window and the stone garage, from `kovar_exterior_gable_garage.jpg`, on the corner of High Street and Wharf Lane.
+- Music and recorded sound are CC0, credited CC-BY or public domain, and every source is listed in `credits.json`. Danse Macabre is the Imp's and Madness's theme; the Gnossiennes play in the streets and indoors. The owner's YouTube recordings in `art/audio/*.mp3` are reference only and never ship: the site is public.
 - Shovel poses and swings follow "Anselm and the Shovel" in `docs/ART_BIBLE.md`. The haft crosses his fists and never runs along his forearms.
-- Lectures are real-time cutscenes in the anatomy theatre, with students on the tiers. The first morning's leads into the demonstration.
+- Lectures are real-time cutscenes in the anatomy theatre, with students on the tiers. The first morning's has Anselm give Wren his name, and leads into the demonstration.
 - The college green behind Ashcombe is modelled on Brown University's Main Green, reached by gates off the street after the Van Wickle Gates. The college front follows `ashcombe_college_exterior.jpg` in red brick and sandstone.
 - The amputation saw comes from Edmund Pike's errand on the college green (`errands.json`), not from Pruitt's. Talking to him plays a cutscene.
 - Tobias explains the screen on the first evening and hands over a card of every control (`ControlsScreen`), which Settings reopens.
+- One city (2026-11-08): walking and driving use the same zone streets; there is no separate driving map. The owner's zone map: Ashworth Grounds - Blackwater Hill - the Docks, and Blackwater Hill - the Old Quarter - Merchants Row - College Hill. You pass through each zone to reach the next, with a loading screen between (`vehicles/Roads.ts`). A street ends in fog, never a wall: the next zone shows blurred in it (`apps/game/tests/vistas.mjs` captures, `art/tools/blur_vistas.py` blurs into `public/assets/vistas`), and walking or driving into it asks whether to go on (`world/StreetEdges.ts`). The hearse is parked or driven in any street zone (`StreetHearse.ts`), and Anselm climbs down anywhere it's stopped. Recapture the vistas whenever a zone's arrival view changes.
+- The Old Quarter: High Street south to Merchants Row, Wharf Lane east to Blackwater Hill. Hill Road is a dead end closed by the old ropewalk, with the City Morgue on it. Blackwater Hill's Harbour Road drops west to the Docks (shut until Fresh Material is done) and its avenue runs north to the asylum road. Ashworth's gate stays chained until Act II.
+- Kovar & Sons stands on the corner of High Street and Wharf Lane, its painted flank down the lane. The Providence Chronicle faces it across the lane, from `chronicle_building_exterior.jpg`. The City Morgue's back door is on Hill Road: one unclaimed body a night, $10 (`morgue.json`).
+- Blackwater Hill and Ashworth Grounds are built from `blackwater_street.jpg` and `ashworth_exterior.jpg` (`build_blackwater_hill.py`, `build_ashworth_grounds.py`). Their mansions and asylum are first-pass models; the owner wants every zone, interior and character brought up to the reference videos' level.
+- Lectures are whole cutscenes: Wren puts a question to Anselm and he answers aloud, right if he studied at the attic desk and slept, wrong if not. Each lecture and exam spends the studying. Exams are viva voce cutscenes. Nothing on screen asks the player to choose an answer.
+- One interaction box per person or object: offers in the same place, or with the same `group`, are listed together when Use is pressed (`InteractionSystem`).
+- On-screen text takes turns: banners and the Imp's lines queue and never show over a cutscene or a conversation (`HUD.ts` `Notices`). Text that waits for a tap says so. The type is IM FELL English (OFL).
+- Bodies can be searched and hidden. A watchman's or constable's body left in the open means the police at Kovar & Sons at dawn and the game ends; a hidden one raises Suspicion and proves nothing. Beaten down by the watch, Anselm is fined $15 (`law.json` `fine`) and wakes at home. Rivals attack on sight; watchmen run for the bell the moment they spot him.
+- The hearse charges only on the dynamo's leads in the garage: plug it in from its box.
 - Traffic and passers-by move by the standard of L.A. Noire and Bloodborne: vehicles keep right, curve round corners, ease in and out of speed and keep a gap; horses walk in four beats; walkers pause, turn and step aside. The rules live in `world/traffic.ts`.
 
 ## Narrative Canon
@@ -100,7 +109,7 @@ If a request conflicts with these docs, say so and ask before deviating.
 - Rooms' walls must not share a plane with a neighbour's: the bake goes black. Keep a gap, and keep ceilings off the tops of wall strips.
 - `Env.finish` softens every location: hard edges get a small bevel, shallow angles shade smooth, then the bake runs on those normals. It roughly doubles triangles and costs nothing else at runtime. Set `e.bevel = 0` to turn it off.
 - Windows seen from inside use `mat_view`, a painted street that `WindowView.ts` tints to the hour. Add `mat_view` to a builder's `MATERIALS` and every `mat_glass` becomes one.
-- Location size is capped at 15 MB; watch `pnpm assets`. Baked locations export with `kit.export(..., baked=True)`: no normals, JPEG images.
+- Location size is capped at 20 MB (raised from 15 MB on 2026-11-08, the owner asking for more graphics budget); watch `pnpm assets`. Shared character models are cached between locations, so the cap is the first visit's download. Baked locations export with `kit.export(..., baked=True)`: no normals, JPEG images.
 - No two surfaces may share a plane, in any builder: it flickers in play. Set facings a few centimetres proud, and end walls short of the building they meet.
 - Vehicle and horse models face -z in game space; the code sets `rotation.y = heading + Math.PI`. Horses have `neck`, `leg_*` and `shin_*` nodes, carriages a `cabin`, and `seat_driver` or `seat_rider` empties where a crowd model sits.
 - `build_college_hill.py` builds pieces facing -x and turns them into place with `place()`; far scenery goes in a second Env with `bevel = 0`, joined by `D.finish(..., also=[far])`.
@@ -108,12 +117,14 @@ If a request conflicts with these docs, say so and ask before deviating.
 - Lightmaps are sampled at full size only (no mipmaps), so thin bevel strips don't change colour with distance.
 - `bmesh.ops.bevel` in `Env.soften` must pass `material=-1`. Without it, Blender 5 gives every bevel face material slot 0, and every rounded edge wore the first material in the builder's list (a sign, brick, the window view): the flickering lines along edges up to v0.3.0.
 - Moving parts of vehicles (legs, shins, neck, wheels) use a single material each, so each is one draw call.
+- glTF nodes load with a rotation quaternion, and Babylon ignores `rotation` while one is set: pass a node through `turnable()` (`StreetLife.ts`) before driving `rotation.x`. That is why street horses' legs stood still up to v0.4.0.
+- Never `pkill -f` or `pgrep -f` a pattern that also appears in your own command line: it kills the shell running it (exit 144). Find the PID with a bracketed pattern such as `prev[i]ew`.
 - Touch controls show only under `body.touch-ui`, set by the last device used. `Gamepad.ts` handles any controller, and `padMenu.ts` moves through menus.
 - `?test` turns off character lessons. Add `&guides` to see them.
 - Story steps end on signals (`use:<station>`, `enter:<location>`, `night:ended`, and so on). A station whose use belongs to the story checks `wants(state, signal)`. StorySystem defers `use:` signals to a microtask so the station sees the step before it ends.
 - `?story` starts Mission 01 without the opening, and `?seed=N` fixes the campaign seed. Debug entry through `?location=` skips the story and sets its flags.
 - WebView debugging: Playwright can't attach to a WebView. Use raw DevTools over `adb forward` to `webview_devtools_remote_<pid>`, on a debug build.
-- The website runs on the T5810 from `apps/website/dist`, so `pnpm site` updates it live. `undertaken-site.service` (systemd user unit) serves it on 127.0.0.1:8095, and Tailscale Serve publishes that on :10000, tailnet only. It's a user unit, so it runs while the owner is logged in. Going public means Funnel on :10000. Never touch Funnel :443, which belongs to Arx Cloud.
+- The website runs on the T5810 from `apps/website/dist`, so `pnpm site` updates it live. `undertaken-site.service` (systemd user unit) serves it on 127.0.0.1:8095, and Tailscale Funnel publishes that on :10000, public, as the owner asked on 2026-11-08 (`tailscale funnel --https=10000 off` takes it back to nobody). It's a user unit, so it runs while the owner is logged in. Anything on the site is public: keep unlicensed music out of `pnpm site` builds. Never touch Funnel :443, which belongs to Arx Cloud.
 - This machine renders in software, so its frame rates say nothing about real hardware. Use a real phone for FPS and feel, and log results in `docs/DEVICES.md`.
 
 ## Asset Conventions

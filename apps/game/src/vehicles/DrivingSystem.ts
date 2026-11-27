@@ -1,6 +1,9 @@
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
+import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder';
+import type { Mesh } from '@babylonjs/core/Meshes/mesh';
+import { trianglesOf } from '../world/collisionFromScene';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import type { Scene } from '@babylonjs/core/scene';
 import type { GameState } from '@undertaken/shared';
@@ -18,15 +21,33 @@ import type { Spur } from './Roadblock';
 import { handlingFor, upgrade } from './Garage';
 import { vehicleData } from './VehicleData';
 import { jobData } from '../systems/Jobs';
+import { buyFromMorgue } from '../systems/Morgue';
 import { gait, strideStep } from '../world/traffic';
+import { ROADS, edgePoint, stopDistrict, wayTo } from './Roads';
+import type { District } from './Roads';
 
 const BOOM = 8.2;
 const CAMERA_HEIGHT = 3.3;
 const RADIUS = 1.1;
 const STOP_ID = 'hearse_stop';
 const CHECK_ID = 'hearse_check';
+const DOWN_ID = 'hearse_down';
+const MOUNT_ID = 'mount_hearse';
+const GROUP = 'The hearse';
 const STOP_RANGE = 6;
-const ARRIVALS: Record<string, string> = { college: 'ashcombe', st_ambrose: 'st_ambrose', docks: 'docks' };
+/** Stops that are a door into somewhere: the hearse is left outside and Anselm goes in. */
+const ARRIVALS: Record<string, string> = { college: 'ashcombe', st_ambrose: 'st_ambrose' };
+/** The street names for the way out of one district toward another. */
+const STREETS: Partial<Record<District, Partial<Record<District, string>>>> = {
+  old_quarter: { merchants_row: 'south down High Street', blackwater_hill: 'east up Wharf Lane' },
+  merchants_row: { old_quarter: 'north to High Street', college_hill: 'south to College Hill' },
+  college_hill: { merchants_row: 'down to Merchants Row' },
+  docks: { blackwater_hill: 'up to Blackwater Hill' },
+  blackwater_hill: { old_quarter: 'down to the Old Quarter', docks: 'down Harbour Road', ashworth_grounds: 'up the asylum road' },
+  ashworth_grounds: { blackwater_hill: 'back to Blackwater Hill' },
+};
+/** Anselm steps down on the kerb side. */
+const STEP_DOWN = 1.8;
 /** Clockwise from behind the hearse. */
 const ARROWS = ['↓', '↙', '←', '↖', '↑', '↗', '→', '↘'];
 
@@ -60,7 +81,7 @@ export interface Barriers {
 export class DrivingSystem implements GameSystem {
   readonly hearse = new Hearse();
   readonly pursuit = new Pursuit();
-  private readonly camera: FreeCamera;
+  readonly camera: FreeCamera;
   private bus!: EventBus;
   private state!: GameState;
   private unsubscribe: (() => void)[] = [];
@@ -75,6 +96,11 @@ export class DrivingSystem implements GameSystem {
   private arrived = false;
   private bumpCooldown = 0;
   private bearing = 0;
+  /** At the reins. Otherwise the hearse stands where it was left, and Anselm walks. */
+  mounted: boolean;
+  private placedParked = false;
+  /** Standing in the street, it's solid: Anselm walks round it, not through it. */
+  private readonly solid: Mesh;
 
   constructor(
     scene: Scene,
@@ -82,12 +108,18 @@ export class DrivingSystem implements GameSystem {
     private readonly world: CollisionWorld,
     private readonly model: HearseProps,
     private readonly horse: MountedProps,
-    private readonly barriers: Barriers,
+    private readonly barriers: Barriers | null,
     private readonly stops: Stop[],
     private readonly start: Stop,
     private readonly fog: (x: number) => number,
     private readonly random: () => number = Math.random,
+    readonly district: District = 'old_quarter',
+    mounted = true,
   ) {
+    this.mounted = mounted;
+    this.solid = CreateBox('COL_street_hearse', { width: 2.0, height: 2.4, depth: 4.6 }, scene);
+    this.solid.isVisible = false;
+    this.solid.isPickable = false;
     this.camera = new FreeCamera('hearse_camera', Vector3.Zero(), scene);
     this.camera.fov = Config.camera.fovRadians;
     this.camera.minZ = Config.camera.nearPlane;
@@ -101,21 +133,74 @@ export class DrivingSystem implements GameSystem {
     this.hearse.stats = handlingFor(state);
     this.hearse.place(x, z, heading, state.hearse.charge);
     this.yaw = heading;
-    this.block = roadblockFor(state);
-    this.barriers.north.mesh.setEnabled(this.block === 'north');
-    this.barriers.south.mesh.setEnabled(this.block === 'south');
+    this.block = this.barriers ? roadblockFor(state) : null;
+    this.barriers?.north.mesh.setEnabled(this.block === 'north');
+    this.barriers?.south.mesh.setEnabled(this.block === 'south');
     this.horse.root.setEnabled(false);
     this.unsubscribe.push(
       bus.on('interact:used', ({ id }) => {
         if (id === STOP_ID) this.getDown();
+        if (id === DOWN_ID) this.leave();
+        if (id === MOUNT_ID) bus.emit('hearse:mount', {});
         if (id === CHECK_ID) this.pullUp();
       }),
     );
+    if (this.mounted) this.setOff();
+    else this.park();
+  }
+
+  /** Taking the reins, at the start or after walking. */
+  private setOff(): void {
+    const { state, bus } = this;
+    this.world.setDynamic('street_hearse', null);
+    bus.emit('interactable:removed', { id: MOUNT_ID });
+    this.yaw = this.hearse.heading;
     // Half the street turns to look at a gasoline engine.
     if (state.vehicle === 'runabout') bus.emit('law:raise', { reason: 'runabout' });
     // Leaving a churchyard with the bell still ringing has a rider on the road already.
     if (state.flags.includes('alarm_raised')) this.chase('The bell brought a rider. He has your track.');
     state.flags = state.flags.filter((flag) => flag !== 'alarm_raised');
+  }
+
+  /** Climbs up, from beside the hearse. */
+  mount(): void {
+    if (this.mounted) return;
+    this.mounted = true;
+    this.placedParked = false;
+    this.setOff();
+  }
+
+  /** Climbs down to the kerb side and leaves it standing. Returns where Anselm stands. */
+  dismount(): { x: number; z: number; heading: number } {
+    const { hearse, bus } = this;
+    this.mounted = false;
+    hearse.place(hearse.x, hearse.z, hearse.heading, hearse.charge);
+    for (const id of [STOP_ID, DOWN_ID, CHECK_ID]) bus.emit('interactable:removed', { id });
+    this.stop = null;
+    bus.emit('hearse:status', null);
+    bus.emit('work:progress', { share: null });
+    this.park();
+    const right = { x: Math.cos(hearse.heading), z: -Math.sin(hearse.heading) };
+    return { x: hearse.x + right.x * STEP_DOWN, z: hearse.z + right.z * STEP_DOWN, heading: hearse.heading };
+  }
+
+  /** Standing in the street: the offer to climb up waits at its side. */
+  private park(): void {
+    const { hearse, state } = this;
+    this.save();
+    const right = { x: Math.cos(hearse.heading), z: -Math.sin(hearse.heading) };
+    const name = state.vehicle === 'runabout' ? 'runabout' : 'hearse';
+    this.bus.emit('interactable:added', { id: MOUNT_ID, position: { x: hearse.x + right.x * 1.3, y: 0, z: hearse.z + right.z * 1.3 }, prompt: `Take the reins, ${Math.round(hearse.charge * 100)}% charged`, group: name === 'hearse' ? GROUP : 'The runabout' });
+  }
+
+  /** Down from the reins wherever it's stopped: it's left on this street. */
+  private leave(): void {
+    const { state, hearse } = this;
+    if (this.pursuit.active) return;
+    state.hearse.at = 'street';
+    state.hearse.spot = { location: this.district, x: hearse.x, z: hearse.z, heading: hearse.heading };
+    this.save();
+    this.bus.emit('hearse:dismount', {});
   }
 
   private chase(line: string): void {
@@ -128,7 +213,7 @@ export class DrivingSystem implements GameSystem {
   }
 
   private get barrier() {
-    return this.block ? this.barriers[this.block] : null;
+    return this.block && this.barriers ? this.barriers[this.block] : null;
   }
 
   /** Pulls up at the trestle. A clean hearse, or a false floor that holds, goes through. */
@@ -156,6 +241,17 @@ export class DrivingSystem implements GameSystem {
       this.collectJob();
       return;
     }
+    if (stop.id === 'morgue') {
+      // A deal at the back door: the body goes into the bay and the hearse stays at the reins.
+      const result = buyFromMorgue(state, this.random);
+      if (result.ok) {
+        bus.emit('sound', { id: 'body_fall', volume: 0.5 });
+        bus.emit('law:raise', { reason: 'morgue' });
+        bus.emit('campaign:changed', {});
+      }
+      bus.emit('banner:show', { title: 'The City Morgue', line: result.line });
+      return;
+    }
     if (stop.id === 'st_ambrose' && state.calendar.phase !== 'night') {
       bus.emit('banner:show', { title: 'Not by daylight', line: 'A hearse at the side gate, with no funeral. Come back after dark.' });
       return;
@@ -163,15 +259,19 @@ export class DrivingSystem implements GameSystem {
     state.hearse.at = stop.id;
     this.save();
     if (stop.id === 'home') {
-      // Back in the yard, the bay is emptied into the cellar and the leads go on.
+      // Back in the yard, the bay is emptied into the cellar. The leads are Anselm's to put on.
       state.hearse.cargo = false;
       state.hearse.hidden = false;
+      delete state.hearse.spot;
       if (state.job?.loaded) bus.emit('job:delivered', {});
       if (state.calendar.phase === 'night') bus.emit('night:ended', {});
-      bus.emit('location:travel', { to: 'kovar_house', entry: 'city_roads' });
-    } else {
-      bus.emit('location:travel', { to: ARRIVALS[stop.id]!, entry: 'hearse' });
+      bus.emit('location:travel', { to: 'kovar_house', entry: 'carriage' });
+      return;
     }
+    state.hearse.spot = { location: this.district, x: stop.position.x, z: stop.position.z, heading: stop.heading };
+    const door = ARRIVALS[stop.id];
+    if (door) bus.emit('location:travel', { to: door, entry: 'hearse' });
+    else bus.emit('hearse:dismount', {});
   }
 
   /** The body goes aboard, and the job stays open until she's parked. */
@@ -188,7 +288,16 @@ export class DrivingSystem implements GameSystem {
   }
 
   private save(): void {
-    this.state.hearse.charge = this.hearse.charge;
+    const { state, hearse } = this;
+    state.hearse.charge = hearse.charge;
+    if (this.mounted && state.hearse.at === 'street') state.hearse.spot = { location: this.district, x: hearse.x, z: hearse.z, heading: hearse.heading };
+  }
+
+  /** Crossing into the next district at the reins: it goes too. */
+  carryTo(location: District): void {
+    this.save();
+    this.state.hearse.at = 'street';
+    this.state.hearse.spot = { location, x: 0, z: 0, heading: 0 };
   }
 
   private drive(dt: number): void {
@@ -264,8 +373,12 @@ export class DrivingSystem implements GameSystem {
       this.stop = next;
       if (!next) bus.emit('interactable:removed', { id: STOP_ID });
     }
-    // The offer rides just ahead of the hearse, so anywhere in range of a stop will do, not one exact spot.
-    if (next) bus.emit('interactable:added', { id: STOP_ID, position: { x: hearse.x + Math.sin(hearse.heading), y: 0, z: hearse.z + Math.cos(hearse.heading) }, prompt: next.prompt });
+    // The offers ride just ahead of the hearse, so anywhere in range of a stop will do, not one exact spot.
+    const ahead = { x: hearse.x + Math.sin(hearse.heading), y: 0, z: hearse.z + Math.cos(hearse.heading) };
+    if (next) bus.emit('interactable:added', { id: STOP_ID, position: ahead, prompt: next.prompt, group: GROUP });
+    const still = Math.abs(hearse.speed) < 0.6 && !this.pursuit.active;
+    if (still) bus.emit('interactable:added', { id: DOWN_ID, position: ahead, prompt: 'Get down', group: GROUP });
+    else bus.emit('interactable:removed', { id: DOWN_ID });
     if (!this.arrived && !near) this.arrived = true;
   }
 
@@ -312,13 +425,27 @@ export class DrivingSystem implements GameSystem {
     const { hearse, state, stops } = this;
     const { phase } = state.calendar;
     const wanted = this.destination ?? (state.hearse.cargo ? (phase === 'night' ? 'home' : 'college') : phase === 'night' && !state.specimens.length ? 'st_ambrose' : 'home');
-    const stop = stops.find(({ id }) => id === wanted) ?? stops[0]!;
-    const dx = stop.position.x - hearse.x;
-    const dz = stop.position.z - hearse.z;
+    const here = stops.find(({ id }) => id === wanted);
+    let target: { x: number; z: number };
+    let name: string;
+    if (here) {
+      target = here.position;
+      name = here.name;
+    } else {
+      // Somewhere else in the city: point at the street that leads there.
+      const job = wanted === 'job' && state.job ? jobData.jobs[state.job.id] : undefined;
+      const district = (job?.stop?.location as District | undefined) ?? stopDistrict(wanted as 'home');
+      const edge = wayTo(this.district, district);
+      const stop = ROADS[district].stops.find(({ id }) => id === wanted);
+      name = `${stop?.name ?? job?.title ?? 'Home'}, ${edge ? STREETS[this.district]?.[edge.to] ?? '' : ''}`;
+      target = edge ? edgePoint(edge) : { x: hearse.x, z: hearse.z };
+    }
+    const dx = target.x - hearse.x;
+    const dz = target.z - hearse.z;
     const turn = angleDelta(hearse.heading, Math.atan2(dx, dz));
     this.bearing = turn;
     const arrow = ARROWS[Math.round((turn + Math.PI) / (Math.PI / 4)) % 8]!;
-    return `${stop.name} ${arrow} ${Math.round(Math.hypot(dx, dz) / 5) * 5} m`;
+    return `${name} ${arrow} ${Math.round(Math.hypot(dx, dz) / 5) * 5} m`;
   }
 
   private place(dt: number): void {
@@ -355,7 +482,24 @@ export class DrivingSystem implements GameSystem {
     bus.emit('banner:show', { title: 'The engine dies', line: 'It coughs, thinks about it, and catches again.' });
   }
 
+  /** Left standing: drawn once where it is, and nothing moves. */
+  private standing(): void {
+    if (this.placedParked) return;
+    const { hearse, model, solid } = this;
+    model.root.position.set(hearse.x, 0, hearse.z);
+    model.root.rotation.y = hearse.heading + Math.PI;
+    solid.position.set(hearse.x, 1.2, hearse.z);
+    solid.rotation.y = hearse.heading;
+    solid.computeWorldMatrix(true);
+    this.world.setDynamic('street_hearse', trianglesOf(solid));
+    this.placedParked = true;
+  }
+
   update(dt: number): void {
+    if (!this.mounted) {
+      this.standing();
+      return;
+    }
     this.sputter(dt);
     this.drive(dt);
     this.hideCargo(dt);
@@ -369,8 +513,8 @@ export class DrivingSystem implements GameSystem {
     this.save();
     this.unsubscribe.forEach((off) => off());
     this.unsubscribe = [];
-    this.bus.emit('interactable:removed', { id: STOP_ID });
-    this.bus.emit('interactable:removed', { id: CHECK_ID });
+    for (const id of [STOP_ID, CHECK_ID, DOWN_ID, MOUNT_ID]) this.bus.emit('interactable:removed', { id });
+    this.world.setDynamic('street_hearse', null);
     this.bus.emit('hearse:status', null);
     this.bus.emit('stealth:awareness', { level: 0 });
     this.bus.emit('work:progress', { share: null });

@@ -120,9 +120,15 @@ function createHook(game: Game) {
     face(x: number, z: number) {
       game.player!.faceTowards(x, z);
     },
+    /** The hearse at the reins, or null when Anselm is on foot or it isn't here. */
     hearse() {
-      const hearse = game.drive?.hearse;
+      const hearse = game.mounted ? game.drive?.hearse : undefined;
       return hearse ? { x: hearse.x, z: hearse.z, heading: hearse.heading, speed: hearse.speed, charge: hearse.charge, chased: game.drive!.pursuit.active } : null;
+    },
+    /** The hearse standing in this street, on foot. */
+    parkedHearse() {
+      const hearse = !game.mounted ? game.drive?.hearse : undefined;
+      return hearse ? { x: hearse.x, z: hearse.z, heading: hearse.heading } : null;
     },
     roadblock() {
       return game.drive ? roadblockFor(game.state) : null;
@@ -157,8 +163,12 @@ function createHook(game: Game) {
       const player = game.player;
       return player ? { crouched: player.crouched, lantern: player.lanternOpen, hood: player.hooded, carrying: player.carrying, task: player.task } : null;
     },
-    travel(to: string) {
-      return game.enterLocation(to);
+    /** For capturing views: Anselm out of the picture. */
+    hidePlayer() {
+      game.player?.model?.root.setEnabled(false);
+    },
+    travel(to: string, entry?: string) {
+      return game.enterLocation(to, entry);
     },
     clothSwing() {
       const model = game.player?.model;

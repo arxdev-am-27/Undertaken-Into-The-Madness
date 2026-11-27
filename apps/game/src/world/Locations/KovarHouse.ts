@@ -41,7 +41,7 @@ export async function buildKovarHouse(scene: Scene, assets: AssetManager, manife
     flight.forEach((step) => step.rearm());
   });
   const flight = [stairs('INT_stairs_up', 'SPAWN_attic'), stairs('INT_attic_stairs', 'SPAWN_from_attic')];
-  const from = arrivingFrom === 'city_roads' ? point('SPAWN_carriage') : arrivingFrom === 'cellar' ? point('SPAWN_cellar') : arrivingFrom === 'garage' || arrivingFrom === 'old_quarter' ? point('SPAWN_from_street') : point('SPAWN_player');
+  const from = arrivingFrom === 'carriage' ? point('SPAWN_carriage') : arrivingFrom === 'cellar' ? point('SPAWN_cellar') : arrivingFrom === 'garage' || arrivingFrom === 'old_quarter' ? point('SPAWN_from_street') : point('SPAWN_player');
   const home = state.hearse.at === 'home';
   const parked = point('SPAWN_vehicle');
   if (home) {
@@ -54,8 +54,11 @@ export async function buildKovarHouse(scene: Scene, assets: AssetManager, manife
     world.setDynamic('parked', trianglesOf(block));
   }
   const vehicleName = state.vehicle === 'runabout' ? 'runabout' : 'hearse';
+  const HEARSE = vehicleName === 'hearse' ? 'The hearse' : 'The runabout';
+  // Everything done to the hearse is offered from its side door.
+  const beside = { ...point('INT_vehicle'), z: point('INT_vehicle').z + 1.4 };
   return {
-    spawn: { ...from, yaw: arrivingFrom === 'city_roads' ? Math.PI / 2 : Math.PI },
+    spawn: { ...from, yaw: arrivingFrom === 'carriage' ? Math.PI / 2 : Math.PI },
     world,
     systems: [new WindowView(scene), 
       new Threshold(point('INT_to_parlor'), 0.8, (bus) => bus.emit('location:travel', { to: 'kovar_parlor', quiet: true })),
@@ -82,23 +85,32 @@ export async function buildKovarHouse(scene: Scene, assets: AssetManager, manife
       new Station('garage_bench', point('INT_garage'), () => 'Work at the bench', (bus) => bus.emit('screen:open', { id: 'garage' })),
       new Station('vehicle_swap', point('INT_swap'), (now) => (now.inventory.includes('runabout') && now.hearse.at === 'home' ? `Take the ${now.vehicle === 'hearse' ? 'runabout' : 'hearse'} out instead` : null), (bus, now) => {
         now.vehicle = now.vehicle === 'hearse' ? 'runabout' : 'hearse';
-        bus.emit('location:travel', { to: 'kovar_house', entry: 'city_roads', quiet: true });
+        bus.emit('location:travel', { to: 'kovar_house', entry: 'carriage', quiet: true });
       }),
-      new Station('hearse_load', point('INT_vehicle'), (now) => (now.vehicle === 'hearse' && now.hearse.at === 'home' && now.specimens.length > 0 && !now.hearse.cargo ? `Load the coffin bay: ${now.specimens.length} aboard` : null), (bus, now) => {
+      new Station('hearse_plug', beside, (now) => (now.vehicle !== 'hearse' || now.hearse.at !== 'home' ? null : now.hearse.plugged ? `Unhook the leads, ${Math.round(now.hearse.charge * 100)}% charged` : `Hook it to the dynamo, ${Math.round(now.hearse.charge * 100)}% charged`), (bus, now) => {
+        now.hearse.plugged = !now.hearse.plugged;
+        bus.emit('sound', { id: 'door_shut', volume: 0.35, rate: 1.6 });
+        if (now.hearse.plugged) bus.emit('banner:show', { title: 'On the leads', line: now.hearse.charge >= 1 ? 'The dynamo ticks over. The cells are already full.' : 'The dynamo hums. The cells fill while you see to the house, and overnight.' });
+        bus.emit('campaign:changed', {});
+      }, HEARSE),
+      new Station('hearse_load', beside, (now) => (now.vehicle === 'hearse' && now.hearse.at === 'home' && now.specimens.length > 0 && !now.hearse.cargo ? `Load the coffin bay: ${now.specimens.length} aboard` : null), (bus, now) => {
         now.hearse.cargo = true;
         bus.emit('sound', { id: 'body_fall', volume: 0.5 });
         bus.emit('campaign:changed', {});
-      }),
-      new Station('hearse_out', { ...point('INT_vehicle'), z: point('INT_vehicle').z + 1.4 }, (now) => (now.hearse.at !== 'home' ? 'Send for the hearse' : now.vehicle === 'runabout' ? 'Crank the runabout and drive out' : `Get in the ${vehicleName}, ${Math.round(now.hearse.charge * 100)}% charged`), (bus, now) => {
+      }, HEARSE),
+      new Station('hearse_out', beside, (now) => (now.hearse.at !== 'home' ? 'Send for the hearse' : now.vehicle === 'runabout' ? 'Crank the runabout and drive out' : `Get in the ${vehicleName}, ${Math.round(now.hearse.charge * 100)}% charged`), (bus, now) => {
         if (now.hearse.at !== 'home') {
           // Left at the college or the churchyard: a boy walks it round.
           now.hearse.at = 'home';
+          delete now.hearse.spot;
           bus.emit('banner:show', { title: 'Sent for', line: 'A boy from the livery brings it round, and takes a nickel for his trouble.' });
-          bus.emit('location:travel', { to: 'kovar_house', entry: 'city_roads', quiet: true });
+          bus.emit('location:travel', { to: 'kovar_house', entry: 'carriage', quiet: true });
           return;
         }
-        bus.emit('location:travel', { to: 'city_roads' });
-      }),
+        // The leads come off as it rolls out.
+        now.hearse.plugged = false;
+        bus.emit('location:travel', { to: 'old_quarter', entry: 'garage_drive' });
+      }, HEARSE),
       new Curios('kovar_house'),
     ],
     followPlayer: (getter) => {

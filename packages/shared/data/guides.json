@@ -1,7 +1,7 @@
 [
   {"id": "guide_controls", "on": "enter:kovar_parlor", "opens": "controls"},
   {"id": "guide_hearse", "on": "focus:hearse_out"},
-  {"id": "guide_driving", "on": "enter:city_roads"},
+  {"id": "guide_driving", "on": "drive"},
   {"id": "guide_streetcar", "on": "focus:cab_hill"},
   {"id": "guide_classes", "on": "enter:ashcombe"},
   {"id": "guide_study", "on": "focus:attic_study"},

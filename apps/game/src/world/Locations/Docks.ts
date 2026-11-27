@@ -13,6 +13,8 @@ import { Lantern } from '../Lantern';
 import { Portal } from '../Portal';
 import { Station } from '../Station';
 import { loadBakedLocation } from './Baked';
+import { StreetEdges } from '../StreetEdges';
+import { streetHearse, walkSpawn } from './StreetHearse';
 import type { LocationContent } from './Location';
 
 const HOURS = {
@@ -49,7 +51,7 @@ class Air implements GameSystem {
 }
 
 /** The quay. Quiet by day. If Anselm defied Moll, her crew own it after dark. */
-export async function buildDocks(scene: Scene, assets: AssetManager, manifest: LocationManifest, arrivingFrom: string | null, _input: InputManager, state: GameState): Promise<LocationContent> {
+export async function buildDocks(scene: Scene, assets: AssetManager, manifest: LocationManifest, arrivingFrom: string | null, input: InputManager, state: GameState): Promise<LocationContent> {
   const hour = HOURS[state.calendar.phase];
   const sea = Color3.FromHexString(hour.sea);
   const coal = Color3.FromHexString(hour.coal);
@@ -63,10 +65,10 @@ export async function buildDocks(scene: Scene, assets: AssetManager, manifest: L
   const night = state.calendar.phase === 'night';
   const hostile = night && state.flags.includes('moll_defied');
   const lantern = new Lantern(scene);
-  const home = arrivingFrom === 'moll_warehouse' ? point('SPAWN_from_moll') : arrivingFrom === 'hearse' ? point('SPAWN_hearse') : point('SPAWN_player');
-  const leaving = (now: GameState) => now.hearse.at === 'docks';
+  const hearse = await streetHearse(scene, assets, state, 'docks', arrivingFrom, point, input, world);
+  const home = arrivingFrom === 'moll_warehouse' ? { ...point('SPAWN_from_moll'), yaw: -Math.PI / 2 } : null;
   return {
-    spawn: { ...home, yaw: arrivingFrom === 'moll_warehouse' ? -Math.PI / 2 : Math.PI },
+    spawn: hearse?.spawn ?? home ?? walkSpawn('docks', arrivingFrom, point) ?? { ...point('SPAWN_player'), yaw: Math.PI },
     world,
     systems: [new Atmosphere(scene, state, { density: 0.03, lamps, mist: 0.5, ownFogColour: true }), 
       lantern,
@@ -75,12 +77,11 @@ export async function buildDocks(scene: Scene, assets: AssetManager, manifest: L
         if (night) return { title: 'Barred', line: 'Whatever is done in there after dark, it is done with the door barred.' };
         return state.flags.includes('moll_defied') ? { title: 'Barred', line: '"She\'s not at home to you," says a voice through the planks.' } : null;
       }),
-      new Station('quay_out', point('INT_exit'), (now) => (leaving(now) ? 'Back to the hearse' : 'Walk back up to the Old Quarter'), (bus, now) => {
-        bus.emit('sound', { id: 'door_shut', volume: 0.4 });
-        bus.emit('location:travel', { to: leaving(now) ? 'city_roads' : 'old_quarter' });
-      }),
+      new StreetEdges('docks', undefined, scene),
+      ...(hearse ? [hearse.drive] : []),
       new Station('berth', point('INT_berth'), () => 'Read the ship\'s name', (bus) => bus.emit('banner:show', { title: 'S.S. MARGARITA', line: 'Bound for Lisbon and the Adriatic, says the agent\'s board. You stood on a quay like this one in Vesz, seeing someone off.' })),
     ],
+    ...(hearse ? { drive: hearse.drive } : {}),
     followPlayer: (player) => lantern.follow(player),
     surface: 'stone',
     ambience: 'amb_street',

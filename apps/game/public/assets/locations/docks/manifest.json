@@ -1,10 +1,13 @@
 {
   "location": "docks",
-  "version": "0.4.0",
-  "sizeBytes": 7093680,
+  "version": "0.6.0",
+  "sizeBytes": 12463656,
   "assets": {
     "models": [
-      "env_docks.glb"
+      "env_docks.glb",
+      "prop_hearse.glb",
+      "prop_runabout.glb",
+      "prop_mounted.glb"
     ],
     "textures": [],
     "audio": [
@@ -15,6 +18,7 @@
     "chr_anselm.glb",
     "chr_rival.glb",
     "chr_bruiser.glb",
-    "prop_weapons.glb"
+    "prop_weapons.glb",
+    "chr_constable.glb"
   ]
 }

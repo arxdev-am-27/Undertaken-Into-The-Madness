@@ -1,6 +1,6 @@
 ext {
-    gameVersionCode = 11
-    gameVersionName = '0.4.0'
+    gameVersionCode = 13
+    gameVersionName = '0.6.0'
     minSdkVersion = 26
     compileSdkVersion = 36
     targetSdkVersion = 35

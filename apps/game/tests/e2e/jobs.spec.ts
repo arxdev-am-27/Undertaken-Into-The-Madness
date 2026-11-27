@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { boot, goTo, nextFrames } from './helpers';
+import { boot, goTo, nextFrames, pick } from './helpers';
 
 const state = (page: Page) => page.evaluate(() => window.__undertaken!.campaign());
 const go = async (page: Page, location: string) => {
@@ -25,6 +25,7 @@ test('Tobias offers work, and a debt is collected at the door', async ({ page })
   await goTo(page, -3.9, 6, -5.1, 6);
   await expect(page.locator('.prompt')).toContainText('Knock for Mr. Hobb', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Knock for Mr. Hobb');
   await expect.poll(async () => (await state(page)).money, { timeout: 10_000 }).toBe(before.money + 6);
   const after = await state(page);
   expect(after.job).toBeNull();
@@ -40,17 +41,21 @@ test('a pickup: into the hearse from the garage, load up, park at the shop, get 
   await goTo(page, 2, -15, 1, -15);
   await expect(page.locator('.prompt')).toContainText('Get in the hearse', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
-  await page.waitForFunction(() => window.__undertaken!.state() === 'city_roads' && window.__undertaken!.hearse() !== null, undefined, { timeout: 60_000 });
+  await pick(page, 'Get in the hearse');
+  await page.waitForFunction(() => window.__undertaken!.state() === 'old_quarter' && window.__undertaken!.hearse() !== null, undefined, { timeout: 60_000 });
   await expect(page.locator('body')).toHaveClass(/driving/);
 
-  await page.evaluate(() => window.__undertaken!.placeHearse(-70, -10, 0));
+  // Up Hill Road, where the man is waiting in the alley.
+  await page.evaluate(() => window.__undertaken!.placeHearse(29, 9.6, Math.PI / 2));
   await expect(page.locator('.prompt')).toContainText('Collect the man in the alley', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Collect the man in the alley');
   await expect.poll(async () => (await state(page)).job?.loaded, { timeout: 10_000 }).toBe(true);
 
-  await page.evaluate(() => window.__undertaken!.placeHearse(68, 7.75, Math.PI));
-  await expect(page.locator('.prompt')).toContainText('Park in the garage', { timeout: 15_000 });
+  await page.evaluate(() => window.__undertaken!.placeHearse(-1.9, 9, Math.PI));
+  await expect(page.locator('.prompt')).toContainText('Back into the garage', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Back into the garage');
   await page.waitForFunction(() => window.__undertaken!.state() === 'kovar_house', undefined, { timeout: 60_000 });
   await expect.poll(async () => (await state(page)).money, { timeout: 10_000 }).toBe(before.money + 12);
   expect(errors).toEqual([]);

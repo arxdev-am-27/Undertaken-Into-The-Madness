@@ -33,6 +33,10 @@ export interface EvidenceItem {
   discovered: boolean;
   /** Left while the hood was on, so a description points at a hooded figure. */
   hooded: boolean;
+  /** For a body: whose. A watchman's or constable's left in the open brings the police to Kovar & Sons. */
+  kind?: string;
+  /** For a body: dragged out of sight. Found later, it's a mystery, not a charge. */
+  concealed?: boolean;
 }
 
 export type MissionStatus = 'locked' | 'active' | 'done';
@@ -45,6 +49,8 @@ export interface GameState {
   grades: number;
   standing: number;
   insight: number;
+  /** Experience in what Anselm does with his hands, gained by doing it (`systems/Practice.ts`). */
+  practice?: { melee: number; digging: number; carrying: number; agility: number };
   skills: Record<SkillTrack, number>;
   /** The current term's bill is settled. */
   tuitionPaid: boolean;
@@ -94,8 +100,12 @@ export interface GameState {
     hidden: boolean;
     /** A body is aboard. */
     cargo: boolean;
-    /** Where it stands: `home`, `st_ambrose`, `college` or `docks`. */
+    /** Where it stands: `home`, `st_ambrose`, `college`, `docks`, or `street` (anywhere else it was left; see `spot`). */
     at: string;
+    /** On the dynamo's leads in the garage: only then does it charge. */
+    plugged?: boolean;
+    /** Where it was left, when it's out: a district's street and the spot on it. */
+    spot?: { location: string; x: number; z: number; heading: number };
   };
   /** Which vehicle goes out of the yard. */
   vehicle: 'hearse' | 'runabout';

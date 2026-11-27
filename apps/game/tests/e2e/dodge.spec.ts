@@ -38,12 +38,12 @@ test('a dodge with no direction steps straight back, and a wall stops it', async
   expect(end.z).toBeGreaterThan(start.z + 1);
   expect(Math.abs(end.x - start.x)).toBeLessThan(0.4);
 
-  // Spawned facing the warehouse at the street's end, a dodge forward can't pass through it.
-  await place(page, 1.6, 0, 37, 0);
+  // Facing the Chronicle's railings and front, a dodge forward can't pass through them.
+  await place(page, -4.0, 0, -22, -Math.PI / 2);
   await page.keyboard.down('KeyW');
   await page.keyboard.press('Space');
   await page.waitForTimeout(600);
   await page.keyboard.up('KeyW');
-  expect((await player(page)).z).toBeLessThan(38);
+  expect((await player(page)).x).toBeGreaterThan(-5.4);
   expect(errors).toEqual([]);
 });

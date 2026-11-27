@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { boot, goTo, nextFrames, place, player } from './helpers';
+import { boot, goTo, nextFrames, place, player, pick } from './helpers';
 
 const job = (page: import('@playwright/test').Page) => page.evaluate(() => window.__undertaken!.job());
 
@@ -8,6 +8,7 @@ test('choosing a notice at the parlor sets the night\'s grave', async ({ page })
   await place(page, -4.6, 0, -8.2, -Math.PI / 2);
   await expect(page.locator('.prompt')).toContainText('death notices', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'death notices');
   await expect(page.locator('.notice')).toHaveCount(3, { timeout: 10_000 });
   await page.locator('.notice').first().dispatchEvent('pointerup');
   await expect(page.locator('.paper')).toBeHidden();
@@ -30,9 +31,11 @@ test('the full job: dig the grave, take the body, and carry it out of the gate',
   await place(page, 19.2, 0, -52, Math.PI / 2 + Math.PI);
   await expect(page.locator('.prompt')).toContainText('Dig for Ada Rusk', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Dig for Ada Rusk');
   await expect(page.locator('.work-bar')).toBeVisible({ timeout: 10_000 });
   await expect(page.locator('.prompt')).toContainText('Take the body', { timeout: 90_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Take the body');
   await expect.poll(async () => (await job(page)).carrying, { timeout: 10_000 }).toBe('Ada Rusk');
   expect((await job(page)).openGraves).toEqual([1]);
 
@@ -43,6 +46,7 @@ test('the full job: dig the grave, take the body, and carry it out of the gate',
   await place(page, 0, 0, -39.2, 0);
   await expect(page.locator('.prompt')).toContainText('Carry the sack out', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Carry the sack out');
   await page.waitForFunction(() => window.__undertaken!.state() === 'old_quarter', undefined, { timeout: 60_000 });
   const done = await job(page);
   expect(done).toMatchObject({ target: null, carrying: null, specimens: 1 });
@@ -132,6 +136,7 @@ test('the stones can be read', async ({ page }) => {
   await place(page, 8.4, 0, -50, Math.PI / 2);
   await expect(page.locator('.prompt')).toContainText('Read the stone', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Read the stone');
   await expect(page.locator('.banner')).toContainText('LENORE', { timeout: 10_000 });
   expect(errors).toEqual([]);
 });

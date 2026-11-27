@@ -1,7 +1,7 @@
 import type { District, GameState } from '@undertaken/shared';
 import type { EventBus } from '../core/EventBus';
 import type { GameSystem } from '../core/GameSystem';
-import { arrestDue, dawn, districtOf, leaveEvidence, levelName, raise, shedHood } from './Law';
+import { arrestDue, concealBody, dawn, districtOf, leaveEvidence, levelName, openMurder, raise, shedHood } from './Law';
 
 /** Suspicion and Evidence. They only ever change here, in answer to what happened. */
 export class LawSystem implements GameSystem {
@@ -31,7 +31,11 @@ export class LawSystem implements GameSystem {
       bus.on('combat:gunshot', () => this.record('gunshot')),
       bus.on('combat:kill', ({ id }) => {
         this.record(id === 'constable' ? 'harmed_constable' : 'kill');
-        leaveEvidence(state, 'body', this.district, state.hooded);
+        leaveEvidence(state, 'body', this.district, state.hooded, id);
+      }),
+      bus.on('body:hidden', ({ kind }) => {
+        concealBody(state, kind);
+        this.record('body_hidden');
       }),
       bus.on('law:raise', ({ reason }) => this.record(reason)),
       bus.on('stealth:awareness', ({ level }) => {
@@ -56,6 +60,11 @@ export class LawSystem implements GameSystem {
     const { state, bus } = this;
     if (state.calendar.day === this.lastDay) return;
     this.lastDay = state.calendar.day;
+    // A watchman or a constable left lying where he fell: by first light it's murder, and the trail leads to the shop.
+    if (openMurder(state)) {
+      bus.emit('game:over', { reason: 'arrested', detail: 'murder' });
+      return;
+    }
     const found = dawn(state, this.random);
     if (found > 0) bus.emit('imp:speaks', { text: 'They found it. Read the papers, go on.' });
     bus.emit('campaign:changed', {});

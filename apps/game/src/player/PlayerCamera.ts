@@ -15,7 +15,7 @@ import { CameraRig } from './CameraRig';
 /** Drives a Babylon camera from the pure rig. */
 export class PlayerCamera implements GameSystem {
   readonly rig = new CameraRig(Config.camera);
-  private readonly camera: FreeCamera;
+  readonly camera: FreeCamera;
   private bus!: EventBus;
   private unsubscribe: (() => void) | null = null;
   private feet: Vec3 | null = null;

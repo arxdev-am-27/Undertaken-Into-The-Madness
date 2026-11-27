@@ -10,16 +10,17 @@ const { version } = JSON.parse(await import('node:fs').then((fs) => fs.readFileS
 
 const locations = {
   test_street: { models: [], textures: [], audio: ['amb_street'], shared: [] },
-  old_quarter: { models: ['env_old_quarter.glb', 'prop_rider.glb', 'prop_carriage.glb', 'prop_runabout.glb', 'prop_hearse.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_townsman.glb', 'chr_student.glb'] },
+  old_quarter: { models: ['env_old_quarter.glb', 'prop_rider.glb', 'prop_carriage.glb', 'prop_runabout.glb', 'prop_hearse.glb', 'prop_mounted.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_townsman.glb', 'chr_student.glb', 'chr_townswoman.glb', 'chr_carter.glb', 'chr_constable.glb'] },
   kovar_parlor: { models: ['env_kovar_parlor.glb'], textures: [], audio: ['amb_parlor'], shared: ['chr_anselm.glb', 'chr_tobias.glb', 'chr_hale.glb', 'chr_prosper.glb'] },
   kovar_house: { models: ['env_kovar_house.glb', 'prop_hearse.glb', 'prop_runabout.glb'], textures: [], audio: ['amb_parlor'], shared: ['chr_anselm.glb'] },
   ashcombe: { models: ['env_ashcombe.glb'], textures: [], audio: ['amb_parlor'], shared: ['chr_anselm.glb', 'chr_wren.glb', 'chr_townsman.glb', 'chr_student.glb'] },
-  college_hill: { models: ['env_college_hill.glb', 'prop_rider.glb', 'prop_carriage.glb', 'prop_runabout.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_townsman.glb', 'chr_student.glb'] },
+  college_hill: { models: ['env_college_hill.glb', 'prop_rider.glb', 'prop_carriage.glb', 'prop_runabout.glb', 'prop_hearse.glb', 'prop_mounted.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_townsman.glb', 'chr_student.glb', 'chr_townswoman.glb', 'chr_carter.glb', 'chr_constable.glb'] },
   ashcombe_mansion: { models: ['env_ashcombe_mansion.glb'], textures: [], audio: ['amb_parlor'], shared: ['chr_anselm.glb', 'chr_clara.glb'] },
-  merchants_row: { models: ['env_merchants_row.glb', 'prop_rider.glb', 'prop_carriage.glb', 'prop_runabout.glb', 'prop_van.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_townsman.glb', 'chr_student.glb'] },
-  docks: { models: ['env_docks.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_rival.glb', 'chr_bruiser.glb', 'prop_weapons.glb'] },
+  merchants_row: { models: ['env_merchants_row.glb', 'prop_rider.glb', 'prop_carriage.glb', 'prop_runabout.glb', 'prop_van.glb', 'prop_hearse.glb', 'prop_mounted.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_townsman.glb', 'chr_student.glb', 'chr_townswoman.glb', 'chr_carter.glb', 'chr_constable.glb'] },
+  docks: { models: ['env_docks.glb', 'prop_hearse.glb', 'prop_runabout.glb', 'prop_mounted.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_rival.glb', 'chr_bruiser.glb', 'prop_weapons.glb', 'chr_constable.glb'] },
   moll_warehouse: { models: ['env_moll_warehouse.glb'], textures: [], audio: ['amb_parlor'], shared: ['chr_anselm.glb', 'chr_moll.glb', 'chr_bruiser.glb'] },
-  city_roads: { models: ['env_city_roads.glb', 'prop_hearse.glb', 'prop_runabout.glb', 'prop_mounted.glb', 'prop_rider.glb', 'prop_carriage.glb'], textures: [], audio: ['amb_street'], shared: ['chr_constable.glb', 'chr_townsman.glb', 'chr_student.glb'] },
+  blackwater_hill: { models: ['env_blackwater_hill.glb', 'prop_rider.glb', 'prop_carriage.glb', 'prop_runabout.glb', 'prop_hearse.glb', 'prop_mounted.glb'], textures: [], audio: ['amb_street'], shared: ['chr_anselm.glb', 'chr_townsman.glb', 'chr_student.glb', 'chr_townswoman.glb', 'chr_carter.glb', 'chr_constable.glb'] },
+  ashworth_grounds: { models: ['env_ashworth_grounds.glb', 'prop_hearse.glb', 'prop_runabout.glb', 'prop_mounted.glb'], textures: [], audio: ['amb_churchyard'], shared: ['chr_anselm.glb', 'chr_constable.glb'] },
   st_ambrose: { models: ['env_st_ambrose.glb'], textures: [], audio: ['amb_churchyard'], shared: ['chr_anselm.glb', 'chr_watchman.glb', 'chr_constable.glb', 'chr_rival.glb', 'chr_bruiser.glb', 'prop_grave.glb', 'prop_weapons.glb'] },
 };
 

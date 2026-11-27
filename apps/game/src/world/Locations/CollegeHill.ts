@@ -14,6 +14,8 @@ import { Station } from '../Station';
 import { courtyardCrowd, PIKE, PIKE_TALK } from '../crowds';
 import { complete, errandStage, meet } from '../../systems/Errands';
 import { loadBakedLocation } from './Baked';
+import { StreetEdges } from '../StreetEdges';
+import { streetHearse, walkSpawn } from './StreetHearse';
 import type { LocationContent } from './Location';
 
 const HOURS = {
@@ -24,7 +26,7 @@ const HOURS = {
 };
 
 /** Above the worst of the fog: the college front, the Ashcombe house, and electric lamps that make no sound. */
-export async function buildCollegeHill(scene: Scene, assets: AssetManager, manifest: LocationManifest, arrivingFrom: string | null, _input: InputManager, state: GameState): Promise<LocationContent> {
+export async function buildCollegeHill(scene: Scene, assets: AssetManager, manifest: LocationManifest, arrivingFrom: string | null, input: InputManager, state: GameState): Promise<LocationContent> {
   const hour = HOURS[state.calendar.phase];
   scene.metadata = { wind: 0.8 };
   const sky = new HemisphericLight('light_sky', new Vector3(0.1, 1, 0.1), scene);
@@ -33,10 +35,11 @@ export async function buildCollegeHill(scene: Scene, assets: AssetManager, manif
   sky.intensity = hour.sky;
 
   const { world, point, lamps } = await loadBakedLocation(scene, assets, manifest.assets.models[0]!, new Set(['mat_glow', 'mat_sign_clock']), HOURS.morning.gain);
-  const spawn = arrivingFrom === 'garden' ? { ...point('SPAWN_green'), yaw: -Math.PI / 2 }
+  const hearse = await streetHearse(scene, assets, state, 'college_hill', arrivingFrom, point, input, world);
+  const spawn = hearse?.spawn ?? walkSpawn('college_hill', arrivingFrom, point) ?? (arrivingFrom === 'garden' ? { ...point('SPAWN_green'), yaw: -Math.PI / 2 }
     : arrivingFrom === 'ashcombe' ? { ...point('SPAWN_college'), yaw: Math.PI / 2 }
     : arrivingFrom === 'ashcombe_mansion' ? { ...point('SPAWN_mansion'), yaw: -Math.PI / 2 }
-    : { ...point('SPAWN_player'), yaw: Math.PI };
+    : { ...point('SPAWN_player'), yaw: Math.PI });
   const plan = streetPlan(2.2, -22, 34, [[4.7, -23, 30], [-4.7, 30, -24]]);
   // Students cross the green by its paths, clear of the sundial in the middle.
   plan.walks.push([{ x: -31.5, z: -3.15 }, { x: -67.5, z: -3.15 }], [{ x: -50.6, z: 19 }, { x: -50.6, z: -23 }]);
@@ -55,6 +58,8 @@ export async function buildCollegeHill(scene: Scene, assets: AssetManager, manif
       }),
       new Portal('omnibus_down', point('INT_omnibus'), 'Ride the streetcar down to the Old Quarter', 'old_quarter'),
       new Portal('door_garden', point('INT_garden_door'), 'Go in by the garden door', 'ashcombe'),
+      new StreetEdges('college_hill', undefined, scene),
+      ...(hearse ? [hearse.drive] : []),
       new Station('talk_pike', PIKE_TALK, (now) => {
         if (!pikeHere) return null;
         const stage = errandStage(now, 'bone_saw');
@@ -78,6 +83,7 @@ export async function buildCollegeHill(scene: Scene, assets: AssetManager, manif
         }
       }),
     ],
+    ...(hearse ? { drive: hearse.drive } : {}),
     // Edmund Pike on his bench by day, and students about the green.
     residents: pikeHere ? [{ id: 'student', ...PIKE, clip: 'sit' }] : [],
     extras: courtyardCrowd(state.calendar.phase),

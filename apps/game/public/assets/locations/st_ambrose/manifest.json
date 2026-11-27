@@ -1,7 +1,7 @@
 {
   "location": "st_ambrose",
-  "version": "0.4.0",
-  "sizeBytes": 8619196,
+  "version": "0.6.0",
+  "sizeBytes": 10666220,
   "assets": {
     "models": [
       "env_st_ambrose.glb"

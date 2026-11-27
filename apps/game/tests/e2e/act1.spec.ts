@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { boot, goTo, nextFrames, place } from './helpers';
+import { boot, goTo, nextFrames, place, pick, goOn } from './helpers';
 
 const state = (page: Page) => page.evaluate(() => window.__undertaken!.campaign());
 const go = async (page: Page, id: string) => {
@@ -25,6 +25,9 @@ async function use(page: Page, prompt: string, x: number, z: number, faceX: numb
   await goTo(page, x, z, faceX, faceZ);
   await expect(page.locator('.prompt')).toContainText(prompt, { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  // Several offers in one place open a box to pick from.
+  const offer = page.locator('.dialogue-choices button', { hasText: prompt });
+  if (await offer.count()) await offer.first().click();
 }
 
 test('Mission 06, Moll\'s terms and Mission 07, to the end of Act I', async ({ page }) => {
@@ -47,7 +50,7 @@ test('Mission 06, Moll\'s terms and Mission 07, to the end of Act I', async ({ p
   await expect(objective(page)).toContainText('Tobias wants a word');
 
   // 06: a notice, a grave, and someone in it.
-  await use(page, 'Speak to Tobias', -2.2, -6, -2.2, -7);
+  await use(page, 'Talk', -2.2, -6, -2.2, -7);
   await talkThrough(page);
   await expect(objective(page)).toContainText('death notices');
   await page.evaluate(() => {
@@ -61,6 +64,7 @@ test('Mission 06, Moll\'s terms and Mission 07, to the end of Act I', async ({ p
   await place(page, 19.2, 0, -52, Math.PI / 2 + Math.PI);
   await expect(page.locator('.prompt')).toContainText('Dig for Ada Rusk', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Dig for Ada Rusk');
   await expect(page.locator('.prompt')).toContainText('Lift the lid', { timeout: 90_000 });
   expect((await state(page)).soiled).toBe(1);
   await page.keyboard.press('KeyE');
@@ -68,17 +72,25 @@ test('Mission 06, Moll\'s terms and Mission 07, to the end of Act I', async ({ p
   expect((await state(page)).flags).toContain('premature_rescued');
   await expect(page.locator('.prompt')).toContainText('Carry him out', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Carry him out');
   await expect(page.locator('.prompt')).toContainText('Fill in', { timeout: 15_000 });
   expect((await state(page)).carrying).toBeNull();
   await page.evaluate(() => window.__undertaken!.signal('night:ended'));
   await talkThrough(page);
 
-  // Moll: down the alley, and a price.
+  // Moll: down Wharf Lane, and a price.
   await expect(objective(page)).toContainText('unsigned note');
   await page.evaluate(() => { window.__undertaken!.campaign().calendar.phase = 'morning'; });
   await go(page, 'old_quarter');
-  await use(page, 'alley to the Docks', 4.6, 11.2, 5.4, 11.2);
-  await page.waitForFunction(() => window.__undertaken!.state() === 'docks', undefined, { timeout: 60_000 });
+  await place(page, -61, 0.3, -17.9, -Math.PI / 2, 0.1);
+  await page.keyboard.down('KeyW');
+  await goOn(page, 'blackwater_hill');
+  await page.keyboard.up('KeyW');
+  // Across the Hill and down Harbour Road.
+  await place(page, 60, 0.3, 33, Math.PI / 2, 0.1);
+  await page.keyboard.down('KeyW');
+  await goOn(page, 'docks');
+  await page.keyboard.up('KeyW');
   await use(page, 'chalk mark', 7.6, -1.4, 8.7, -1.4);
   await page.waitForFunction(() => window.__undertaken!.state() === 'moll_warehouse', undefined, { timeout: 60_000 });
   await use(page, 'woman at the table', 1.6, -9.6, 1.6, -10.6);
@@ -139,9 +151,10 @@ test('the shops, the wardrobe, the garage and the exam', async ({ page }) => {
   expect((await state(page)).garage).toHaveLength(1);
 
   await page.evaluate(() => Object.assign(window.__undertaken!.campaign().calendar, { day: 31, phase: 'morning', term: 2 }));
-  await page.evaluate(() => window.__undertaken!.openScreen('exam'));
-  for (let guard = 0; guard < 8 && !(await page.locator('.exam').textContent())?.includes('Papers In'); guard++) await page.locator('.exam .panel-sheet > button').first().click();
-  await page.locator('.exam .panel-close').click();
+  // The exam is put to him in the theatre: no paper to click through, the answers are his.
+  await go(page, 'ashcombe');
+  await use(page, 'Sit the exam', 10.9, -9, 9.7, -9);
+  await expect(page.locator('.banner')).toContainText('Papers in', { timeout: 20_000 });
   const sat = await state(page);
   expect(sat.examsSat).toContain(2);
   expect(sat.calendar.phase).toBe('afternoon');
@@ -167,18 +180,29 @@ test('the runabout goes out instead of the hearse, and the Docks are on the road
     const now = window.__undertaken!.campaign();
     now.vehicle = 'runabout';
     now.inventory.push('runabout');
+    now.missions.fresh_material = 'done';
   });
-  await go(page, 'city_roads');
+  await page.evaluate(() => window.__undertaken!.travel('old_quarter', 'garage_drive'));
+  await page.waitForFunction(() => window.__undertaken!.state() === 'old_quarter' && window.__undertaken!.hearse() !== null, undefined, { timeout: 60_000 });
+  await page.evaluate(() => window.__undertaken!.placeHearse(-63, -13.4, -Math.PI / 2));
+  await page.keyboard.down('KeyW');
+  await goOn(page, 'blackwater_hill');
+  await page.keyboard.up('KeyW');
   await page.waitForFunction(() => window.__undertaken!.hearse() !== null, undefined, { timeout: 60_000 });
-  await page.evaluate(() => window.__undertaken!.placeHearse(30, 50, Math.PI / 2));
+  await page.evaluate(() => window.__undertaken!.placeHearse(63, 29, Math.PI / 2));
+  await page.keyboard.down('KeyW');
+  await goOn(page, 'docks');
+  await page.keyboard.up('KeyW');
+  await page.waitForFunction(() => window.__undertaken!.hearse() !== null, undefined, { timeout: 60_000 });
+  await page.evaluate(() => window.__undertaken!.placeHearse(-3, 37, Math.PI));
   await expect(page.locator('.prompt')).toContainText('quay', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
-  await page.waitForFunction(() => window.__undertaken!.state() === 'docks', undefined, { timeout: 60_000 });
+  await pick(page, 'quay');
   expect((await state(page)).hearse.at).toBe('docks');
   expect(errors).toEqual([]);
 });
 
-for (const location of ['college_hill', 'ashcombe_mansion', 'merchants_row', 'docks', 'moll_warehouse']) {
+for (const location of ['college_hill', 'ashcombe_mansion', 'merchants_row', 'docks', 'moll_warehouse', 'blackwater_hill', 'ashworth_grounds']) {
   test(`${location} loads clean and stays inside the mobile budgets`, async ({ page }) => {
     const errors = await boot(page, location);
     await nextFrames(page, 4);

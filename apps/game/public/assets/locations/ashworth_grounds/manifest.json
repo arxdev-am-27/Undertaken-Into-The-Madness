@@ -1,0 +1,21 @@
+{
+  "location": "ashworth_grounds",
+  "version": "0.6.0",
+  "sizeBytes": 10680044,
+  "assets": {
+    "models": [
+      "env_ashworth_grounds.glb",
+      "prop_hearse.glb",
+      "prop_runabout.glb",
+      "prop_mounted.glb"
+    ],
+    "textures": [],
+    "audio": [
+      "amb_churchyard"
+    ]
+  },
+  "shared": [
+    "chr_anselm.glb",
+    "chr_constable.glb"
+  ]
+}

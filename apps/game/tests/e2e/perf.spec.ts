@@ -63,12 +63,14 @@ for (const [location, spots] of Object.entries({
   });
 }
 
-test('the driving roads stay inside the mobile budgets', async ({ page }) => {
-  const errors = await boot(page, 'city_roads');
+test('driving the Old Quarter stays inside the mobile budgets', async ({ page }) => {
+  const errors = await boot(page, 'kovar_house');
+  await page.evaluate(() => window.__undertaken!.travel('old_quarter', 'garage_drive'));
   await page.waitForFunction(() => window.__undertaken!.hearse() !== null, undefined, { timeout: 60_000 });
   let peakDraws = 0;
   let peakTriangles = 0;
-  for (const [x, z, heading] of [[70, 10, Math.PI], [0, -50, Math.PI / 2], [-130, 10, Math.PI]] as const) {
+  // Down High Street, along Wharf Lane, and up Hill Road.
+  for (const [x, z, heading] of [[-1.9, 40, Math.PI], [-1.9, -20, 0], [-30, -13.4, -Math.PI / 2], [30, 9.6, Math.PI / 2]] as const) {
     await page.evaluate(([a, b, c]) => window.__undertaken!.placeHearse(a, b, c), [x, z, heading]);
     await page.evaluate(() => window.__undertaken!.stats());
     await nextFrames(page, 2);
@@ -76,7 +78,7 @@ test('the driving roads stay inside the mobile budgets', async ({ page }) => {
     peakDraws = Math.max(peakDraws, stats.drawCalls);
     peakTriangles = Math.max(peakTriangles, stats.activeTriangles);
   }
-  console.log(`city_roads: peak draw calls ${peakDraws}, peak triangles ${peakTriangles}`);
+  console.log(`old_quarter driving: peak draw calls ${peakDraws}, peak triangles ${peakTriangles}`);
   expect(peakDraws).toBeLessThanOrEqual(budget.drawCalls);
   expect(peakTriangles).toBeLessThanOrEqual(budget.triangles);
   expect(errors).toEqual([]);

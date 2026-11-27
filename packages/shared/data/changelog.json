@@ -1,64 +1,94 @@
 [
-  {
-    "version": "0.4.0",
-    "title": "Class is in session",
-    "notes": [
-      "Lectures are now played out in the anatomy theatre: students at the rails, Dr. Wren at the table, a new subject each day. The first morning has its own scene.",
-      "Ashcombe College rebuilt from the concept art: red brick and sandstone, pointed windows, a clock tower with turrets and a spire, the double stair, and a front garden behind railings.",
-      "The college green behind it, after Brown University's Main Green: elms over lawns, paths, a sundial, a hall with a cupola and a temple front, students on the benches. In through the iron gates off the street.",
-      "Edmund Pike, on a bench on the green, has a favour to ask, and the bone saw is how he'll thank you.",
-      "Behind the Ashcombe house, a walled garden and a conservatory between the neighbours' villas. At the top of the line, a lookout over the city.",
-      "Horses and carriages face the way they're going. They curve round corners, ease to a stop for whatever's ahead, and walk in four beats, with a driver or rider on board.",
-      "Passers-by stroll at their own pace, stop now and then, turn round at the end of the street and step aside for you.",
-      "Tobias explains the buttons on your first evening and gives you a card of every control. It's under Settings too.",
-      "Fixed: the thin lines that flickered along walls and edges as you moved.",
-      "Smaller downloads: every place loads about half as much."
-    ]
-  },
-  {
-    "version": "0.3.0",
-    "title": "The city comes alive",
-    "notes": [
-      "A sky at last: a moon, a skyline of spires, thick fog, lamp glow and ground mist, on a clock that runs through each part of the day.",
-      "Kovar & Sons rebuilt from the concept art: the pointed gable, the oval attic window, a stone garage, and a parlor and back rooms twice the size, and far brighter.",
-      "Far smoother everywhere: rounded edges, softer light, sharper textures and higher resolution on every setting.",
-      "The hearse now waits in the garage. Get in, and you're out on the street by the shop. Drive up to the doors to park.",
-      "Walk through rooms without a prompt: only front doors ask. Loading shows the title, in silence.",
-      "Jobs: Tobias offers debts to collect and bodies to pick up from homes and crime scenes, and Dr. Wren and Moll have work too.",
-      "Study at your desk and sleep, and you'll know every answer on a paper. Skip either and you won't.",
-      "Characters teach you the hearse, the streetcar, classes and grave work as you first meet them.",
-      "A real streetcar line: a station at each end and an 1890s car on the rails. People on the pavements, riders, carriages and the odd gasoline car.",
-      "A new HUD with a compass, and round buttons that show only on a touchscreen. Driving controls replace combat ones in a vehicle.",
-      "Controllers now work everywhere, on phones and on desktop.",
-      "The back hop now clears 2.7 m, and cloaks, coats and hair no longer shake on phones.",
-      "Music for each place, recorded footsteps and doors, and everything turned down.",
-      "Fixed: the college steps climb to the doors, there's ground behind the Ashcombe house and the station, and the dresser stays under the roof. Windows now look out on the street."
-    ]
-  },
-  {
-    "version": "0.2.0",
-    "title": "The end of Act I",
-    "notes": [
-      "The Premature Burial, Moll Garrity's terms and A Particular Heart: the story now runs to the end of Act I.",
-      "Standing: clothes that show what you did last night, a wardrobe, a tailor, and calls on Clara Ashcombe.",
-      "Examinations: a short anatomy paper before the Lent bill falls due.",
-      "New places: College Hill, the Ashcombe house, Merchants Row, the Docks with the steamship Margarita, and Moll's warehouse.",
-      "Moll's crew and their heavy, her fence for what Wren won't buy, and Mr. Prosper, who is particular.",
-      "A gasoline runabout at auction, and garage upgrades at the carriage-house bench.",
-      "The Kovar & Sons building and Anselm's attic rebuilt from the concept art, real models for the watch, the constables and Inspector Hale, and every surface colour-matched to the art.",
-      "Sharper-looking pictures with less jaggedness: up to 720 lines, with antialiasing on every preset."
-    ]
-  },
-  {
-    "version": "0.1.0",
-    "title": "The first tuition",
-    "notes": [
-      "Missions 01 to 05, from Anselm's arrival at Kovar & Sons to his first tuition payment.",
-      "The Kovar parlor and its back rooms, Ashcombe College, the Old Quarter, St. Ambrose churchyard and the roads between them.",
-      "Grave robbing by night, with a shuffled churchyard each time: fresh graves, fog, patrols and rivals.",
-      "Stamina combat, Madness and the Imp, the hooded cloak, and an electric hearse with a false floor.",
-      "Suspicion and Evidence, constables, roadblocks and a mounted pursuit.",
-      "Selling to Dr. Wren, the calendar, tuition deadlines, skills, saves and game overs."
-    ]
-  }
+ {
+  "version": "0.6.0",
+  "title": "The map",
+  "notes": [
+   "New Providence is laid out as its zones: Ashworth Grounds above Blackwater Hill, the Docks below it, and from the Hill down through the Old Quarter and Merchants Row to College Hill. You pass through each to reach the next.",
+   "Streets end in fog, not walls. The next zone shows through it, and walking or driving into it asks whether you mean to go on.",
+   "Blackwater Hill: an avenue of mansions behind railings and gardens under electric light, Harbour Road down to the Docks, and the asylum road north.",
+   "Ashworth Grounds: the asylum behind its long iron fence, the chained gate, the water tower, dead trees and a potter's field.",
+   "The Old Quarter's Wharf Lane now climbs to Blackwater Hill, Merchants Row runs on to College Hill, and Hill Road ends at the old ropewalk, with the morgue on the way."
+  ]
+ },
+ {
+  "version": "0.5.0",
+  "title": "One city",
+  "notes": [
+   "The streets you walk are the streets you drive. There is no separate road map: take the hearse out of the garage into the Old Quarter itself, climb down wherever you stop, and it waits where you left it.",
+   "The Old Quarter is a crossroads now. High Street runs south into Merchants Row, Wharf Lane runs east down to the Docks, and Hill Road climbs west to College Hill. Walk or drive off the end of a street and the next district comes out of the fog.",
+   "Kovar & Sons stands on the corner of Wharf Lane, and the Providence Chronicle faces it across the lane, rebuilt from the new drawing. The streetcar poles stand on the pavement.",
+   "Lectures play out in full. Dr. Wren calls on you at the rail, and Anselm answers: right if he studied at the attic desk and slept, wrong if he didn't. On the first morning he gives Wren his name. The exam is put to him the same way.",
+   "Fights flow: light blows chain into a run of three, Anselm steps in to close the distance, and a good blow drives a man back.",
+   "You get better at what you do. Melee, Digging, Carrying and Agility rise with use, and the ledger shows how far.",
+   "Search a fallen man's pockets, or drag him out of sight. Leave a watchman lying in the open and the police will be at the shop by morning.",
+   "Taken by the watch, you pay a fifteen dollar fine and wake at home. Watchmen run for the bell the moment they see you, and the rival comes for you on sight.",
+   "The City Morgue, on Hill Road, sells one unclaimed body a night to anyone with ten dollars at the back door.",
+   "The hearse charges on the dynamo's leads in the garage: plug it in.",
+   "One person, one box: everything you can do with Tobias, Dr. Wren or the hearse is in a single list. Messages take turns, never over a cutscene, and text that waits for a tap says so. A new typeface, after old print.",
+   "Danse Macabre for the Imp and for Madness, Satie's Gnossiennes on the streets and indoors, and quieter sound effects.",
+   "A closer-fitting cloak, new townsfolk drawn from the character sheets, and horses whose legs move."
+  ]
+ },
+ {
+  "version": "0.4.0",
+  "title": "Class is in session",
+  "notes": [
+   "Lectures are now played out in the anatomy theatre: students at the rails, Dr. Wren at the table, a new subject each day. The first morning has its own scene.",
+   "Ashcombe College rebuilt from the concept art: red brick and sandstone, pointed windows, a clock tower with turrets and a spire, the double stair, and a front garden behind railings.",
+   "The college green behind it, after Brown University's Main Green: elms over lawns, paths, a sundial, a hall with a cupola and a temple front, students on the benches. In through the iron gates off the street.",
+   "Edmund Pike, on a bench on the green, has a favour to ask, and the bone saw is how he'll thank you.",
+   "Behind the Ashcombe house, a walled garden and a conservatory between the neighbours' villas. At the top of the line, a lookout over the city.",
+   "Horses and carriages face the way they're going. They curve round corners, ease to a stop for whatever's ahead, and walk in four beats, with a driver or rider on board.",
+   "Passers-by stroll at their own pace, stop now and then, turn round at the end of the street and step aside for you.",
+   "Tobias explains the buttons on your first evening and gives you a card of every control. It's under Settings too.",
+   "Fixed: the thin lines that flickered along walls and edges as you moved.",
+   "Smaller downloads: every place loads about half as much."
+  ]
+ },
+ {
+  "version": "0.3.0",
+  "title": "The city comes alive",
+  "notes": [
+   "A sky at last: a moon, a skyline of spires, thick fog, lamp glow and ground mist, on a clock that runs through each part of the day.",
+   "Kovar & Sons rebuilt from the concept art: the pointed gable, the oval attic window, a stone garage, and a parlor and back rooms twice the size, and far brighter.",
+   "Far smoother everywhere: rounded edges, softer light, sharper textures and higher resolution on every setting.",
+   "The hearse now waits in the garage. Get in, and you're out on the street by the shop. Drive up to the doors to park.",
+   "Walk through rooms without a prompt: only front doors ask. Loading shows the title, in silence.",
+   "Jobs: Tobias offers debts to collect and bodies to pick up from homes and crime scenes, and Dr. Wren and Moll have work too.",
+   "Study at your desk and sleep, and you'll know every answer on a paper. Skip either and you won't.",
+   "Characters teach you the hearse, the streetcar, classes and grave work as you first meet them.",
+   "A real streetcar line: a station at each end and an 1890s car on the rails. People on the pavements, riders, carriages and the odd gasoline car.",
+   "A new HUD with a compass, and round buttons that show only on a touchscreen. Driving controls replace combat ones in a vehicle.",
+   "Controllers now work everywhere, on phones and on desktop.",
+   "The back hop now clears 2.7 m, and cloaks, coats and hair no longer shake on phones.",
+   "Music for each place, recorded footsteps and doors, and everything turned down.",
+   "Fixed: the college steps climb to the doors, there's ground behind the Ashcombe house and the station, and the dresser stays under the roof. Windows now look out on the street."
+  ]
+ },
+ {
+  "version": "0.2.0",
+  "title": "The end of Act I",
+  "notes": [
+   "The Premature Burial, Moll Garrity's terms and A Particular Heart: the story now runs to the end of Act I.",
+   "Standing: clothes that show what you did last night, a wardrobe, a tailor, and calls on Clara Ashcombe.",
+   "Examinations: a short anatomy paper before the Lent bill falls due.",
+   "New places: College Hill, the Ashcombe house, Merchants Row, the Docks with the steamship Margarita, and Moll's warehouse.",
+   "Moll's crew and their heavy, her fence for what Wren won't buy, and Mr. Prosper, who is particular.",
+   "A gasoline runabout at auction, and garage upgrades at the carriage-house bench.",
+   "The Kovar & Sons building and Anselm's attic rebuilt from the concept art, real models for the watch, the constables and Inspector Hale, and every surface colour-matched to the art.",
+   "Sharper-looking pictures with less jaggedness: up to 720 lines, with antialiasing on every preset."
+  ]
+ },
+ {
+  "version": "0.1.0",
+  "title": "The first tuition",
+  "notes": [
+   "Missions 01 to 05, from Anselm's arrival at Kovar & Sons to his first tuition payment.",
+   "The Kovar parlor and its back rooms, Ashcombe College, the Old Quarter, St. Ambrose churchyard and the roads between them.",
+   "Grave robbing by night, with a shuffled churchyard each time: fresh graves, fog, patrols and rivals.",
+   "Stamina combat, Madness and the Imp, the hooded cloak, and an electric hearse with a false floor.",
+   "Suspicion and Evidence, constables, roadblocks and a mounted pursuit.",
+   "Selling to Dr. Wren, the calendar, tuition deadlines, skills, saves and game overs."
+  ]
+ }
 ]

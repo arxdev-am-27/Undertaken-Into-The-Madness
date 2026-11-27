@@ -4,6 +4,8 @@ interface Clip {
   name: string;
   loop: boolean;
   speed: number;
+  /** Which swing this is, so a chained blow starts its clip again. */
+  swing?: number;
 }
 
 /** How long each swing clip was keyed for, in seconds. Attacks with other timings play them faster or slower. */
@@ -16,7 +18,9 @@ export function combatClip(actor: CombatActor): Clip | null {
     case 'attacking':
     case 'recovery': {
       const name = `${actor.isPlayer ? 'attack' : 'enemy'}_${actor.attackKind}`;
-      return { name, loop: false, speed: SWING_SECONDS[name]! / (actor.attack!.recoveryMs / 1000) };
+      // Each blow of a chain comes a touch quicker than the one before.
+      const quicken = actor.isPlayer ? 1 + 0.12 * Math.max(0, actor.combo - 1) : 1;
+      return { name, loop: false, speed: (SWING_SECONDS[name]! / (actor.attack!.recoveryMs / 1000)) * quicken, swing: actor.swings };
     }
     case 'blocking':
       return { name: 'guard', loop: true, speed: 1 };

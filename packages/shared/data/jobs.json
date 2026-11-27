@@ -2,14 +2,125 @@
   "offersPerVisit": 2,
   "restDays": 3,
   "jobs": {
-    "debt_hobb": { "giver": "tobias", "kind": "collect", "title": "A debt at Merchants Row", "brief": "Mr. Hobb buried his wife on credit in the spring. Go and ask him for what he owes, politely, and then less politely.", "pay": 6, "location": "merchants_row", "x": -5.1, "z": 6, "prompt": "Knock for Mr. Hobb", "done": "He counts it out in small coin and doesn't look at you." },
-    "debt_rest": { "giver": "tobias", "kind": "collect", "title": "The Captain's Rest", "brief": "The landlord had his father seen off in style and has been ducking me since. He'll be behind his bar.", "pay": 5, "location": "old_quarter", "x": 5.1, "z": 18, "prompt": "Ask at the Captain's Rest", "done": "He pays out of the till, and tells you what he thinks of your uncle." },
-    "debt_quay": { "giver": "tobias", "kind": "collect", "title": "A widow's brother", "brief": "A shipping clerk down at the quays promised to settle for his sister. Find him before his ship does.", "pay": 8, "location": "docks", "x": 8.65, "z": 12, "prompt": "Find the shipping clerk", "done": "He settles, and asks you not to tell her how little he had." },
-    "pickup_hill": { "giver": "tobias", "kind": "pickup", "title": "A death on College Hill", "brief": "An old gentleman, in his own bed, at a very good address. Take the hearse up, and use the tradesmen's entrance.", "pay": 9, "stop": { "x": -110, "z": 26 }, "prompt": "Collect the old gentleman", "loaded": "The family stays upstairs. A maid shows you the back stairs, and the bed.", "done": "The family's man of business pays without reading the bill." },
-    "pickup_ring": { "giver": "tobias", "kind": "pickup", "title": "A boarding house, south road", "brief": "A lodger two weeks behind on her rent, and now past all that. The landlady wants her out before supper.", "pay": 7, "stop": { "x": -40, "z": 50 }, "prompt": "Collect the lodger", "loaded": "The landlady has already let the room.", "done": "The parish pays, late and in full." },
-    "pickup_alley": { "giver": "tobias", "kind": "pickup", "title": "A crime scene", "brief": "The constables want a man moved from an alley off the east road, and they will pay for it. Say nothing and see everything.", "pay": 12, "stop": { "x": -70, "z": -10 }, "prompt": "Collect the man in the alley", "loaded": "A constable holds the lantern. He doesn't ask who you are. Someone has been through the man's pockets, and it wasn't the law.", "done": "The Division's clerk signs for him. It is the only clean money in the house this month." },
-    "pickup_fence": { "giver": "tobias", "kind": "pickup", "title": "Found by the churchyard fence", "brief": "A drunk, or so they're saying, frozen against St. Ambrose's railings on the north road. The constable's waiting.", "pay": 10, "stop": { "x": 20, "z": -50 }, "prompt": "Collect the man at the fence", "loaded": "He isn't cold enough to have been there all night. You keep that to yourself.", "done": "Paid at the Division, with a receipt nobody will ever read." },
-    "errand_case": { "giver": "wren", "kind": "collect", "title": "A sealed case", "brief": "Take this case to a colleague on College Hill. Do not open it. It is not heavy, Mr. Kovary, and you will not ask why.", "pay": 8, "location": "college_hill", "x": -5.1, "z": -18, "prompt": "Deliver Dr. Wren's case", "done": "A hand takes it through a door on the chain. There's an envelope for your trouble." },
-    "errand_skipper": { "giver": "moll", "kind": "collect", "title": "A skipper who forgot", "brief": "Man on the east quay owes me for a cargo he never saw. Remind him. You've the face for it, undertaker.", "pay": 9, "location": "docks", "x": 8.65, "z": -18, "prompt": "Remind the skipper", "done": "He remembers. Moll's share goes to Moll, and this is yours." }
+    "debt_hobb": {
+      "giver": "tobias",
+      "kind": "collect",
+      "title": "A debt at Merchants Row",
+      "brief": "Mr. Hobb buried his wife on credit in the spring. Go and ask him for what he owes, politely, and then less politely.",
+      "pay": 6,
+      "location": "merchants_row",
+      "x": -5.1,
+      "z": 6,
+      "prompt": "Knock for Mr. Hobb",
+      "done": "He counts it out in small coin and doesn't look at you."
+    },
+    "debt_rest": {
+      "giver": "tobias",
+      "kind": "collect",
+      "title": "The Captain's Rest",
+      "brief": "The landlord had his father seen off in style and has been ducking me since. He'll be behind his bar.",
+      "pay": 5,
+      "location": "old_quarter",
+      "x": 5.1,
+      "z": 18,
+      "prompt": "Ask at the Captain's Rest",
+      "done": "He pays out of the till, and tells you what he thinks of your uncle."
+    },
+    "debt_quay": {
+      "giver": "tobias",
+      "kind": "collect",
+      "title": "A widow's brother",
+      "brief": "A shipping clerk down at the quays promised to settle for his sister. Find him before his ship does.",
+      "pay": 8,
+      "location": "docks",
+      "x": 8.65,
+      "z": 12,
+      "prompt": "Find the shipping clerk",
+      "done": "He settles, and asks you not to tell her how little he had."
+    },
+    "pickup_hill": {
+      "giver": "tobias",
+      "kind": "pickup",
+      "title": "A death on College Hill",
+      "brief": "An old gentleman, in his own bed, at a very good address. Take the hearse up, and use the tradesmen's entrance.",
+      "pay": 9,
+      "stop": {
+        "location": "college_hill",
+        "x": -1.9,
+        "z": -48
+      },
+      "prompt": "Collect the old gentleman",
+      "loaded": "The family stays upstairs. A maid shows you the back stairs, and the bed.",
+      "done": "The family's man of business pays without reading the bill."
+    },
+    "pickup_ring": {
+      "giver": "tobias",
+      "kind": "pickup",
+      "title": "A boarding house, south road",
+      "brief": "A lodger two weeks behind on her rent, and now past all that. The landlady wants her out before supper.",
+      "pay": 7,
+      "stop": {
+        "location": "merchants_row",
+        "x": 1.9,
+        "z": -20
+      },
+      "prompt": "Collect the lodger",
+      "loaded": "The landlady has already let the room.",
+      "done": "The parish pays, late and in full."
+    },
+    "pickup_alley": {
+      "giver": "tobias",
+      "kind": "pickup",
+      "title": "A crime scene",
+      "brief": "The constables want a man moved from an alley off the east road, and they will pay for it. Say nothing and see everything.",
+      "pay": 12,
+      "stop": {
+        "location": "old_quarter",
+        "x": 30,
+        "z": 9.6
+      },
+      "prompt": "Collect the man in the alley",
+      "loaded": "A constable holds the lantern. He doesn't ask who you are. Someone has been through the man's pockets, and it wasn't the law.",
+      "done": "The Division's clerk signs for him. It is the only clean money in the house this month."
+    },
+    "pickup_fence": {
+      "giver": "tobias",
+      "kind": "pickup",
+      "title": "Found by the churchyard fence",
+      "brief": "A drunk, or so they're saying, frozen against St. Ambrose's railings on the north road. The constable's waiting.",
+      "pay": 10,
+      "stop": {
+        "location": "old_quarter",
+        "x": -40,
+        "z": -15.2
+      },
+      "prompt": "Collect the man at the fence",
+      "loaded": "He isn't cold enough to have been there all night. You keep that to yourself.",
+      "done": "Paid at the Division, with a receipt nobody will ever read."
+    },
+    "errand_case": {
+      "giver": "wren",
+      "kind": "collect",
+      "title": "A sealed case",
+      "brief": "Take this case to a colleague on College Hill. Do not open it. It is not heavy, Mr. Kovary, and you will not ask why.",
+      "pay": 8,
+      "location": "college_hill",
+      "x": -5.1,
+      "z": -18,
+      "prompt": "Deliver Dr. Wren's case",
+      "done": "A hand takes it through a door on the chain. There's an envelope for your trouble."
+    },
+    "errand_skipper": {
+      "giver": "moll",
+      "kind": "collect",
+      "title": "A skipper who forgot",
+      "brief": "Man on the east quay owes me for a cargo he never saw. Remind him. You've the face for it, undertaker.",
+      "pay": 9,
+      "location": "docks",
+      "x": 8.65,
+      "z": -18,
+      "prompt": "Remind the skipper",
+      "done": "He remembers. Moll's share goes to Moll, and this is yours."
+    }
   }
 }

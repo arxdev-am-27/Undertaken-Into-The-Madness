@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { boot, nextFrames, place, player } from './helpers';
+import { boot, nextFrames, place, player, goOn } from './helpers';
 
 /** Walks in a straight line with the real controls, then says where he ended up. */
 async function walk(page: Page, x: number, z: number, yaw: number, seconds: number) {
@@ -63,9 +63,10 @@ test.describe('every way between rooms can be walked, not just teleported', () =
     await page.keyboard.up('KeyW');
     await page.evaluate(() => window.__undertaken!.travel('old_quarter'));
     await page.waitForFunction(() => window.__undertaken!.state() === 'old_quarter', undefined, { timeout: 60_000 });
-    await place(page, -3.3, 0.05, 18, 0, 0.2);
+    // High Street runs on south into Merchants Row: walk off the end and it loads.
+    await place(page, -3.3, 0.05, 40, 0, 0.2);
     await page.keyboard.down('KeyW');
-    await expect(page.locator('.prompt')).toContainText(/streetcar|Merchant/, { timeout: 15_000 });
+    await goOn(page, 'merchants_row');
     await page.keyboard.up('KeyW');
     expect(errors).toEqual([]);
   });

@@ -3,6 +3,15 @@ import type { Attack, Weapon } from './CombatData';
 import { Health } from './Health';
 import { Stamina } from './Stamina';
 
+/** Damage for each blow of a chain: the third light blow, or a heavy that closes a chain, lands hardest. */
+const COMBO_DAMAGE = [1, 1, 1.15, 1.4];
+/** Share of a swing's recovery after which the next blow may cut in, so a chain flows instead of stopping between blows. */
+const CANCEL_SHARE = 0.4;
+/** A chain is kept going by striking again within this long of the last blow ending. */
+const CHAIN_SECONDS = 0.45;
+
+export const comboDamage = (actor: { combo: number }): number => COMBO_DAMAGE[Math.min(actor.combo, 3)]!;
+
 export type CombatState = 'idle' | 'windup' | 'attacking' | 'recovery' | 'dodging' | 'blocking' | 'flinch' | 'staggered' | 'knockedDown' | 'finishing' | 'finished' | 'dead';
 export type AttackKind = 'light' | 'heavy';
 
@@ -34,6 +43,13 @@ export class CombatActor {
   /** Skills widen the parry and shorten heavy recovery. */
   parryFactor = 1;
   heavyRecoveryFactor = 1;
+  /** Practice: a dodge costs less breath for a man who has rolled clear often. */
+  dodgeCostFactor = 1;
+  /** Which blow of a chain this is: 1, 2 or 3. */
+  combo = 0;
+  /** Counts swings, so a chained blow restarts its clip even when it's the same clip. */
+  swings = 0;
+  private sinceSwing = 99;
   /** Everyone this swing has already connected with. */
   readonly struck = new Set<CombatActor>();
   private time = 0;
@@ -93,6 +109,9 @@ export class CombatActor {
     if (!attack) return false;
     const { lightCost, heavyCost } = this.weapon;
     if (this.isPlayer && !this.stamina.spend(kind === 'light' ? lightCost : heavyCost)) return false;
+    const chained = this.state === 'recovery' || this.sinceSwing < CHAIN_SECONDS;
+    this.combo = chained && this.combo < 3 ? this.combo + 1 : chained && kind === 'heavy' ? 3 : 1;
+    this.swings += 1;
     this.attack = attack;
     this.attackKind = kind;
     this.struck.clear();
@@ -111,7 +130,7 @@ export class CombatActor {
 
   beginDodge(): boolean {
     if (this.state !== 'idle' && this.state !== 'blocking' && this.state !== 'recovery') return false;
-    if (this.isPlayer && !this.stamina.spend(rules.dodgeCost)) return false;
+    if (this.isPlayer && !this.stamina.spend(rules.dodgeCost * this.dodgeCostFactor)) return false;
     this.attack = null;
     this.buffered = null;
     this.enter('dodging');
@@ -170,7 +189,21 @@ export class CombatActor {
     if (this.state === 'attacking' && this.attack && this.attackTime >= this.attack.activeEndMs) this.state = 'recovery';
     if (this.state === 'recovery' && this.attack && this.attackTime >= this.attack.recoveryMs * (this.attackKind === 'heavy' ? this.heavyRecoveryFactor : 1)) {
       this.attack = null;
+      this.sinceSwing = 0;
       this.enter('idle');
+    }
+    if (this.state === 'idle') this.sinceSwing += dt;
+    else if (this.state !== 'recovery' && this.state !== 'windup' && this.state !== 'attacking') this.sinceSwing = 99;
+
+    // A blow pressed late in the last one's recovery cuts in at once: the chain flows.
+    if (this.isPlayer && this.state === 'recovery' && this.buffered && this.attack && this.combo < 3) {
+      const { activeEndMs, recoveryMs } = this.attack;
+      if (this.attackTime >= activeEndMs + (recoveryMs - activeEndMs) * CANCEL_SHARE) {
+        const kind = this.buffered;
+        this.buffered = null;
+        this.bufferTime = 0;
+        this.startAttack(kind);
+      }
     }
 
     let finished: CombatActor | null = null;

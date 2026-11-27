@@ -6,7 +6,14 @@
       "Five roots, three trunks, six divisions, three cords, five branches. Write it down. You will not remember it otherwise.",
       "Injure the upper trunk and the arm hangs like a waiter's, palm turned back, as if asking for a tip.",
       "Next week we cut. Bring your own scalpels. The college's are kept for opening the bursar's letters."
-    ]
+    ],
+    "question": {
+      "ask": "Mr. Kovary. The cords of the plexus, by their relation to the artery. Stand up.",
+      "right": "Lateral, medial and posterior, sir, named for where they lie about the axillary artery.",
+      "wrong": "There are two cords, sir. Upper and lower.",
+      "praise": "Correct. Sit down before it goes to your head.",
+      "scorn": "Two. Write it out fifty times tonight, Mr. Kovary, and count them."
+    }
   },
   {
     "title": "The Bones of the Wrist",
@@ -15,7 +22,14 @@
       "Scaphoid, lunate, triquetrum, pisiform, and the row beyond them. There is a sailor's rhyme for it. I will not repeat it.",
       "Fall on an open hand and the scaphoid breaks. It mends badly, if at all. Remember that when you are tempted to run.",
       "Take your own wrist. Feel the pulse. That is the radial artery, and it is the only witness you carry everywhere."
-    ]
+    ],
+    "question": {
+      "ask": "Mr. Kovary. A clerk falls on his outstretched hand. Tenderness in the snuffbox. Which bone?",
+      "right": "The scaphoid, sir. And it may not show on the first day.",
+      "wrong": "The lunate, sir. Or the ulna.",
+      "praise": "The scaphoid. And it will not show, so you will treat it anyway. Good.",
+      "scorn": "Or the ulna. Guess at a bedside, Mr. Kovary, and the man keeps the guess for life."
+    }
   },
   {
     "title": "The Circulation",
@@ -24,7 +38,14 @@
       "Harvey, gentlemen, in sixteen twenty-eight. The heart is a pump, and nothing more. The poets will have to manage.",
       "Pass it along the benches. Gently. It belonged to a pig that never asked to be educated.",
       "Count the valves. There are four. If you find a fifth, come and see me privately."
-    ]
+    ],
+    "question": {
+      "ask": "Mr. Kovary. Which chamber receives the blood from the lungs?",
+      "right": "The left atrium, sir, by the pulmonary veins.",
+      "wrong": "The right ventricle, sir.",
+      "praise": "The left atrium. Harvey would have taken you on.",
+      "scorn": "The right ventricle. The pig knew better, and the pig is dead."
+    }
   },
   {
     "title": "The Cranial Nerves",
@@ -33,7 +54,14 @@
       "Twelve pairs. The olfactory first, the hypoglossal last, and a great deal of confusion in between.",
       "There is a rhyme for them. It cannot be repeated at table, which is why it is the one you will remember.",
       "Lose the seventh and half the face falls. I have seen men mistake it for grief."
-    ]
+    ],
+    "question": {
+      "ask": "Mr. Kovary. A man cannot close his left eye, and the left side of his mouth droops. Which nerve?",
+      "right": "The seventh, sir. The facial.",
+      "wrong": "The fifth, sir. The trigeminal.",
+      "praise": "The facial. And not grief, whatever his wife says.",
+      "scorn": "The fifth. Then his face would be numb, not fallen. Think before you open your mouth, sir."
+    }
   },
   {
     "title": "The Peritoneum",
@@ -42,7 +70,14 @@
       "A single sheet, folded on itself in ways that have broken better students than you.",
       "The lesser sac, the greater, and the opening between them, which you will find with a finger and not with your eyes.",
       "Infection here kills in three days. Clean hands, gentlemen. Lister is not a fashion."
-    ]
+    ],
+    "question": {
+      "ask": "Mr. Kovary. The opening between the greater and the lesser sac. Its name.",
+      "right": "The epiploic foramen, sir. Of Winslow.",
+      "wrong": "The inguinal canal, sir.",
+      "praise": "Winslow's. Found with a finger, as I said. Sit.",
+      "scorn": "The inguinal canal is some way south of the question, Mr. Kovary."
+    }
   },
   {
     "title": "Antisepsis",
@@ -51,7 +86,14 @@
       "Carbolic, one part in twenty. Hands, instruments, dressings. The patient too, if he will allow it.",
       "The older men operate in their frock coats and wear the blood like a medal. Their patients wear it longer.",
       "Wash before you touch the living. After the dead, wash twice."
-    ]
+    ],
+    "question": {
+      "ask": "Mr. Kovary. Carbolic acid for the hands. In what strength?",
+      "right": "One part in twenty, sir. Weaker, one in forty, for the skin of the field.",
+      "wrong": "Neat, sir. As strong as it comes.",
+      "praise": "One in twenty. Lister would shake your hand, after washing his.",
+      "scorn": "Neat. Then your patient will lose his skin before he loses his infection."
+    }
   },
   {
     "title": "The Liver",
@@ -60,6 +102,13 @@
       "The largest gland in the body, and the most abused. In this city, by gin.",
       "Hobnailed, we call it, when it fails that way. You will see a great many. Some of you will own one.",
       "Note the colour. Note the weight. Then note the name in the register, and do not repeat it."
-    ]
+    ],
+    "question": {
+      "ask": "Mr. Kovary. The gin-drinker's liver at the end. What do we call it, and why?",
+      "right": "Hobnailed, sir. Shrunken and knotted with scar, like the sole of a boot.",
+      "wrong": "Swollen and soft, sir. Fatty.",
+      "praise": "Hobnailed. You have seen one. I won't ask where.",
+      "scorn": "That is the beginning, not the end. The end is smaller, and harder, and it doesn't mend."
+    }
   }
 ]

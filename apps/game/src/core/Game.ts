@@ -1,3 +1,6 @@
+import { PracticeSystem } from '../systems/PracticeSystem';
+import { LAWFUL, takenByTheWatch } from '../systems/Law';
+import { factors as practiceFactors } from '../systems/Practice';
 import { Capacitor } from '@capacitor/core';
 import { Engine } from '@babylonjs/core/Engines/engine';
 import { PointLight } from '@babylonjs/core/Lights/pointLight';
@@ -33,7 +36,6 @@ import { LawSystem } from '../systems/LawSystem';
 import { MadnessSystem } from '../systems/MadnessSystem';
 import { modifiers } from '../systems/Skills';
 import { DebugOverlay } from '../ui/DebugOverlay';
-import { ExamScreen } from '../ui/ExamScreen';
 import { GarageScreen } from '../ui/GarageScreen';
 import { JobsScreen } from '../ui/JobsScreen';
 import { ControlsScreen } from '../ui/ControlsScreen';
@@ -109,6 +111,10 @@ export class Game {
   private readonly sessionSystems: GameSystem[];
   combat: CombatSystem | null = null;
   drive: DrivingSystem | null = null;
+  /** Who last landed a blow on Anselm. */
+  private lastBlow: string | null = null;
+  /** At the reins of the hearse in the street: the player and camera wait. */
+  mounted = false;
   scene: Scene | null = null;
   player: PlayerController | null = null;
   camera: PlayerCamera | null = null;
@@ -139,7 +145,7 @@ export class Game {
 
     this.dialogue = new DialogueOverlay(ui, this.bus, this.state);
     this.story = new StorySystem(this.dialogue);
-    this.sessionSystems = [this.clock, this.madness, this.campaign, this.law, this.story, new SocietySystem(), new JobSystem(), new AudioSystem(this.audio), new Guides(this.dialogue, () => this.loading)];
+    this.sessionSystems = [this.clock, this.madness, this.campaign, this.law, this.story, new SocietySystem(), new JobSystem(), new AudioSystem(this.audio), new Guides(this.dialogue, () => this.loading), new PracticeSystem()];
     for (const system of this.sessionSystems) system.init(this.state, this.bus);
     new GameOverOverlay(ui, this.bus);
     new ObituaryPaper(ui, this.bus, this.state, this.campaign);
@@ -152,12 +158,44 @@ export class Game {
     new TradeScreen(ui, this.bus, this.state, this.campaign);
     new ShopScreen(ui, this.bus, this.state);
     new GarageScreen(ui, this.bus, this.state);
-    new ExamScreen(ui, this.bus, this.state);
     new JobsScreen(ui, this.bus, this.state);
     new ControlsScreen(ui, this.bus, this.input);
 
     this.bus.on('location:travel', ({ to, entry, quiet }) => void this.enterLocation(to, entry, quiet));
     this.bus.on('cutscene:play', (request) => void this.playScene(request));
+    this.bus.on('practice:changed', () => this.applyPractice());
+    // Beaten down by the watch is a fine and a night in the cells; by anyone else, it's the end.
+    this.bus.on('combat:hit', ({ attacker, target }) => {
+      if (target === 'player') this.lastBlow = attacker;
+    });
+    this.bus.on('player:fell', () => {
+      if (!LAWFUL.has(this.lastBlow ?? '')) {
+        this.bus.emit('game:over', { reason: 'mission_failed', detail: 'death' });
+        return;
+      }
+      const paid = takenByTheWatch(this.state);
+      this.bus.emit('night:ended', {});
+      this.bus.emit('time:spend', { action: 'sleep' });
+      void this.enterLocation('kovar_house').then(() => {
+        this.bus.emit('banner:show', { title: 'Taken by the watch', line: `A night in the cells at the station house, and $${paid} to the magistrate for curfew and trespass. Tobias paid nothing and said less.` });
+        this.bus.emit('campaign:changed', {});
+      });
+    });
+    this.bus.on('hearse:mount', () => this.mount());
+    this.bus.on('hearse:dismount', () => this.dismount());
+    this.bus.on('player:pushBack', ({ x, z }) => {
+      if (this.mounted && this.drive) {
+        const { hearse } = this.drive;
+        hearse.place(hearse.x + x, hearse.z + z, hearse.heading, hearse.charge);
+      }
+      else if (this.player) {
+        this.player.motor.x += x;
+        this.player.motor.z += z;
+      }
+    });
+    this.bus.on('interact:offer', ({ title, options, question }) => this.dialogue.offer(title, options, (id) => {
+      if (id) this.bus.emit('interact:used', { id });
+    }, question));
     this.bus.on('dialogue:play', ({ id, then, opens }) => this.dialogue.play(id, () => {
       this.bus.emit('campaign:changed', {});
       if (then) this.bus.emit('time:spend', { action: then });
@@ -358,13 +396,6 @@ export class Game {
     if (at) content.spawn = at;
 
     document.body.classList.toggle('armed', content.armed ?? false);
-    if (content.drive) {
-      this.drive = content.drive;
-      this.systems = [new InteractionSystem(), ...content.systems];
-      for (const system of this.systems) system.init(this.state, this.bus);
-      this.arrive(locationId, content, scene);
-      return;
-    }
 
     const anselm = cast.get('anselm') ?? null;
     this.player = new PlayerController(scene, this.input, content.world, content.spawn, anselm, content.surface, content.armed ?? false, content.armed ? this.weapons() : ['shovel']);
@@ -372,6 +403,7 @@ export class Game {
     this.player.setHood(this.state.hooded);
     const skills = modifiers(this.state.skills);
     this.player.applySkills(skills);
+    this.applyPractice();
     this.madness.madness.gainFactor = skills.madnessGain;
     content.followPlayer?.(() => this.player);
     if (content.fill && anselm) {
@@ -385,10 +417,48 @@ export class Game {
     if (armoury && anselm) armoury.arm(anselm);
     this.camera = new PlayerCamera(scene, this.input, content.world, content.spawn.yaw);
     this.combat = content.enemies && armoury ? await this.loadCombat(content, scene, armoury) : null;
+    this.drive = content.drive ?? null;
     this.systems = [new InteractionSystem(), ...content.systems, this.player, ...(this.combat ? [this.combat] : []), this.camera];
     for (const system of this.systems) system.init(this.state, this.bus);
+    scene.activeCamera = this.camera.camera;
+    this.mounted = false;
 
     this.arrive(locationId, content, scene);
+    if (this.drive?.mounted) this.mount(true);
+  }
+
+  /** What practice has made of him: harder blows are read in the fight, the rest are set on the controller. */
+  private applyPractice(): void {
+    if (!this.player) return;
+    const practised = practiceFactors(this.state);
+    this.player.carryFactor = practised.carry;
+    this.player.actor.dodgeCostFactor = practised.dodgeCost;
+  }
+
+  /** Up onto the box: the hearse's camera and controls, and Anselm out of sight. */
+  private mount(arriving = false): void {
+    const { drive, player, scene } = this;
+    if (!drive || !player || !scene) return;
+    if (!arriving) drive.mount();
+    this.mounted = true;
+    player.model?.root.setEnabled(false);
+    scene.activeCamera = drive.camera;
+    this.bus.emit('interact:focus', { id: null, prompt: null });
+  }
+
+  /** Down to the kerb: Anselm walks again, and the hearse stands where it stopped. */
+  private dismount(): void {
+    const { drive, player, scene, camera } = this;
+    if (!drive || !player || !scene || !camera || !this.mounted) return;
+    const at = drive.dismount();
+    this.mounted = false;
+    player.motor.x = at.x;
+    player.motor.z = at.z;
+    player.motor.verticalSpeed = 0;
+    player.heading = at.heading;
+    player.model?.root.setEnabled(true);
+    scene.activeCamera = camera.camera;
+    this.bus.emit('player:moved', { position: { x: at.x, y: player.motor.y, z: at.z }, heading: at.heading });
   }
 
   private arrive(locationId: string, content: LocationContent, scene: Scene): void {
@@ -420,6 +490,7 @@ export class Game {
   private leaveLocation(): void {
     this.combat = null;
     this.drive = null;
+    this.mounted = false;
     this.scene = null;
     this.systems.forEach((system) => system.dispose());
     this.systems = [];
@@ -443,7 +514,10 @@ export class Game {
       dt *= HIT_STOP_SPEED;
     }
     scene.animationTimeScale = this.hitStop > 0 ? HIT_STOP_SPEED : 1;
-    for (const system of this.systems) system.update(dt);
+    for (const system of this.systems) {
+      if (this.mounted && (system === this.player || system === this.camera || system === this.combat)) continue;
+      system.update(dt);
+    }
     for (const system of this.sessionSystems) system.update(dt);
     this.quality.update(elapsed);
     this.retro.update(dt);

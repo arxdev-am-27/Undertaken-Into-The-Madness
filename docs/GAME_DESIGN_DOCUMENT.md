@@ -31,21 +31,21 @@ A foreign student from a fictional European kingdom is stranded in a decaying Ne
 
 ### 3.1 The Protagonist — Anselm Kovary
 
-- **Age:** 20. **Origin:** The Kingdom of **Varenna**, a fictional Central European monarchy of old houses, rigid class lines, and opera-house politics. Capital: **Vesz**.
-- **Family:** Only son of **Dr. Matthias Kovary**, a renowned surgeon and minor nobleman, and **Elisabet Kovary**. The family's standing rests on the father's medical reputation, not land.
+- **Age:** 20. **Origin:** The Kingdom of **Varenna**, a fictional kingdom on the Adriatic coast, with a Central European court of old houses, rigid class lines and opera-house politics, and a Mediterranean people. Capital: **Vesz**, a port city. (Real-world model: Fiume in the 1890s.) The Kovarys are Mediterranean light olive, never brown.
+- **Family:** Only son of **Dr. Matthias Kovary**, a renowned surgeon and minor nobleman, and **Elisabet Kovary**. The family's standing rests on the father's medical reputation, not land. Home is a villa on the hill above Vesz.
 - **Personality:** Proud, observant, quietly arrogant, homesick. Raised to believe a Kovary is a gentleman first. That belief becomes his weakness and his armor.
 - **Skills at start:** Two years of anatomy at the University of Vesz, so he knows bodies and steady hands. No combat training, no money, imperfect English.
 
 ### 3.2 Inciting Incident — The Wreck of the *Aurelia*
 
-In spring 1898 his parents sail for America aboard the liner **SS *Aurelia*** so his father can lecture at Ashcombe College. The ship is lost in fog off the New England coast. Few survive and the bodies are never recovered.
+In spring 1898 his parents sail for America aboard the liner **SS *Aurelia*** so his father can lecture at Ashcombe College. Elisabet makes the crossing a cruise, the trip they never took when they were young. The ship is lost in fog off the New England coast and few survive. A Boston salvage firm, **Merritt & Crane**, recovers the bodies with divers at a ruinous price, and paying it wipes out the family's savings. The firm keeps the rest of the salvage against the unpaid balance (see Mission 16).
 
 **The *Aurelia* is a tragedy, not a murder.** Fog, a collision, bad luck. There is no killer to find. The Imp sometimes whispers that it was murder; the game never confirms it, and the story never turns into a revenge hunt.
 
 ### 3.3 Why He Can't Just Go Home (the "hole" closed)
 
 1. **The Trust.** Dr. Kovary's will places the entire estate in trust. It is released only when Anselm earns a medical degree from his father's alma mater, **Ashcombe College of Medicine** in New Providence. Anselm believes it's his father's way of forcing a spoiled son to finish what he started. The truth is darker (see §3.4).
-2. **The Creditors.** The Kovary townhouse in Vesz is seized against debts the father hid. There is nothing to go home *to* except shame.
+2. **The Creditors.** The villa's new east wing was built on a mortgage from the Adriatic Mercantile Bank. With the savings spent on the recovery and the funeral, payments stop, and within weeks the bank calls the note and the whole villa is forfeit. There is nothing to go home *to* except shame.
 3. **The Name.** Varennese society whispers that the Kovarys died bankrupt and disgraced. Coming home with a degree, the inheritance, and high standing is the only way to restore the family name. This is the endgame goal.
 
 ### 3.4 The Kovary Secret (the spine of the story)
@@ -54,7 +54,7 @@ In spring 1898 his parents sail for America aboard the liner **SS *Aurelia*** so
 
 - **Matthias Kovary was a resurrectionist.** As an Ashcombe student in the 1870s, he robbed graves with his classmate **Silas Wren**, using his brother Tobias's new funeral parlor as cover.
 - **He became the Masque Society's surgeon.** His celebrated surgical breakthroughs came from the Society's experiments, some of them on subjects who were not yet dead. The Kovary fortune and the family's standing in Vesz were built on Society money.
-- **The "debts" that seized the Vesz townhouse** are the Society calling that money back after his death.
+- **The mortgage that took the Vesz villa** was called in unusually fast because the lender is Society money. It's the Society calling its money back after his death. The player isn't told this in the prologue.
 - **The trust clause** binding Anselm to Ashcombe is deliberately ambiguous. It might be guilt: a hope that his son would earn honestly what he never did. Or it might be a debt: Anselm promised to the Society as the next Kovary. The game never settles which.
 - **The *Aurelia* cargo:** Matthias was bringing his old surgical notebooks back to New Providence, along with **two sealed letters**. One surrenders the notebooks to the Society; the other confesses everything to the press. **The game never reveals which he meant to send.** Both survive the wreck, and the player decides what to do with them.
 - **The cellar at Kovar & Sons** still holds remains from Matthias's era, walled up twenty-five years ago. The family home in New Providence is literally built on the family's sin.
@@ -480,7 +480,7 @@ Twenty principal missions across three acts. Side contracts, character missions,
 | # | Mission | Location | Summary | Outcome |
 |---|---|---|---|---|
 | 15 | **William Wilson** | College Hill, Wren's home | Poe's doppelgänger story. Anselm uncovers Wren's past as Matthias's partner, the one who stayed. In Wren he sees his own future. The Imp is at its loudest, now speaking in Matthias's voice. Confront, spare, or replace Wren. | Wren's fate is decided. |
-| 16 | **The Dead Letter** | Docks, salvage office | *Aurelia* salvage surfaces with Matthias's notebooks and **two sealed letters**: one surrendering the notebooks to the Society, one confessing everything to the press. Which he meant to send is never revealed. Tobias admits he knew all along. | Anselm holds both letters. |
+| 16 | **The Dead Letter** | Docks, Merritt & Crane salvage office | The rest of the *Aurelia* salvage, held against the Kovarys' unpaid bill, surfaces with Matthias's notebooks and **two sealed letters**: one surrendering the notebooks to the Society, one confessing everything to the press. Which he meant to send is never revealed. Tobias admits he knew all along. | Anselm holds both letters. |
 | 17 | **Hale's Inquiry** | Old Quarter, College Hill | Hale's case reaches its peak. A confrontation built on evidence and character, not a boss fight. Mislead him, feed him the Society, destroy the case, or confront him. | Hale's role in the finale is set. |
 | 18 | **The Final Examination** | Ashcombe | Final exams and the college's verdict. Clara and Wren (if still alive) shape the outcome. | Graduation, and the inheritance, are decided. |
 | 19 | **The Fall of the House of Kovary** | Kovar & Sons | The Society comes to collect, Hale closes in, and the Imp drives Anselm into the cellar. The walled-up remains of Matthias's era come to light as the parlor collapses or burns. Anselm escapes with the letters, saves or abandons Tobias, and faces what the family buried. | The house falls. Tobias's fate is decided. |
@@ -569,7 +569,7 @@ Every principal mission must do at least two of these:
 | The *Aurelia* letters | Two letters (surrender or confession); which one he meant to send is never revealed |
 | Finale | M19 the parlor falls; M20 the final choice at the harbor |
 | Monetization | Open |
-| World structure | **Confirmed:** each district and each interior loads separately. Players travel freely between them by foot or hearse, with short fog transitions and no level-select screen. |
+| World structure | **Confirmed:** each district and each interior loads separately. Players travel freely between them by foot or hearse, with short fog transitions and no level-select screen. The streets are the same walked or driven; there is no separate driving map. Since v0.6.0 the zones follow the owner's map: Ashworth Grounds - Blackwater Hill - the Docks, and Blackwater Hill - the Old Quarter - Merchants Row - College Hill, each passed through to reach the next. Street ends are fog with the next zone blurred in it, and going on is asked. Blackwater Hill is a through road from Act I (its houses and the Masque wait on Standing); Ashworth's gate opens in Act II. |
 | The Failures | Real living Valdemar subjects (no raised dead), plus an unreliable aftermath at high Madness |
 | Newspaper | The *Chronicle* |
 | Clara's family home | Ashcombe Mansion, on College Hill |
@@ -578,4 +578,9 @@ Every principal mission must do at least two of these:
 | Ship at the Docks | The *Margarita* |
 | How the amputation saw is got | Edmund Pike's errand on the college green, not the shop |
 | The college green | Modelled on Brown University's Main Green |
-| Lectures | Real-time cutscenes in the anatomy theatre |
+| Lectures | Real-time cutscenes in the anatomy theatre, the whole lecture. Wren puts a question to Anselm, who answers aloud: right if he studied and slept, wrong if not (Grades +3 / -2). The first morning he gives Wren his name. Exams are oral, in the same theatre. No answer buttons on screen. |
+| Practice | Melee, Digging, Carrying and Agility grow with use: blows and kills, digging, carrying bodies, rolling clear. Ten levels each, shown in the ledger. Separate from the Insight skills. |
+| Bodies | Fallen men can be searched (money, sometimes pepperbox loads) and dragged out of sight. A watchman or constable left in the open: police at Kovar & Sons at dawn, game over. Hidden: Suspicion rises, no charge. |
+| Caught by the watch | A $15 fine for curfew and trespass and a night in the cells; the game goes on. Watchmen run for the bell on sight; the rival attacks on sight. |
+| The City Morgue | On Hill Road. One unclaimed body a night, $10 cash to the night attendant, into the hearse. Poorer stock than a churchyard and a little talk. |
+| The hearse's charge | Only on the dynamo's leads in the garage, plugged in by the player. |

@@ -1,7 +1,7 @@
 {
   "location": "kovar_parlor",
-  "version": "0.4.0",
-  "sizeBytes": 6916276,
+  "version": "0.6.0",
+  "sizeBytes": 8963300,
   "assets": {
     "models": [
       "env_kovar_parlor.glb"

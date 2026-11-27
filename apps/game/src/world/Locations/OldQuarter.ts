@@ -13,13 +13,15 @@ import { Curios } from '../Curios';
 import { Portal } from '../Portal';
 import { loadBakedLocation } from './Baked';
 import { parkVehicle } from './Parked';
+import { StreetEdges } from '../StreetEdges';
+import { streetHearse, walkSpawn } from './StreetHearse';
 import type { LocationContent } from './Location';
 
 /** Daylight on the people. The hour's look, fog and baked light come from the Atmosphere. */
 const SKY_LIGHT = { morning: 2.9, afternoon: 2.7, evening: 2.4, night: 2.3 };
 const BAKED_GAIN = 2.9;
 
-export async function buildOldQuarter(scene: Scene, assets: AssetManager, manifest: LocationManifest, arrivingFrom: string | null, _input: InputManager, state: GameState): Promise<LocationContent> {
+export async function buildOldQuarter(scene: Scene, assets: AssetManager, manifest: LocationManifest, arrivingFrom: string | null, input: InputManager, state: GameState): Promise<LocationContent> {
   scene.metadata = { wind: 1.2 };
 
   // The street's light is baked. These only touch the characters.
@@ -37,14 +39,13 @@ export async function buildOldQuarter(scene: Scene, assets: AssetManager, manife
   const garage = point('INT_garage_door');
   const gate = { x: 0, y: 0, z: -36.6 };
   const stop = point('INT_streetcar');
-  const row = point('INT_row');
-  const spawn =
+  const hearse = await streetHearse(scene, assets, state, 'old_quarter', arrivingFrom, point, input, world);
+  const walked = walkSpawn('old_quarter', arrivingFrom, point);
+  const spawn = hearse?.spawn ?? walked ??
     arrivingFrom === 'kovar_parlor' ? { x: door.x + 1.5, y: 0.15, z: door.z, yaw: Math.PI / 2 }
     : arrivingFrom === 'garage' || arrivingFrom === 'kovar_house' ? { x: garage.x + 1.8, y: 0.15, z: garage.z, yaw: Math.PI / 2 }
     : arrivingFrom === 'st_ambrose' ? { x: gate.x, y: 0, z: gate.z + 1, yaw: 0 }
     : arrivingFrom === 'college_hill' ? { x: stop.x + 0.4, y: 0.15, z: stop.z - 1.6, yaw: Math.PI }
-    : arrivingFrom === 'merchants_row' ? { x: row.x, y: 0, z: row.z - 1.4, yaw: Math.PI }
-    : arrivingFrom === 'docks' ? { x: 4.4, y: 0.15, z: 11.2, yaw: -Math.PI / 2 }
     : { ...point('SPAWN_player'), yaw: Math.PI };
   // The hearse waits in the open garage while it's home.
   if (state.hearse.at === 'home') await parkVehicle(scene, assets, state, point('SPAWN_parked'), -Math.PI / 2);
@@ -57,10 +58,11 @@ export async function buildOldQuarter(scene: Scene, assets: AssetManager, manife
         return state.calendar.phase === 'night' ? null : { title: 'Not by daylight', line: 'The sexton is about, and half the street can see this gate. It will keep until dark.' };
       }),
       new Portal('cab_hill', stop, 'Ride the streetcar to College Hill', 'college_hill'),
-      new Portal('walk_row', row, 'Walk over to Merchants Row', 'merchants_row'),
-      new Portal('walk_docks', { x: 5.4, y: 0.15, z: 11.2 }, 'Down the alley to the Docks', 'docks', () => (state.missions.fresh_material === 'done' ? null : { title: 'The alley', line: 'It runs down to the quays. You have no business there yet.' })),
+      new StreetEdges('old_quarter', undefined, scene),
+      ...(hearse ? [hearse.drive] : []),
       new Curios('old_quarter'),
     ],
+    ...(hearse ? { drive: hearse.drive } : {}),
     residents: [],
     surface: 'stone',
     ambience: 'amb_street',

@@ -1,7 +1,7 @@
 {
   "location": "kovar_house",
-  "version": "0.4.0",
-  "sizeBytes": 4945772,
+  "version": "0.6.0",
+  "sizeBytes": 6992796,
   "assets": {
     "models": [
       "env_kovar_house.glb",
