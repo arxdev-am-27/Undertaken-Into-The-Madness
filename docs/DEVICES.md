@@ -25,3 +25,7 @@ Android 16 emulator, 2400x1080, software GL on the T5810, Low preset. Frame rate
 | Old Quarter | Loads | 16 | 21k | 50 |
 
 Saves written through `CapacitorStore` survived reinstalling the app over itself. A real phone has not been tried yet.
+
+## 2026-11-08, v0.5.0 (versionCode 12)
+
+Installed over v0.4.0 on the owner's NUU N20 (model S6603L, Android 15) by wireless debugging, release-signed, saves kept. It launched and kept running with no fatal errors in the log. Frame rate not yet read: three taps in the top-left corner show it.

@@ -1,0 +1,16 @@
+00:00.883  blend            | Read blend: "/mnt/arx_primary/Arx Projects/Undertaken/art/blender/chr_elisabet_v2_stage1.blend"
+00:07.578  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_dressed_front.png'
+00:13.014  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_dressed_three_quarter.png'
+00:18.257  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_dressed_side.png'
+00:23.537  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_dressed_back.png'
+00:28.966  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_dressed_bust_front.png'
+00:34.441  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_dressed_bust_three_quarter.png'
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+TRIS {'elisabet_body': 19198, 'elisabet_body.eyebrow010': 192, 'elisabet_body.eyelashes02': 368, 'elisabet_body.low-poly': 172, 'elisabet_body.shoes01': 3320, 'elisabet_coat': 6144, 'elisabet_cuffs': 586, 'elisabet_hair': 5160, 'elisabet_hair_lod': 1008, 'elisabet_waistcoat': 4074} 40222
+Info: Saved as "chr_elisabet_v2_stage2.blend"
+DRESS DONE elisabet
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit

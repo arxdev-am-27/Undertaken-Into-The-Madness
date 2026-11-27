@@ -1,0 +1,19 @@
+00:00.908  blend            | Read blend: "/mnt/arx_primary/Arx Projects/Undertaken/art/blender/chr_matthias_v2_stage1.blend"
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_outfit.py:469: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  horn.use_nodes = True
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_outfit.py:476: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gold.use_nodes = True
+00:08.785  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_dressed_front.png'
+00:14.081  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_dressed_three_quarter.png'
+00:18.949  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_dressed_side.png'
+00:24.124  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_dressed_back.png'
+00:29.530  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_dressed_bust_front.png'
+00:34.957  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_dressed_bust_three_quarter.png'
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+TRIS {'matthias_body': 15792, 'matthias_body.eyebrow001': 192, 'matthias_body.eyelashes01': 368, 'matthias_body.low-poly': 172, 'matthias_body.shoes01': 3320, 'matthias_buttons': 720, 'matthias_chain': 180, 'matthias_coat': 11760, 'matthias_cravat': 384, 'matthias_cuffs': 1180, 'matthias_hair': 3360, 'matthias_hair_lod': 684, 'matthias_shirt': 1500, 'matthias_shirtfront': 128, 'matthias_trousers': 2140, 'matthias_waistcoat': 518} 42398
+Info: Saved as "chr_matthias_v2_stage2.blend"
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit

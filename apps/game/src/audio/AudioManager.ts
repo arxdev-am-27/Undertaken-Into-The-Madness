@@ -1,10 +1,10 @@
 const AUDIO = `${import.meta.env.BASE_URL}assets/audio`;
 const MUSIC = `${import.meta.env.BASE_URL}assets/music`;
 const AMBIENCE_FADE = 1.2;
-/** The synthesized sounds were too loud against everything else. */
-const EFFECTS_TRIM = 0.55;
-const AMBIENCE_TRIM = 0.4;
-const MUSIC_TRIM = 0.5;
+/** Effects and ambience sit under the music: the owner found them too loud at 0.55 and 0.4 (v0.4.0). */
+const EFFECTS_TRIM = 0.32;
+const AMBIENCE_TRIM = 0.18;
+const MUSIC_TRIM = 0.55;
 
 /** Plays decoded clips through Web Audio. Everything stays silent, without error, until the browser allows sound. */
 export class AudioManager {

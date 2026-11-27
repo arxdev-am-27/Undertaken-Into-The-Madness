@@ -31,7 +31,8 @@ const DRIVING: Record<string, Driving> = { 'prop_carriage.glb': HORSE, 'prop_rid
 /** Nose to tail, for keeping a gap. */
 const LENGTH: Record<string, number> = { 'prop_carriage.glb': 6, 'prop_rider.glb': 2.6, 'prop_runabout.glb': 2.8 };
 /** Townsfolk, students among them. Cloth tints keep two copies of one model from reading as twins. */
-export const TOWNSFOLK: [string, [number, number, number]][] = [['chr_townsman.glb', [1, 1, 1]], ['chr_student.glb', [1, 1, 1]], ['chr_townsman.glb', [.72, .78, .9]], ['chr_student.glb', [.86, .8, .7]]];
+/** Who walks the streets: working men and women from the owner's townsfolk sheets, and students from the college. */
+export const TOWNSFOLK: [string, [number, number, number]][] = [['chr_townsman.glb', [1, 1, 1]], ['chr_townswoman.glb', [1, 1, 1]], ['chr_student.glb', [1, 1, 1]], ['chr_townsman.glb', [.86, .84, .8]], ['chr_townswoman.glb', [.84, .8, .74]], ['chr_carter.glb', [1, 1, 1]]];
 /** The stroll clip covers this many metres a second at normal speed. */
 export const STROLL_PACE = 1.5;
 /** Half a lane either side of a vehicle's line. */
@@ -104,7 +105,20 @@ export function random(seed: number): () => number {
 
 /** Finds a node by its exact name inside one loaded model. */
 export function part(model: ISceneLoaderAsyncResult, name: string): TransformNode | null {
-  return model.transformNodes.find((node) => node.name === name) ?? model.meshes.find((mesh) => mesh.name === name) ?? null;
+  const node = model.transformNodes.find((item) => item.name === name) ?? model.meshes.find((mesh) => mesh.name === name) ?? null;
+  return node ? turnable(node) : null;
+}
+
+/**
+ * glTF nodes load with a quaternion, and while one is set Babylon ignores `rotation`: legs, wheels and necks
+ * driven through `rotation.x` stood still up to v0.4.0. This swaps the quaternion for the same Euler angles.
+ */
+export function turnable<T extends TransformNode>(node: T): T {
+  if (node.rotationQuaternion) {
+    node.rotation.copyFrom(node.rotationQuaternion.toEulerAngles());
+    node.rotationQuaternion = null;
+  }
+  return node;
 }
 
 /** People and traffic. Scenery that gets out of the way: none of it collides with walls, and it keeps to fixed lines. */
@@ -193,7 +207,8 @@ export class StreetLife implements GameSystem {
       body.computeWorldMatrix(true);
       at.computeWorldMatrix(true);
       const where = at.getAbsolutePosition().clone();
-      const person = await CharacterModel.load(roll() < 0.5 ? 'chr_townsman.glb' : 'chr_student.glb', `${holder.name}_${seat}`, scene, assets, false);
+      // Carters drive; the odd rider is a townsman.
+      const person = await CharacterModel.load(seat === 'seat_driver' ? 'chr_carter.glb' : roll() < 0.5 ? 'chr_townsman.glb' : 'chr_carter.glb', `${holder.name}_${seat}`, scene, assets, false);
       person.root.parent = body;
       person.root.position = new Vector3(where.x, where.y, where.z);
       // Vehicles are built facing -z, people facing +z.

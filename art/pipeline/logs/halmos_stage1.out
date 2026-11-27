@@ -1,0 +1,26 @@
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2.py:157: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  painted.use_nodes = True
+00:17.137  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_body_front.png'
+00:22.527  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_body_three_quarter.png'
+00:27.666  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_body_side.png'
+00:32.726  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_body_back.png'
+00:37.623  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_body_head_front.png'
+00:42.521  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_body_head_three_quarter.png'
+00:47.457  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_body_head_side.png'
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+BASE SKIN old_lightskinned_male_diffuse.png
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Saved as "chr_halmos_v2_stage1.blend"
+STAGE1 DONE halmos
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+OBJ import of 'base.obj' took 18.42 ms
+OBJ import of 'low-poly.obj' took 0.51 ms
+OBJ import of 'eyebrow001.obj' took 0.46 ms
+OBJ import of 'eyelashes01.obj' took 0.72 ms
+OBJ import of 'male_elegantsuit01.obj' took 7.76 ms
+OBJ import of 'shoes01.obj' took 2.57 ms
+
+Blender quit

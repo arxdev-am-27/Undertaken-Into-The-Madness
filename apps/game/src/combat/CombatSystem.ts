@@ -1,3 +1,6 @@
+import { factors as practiceFactors } from '../systems/Practice';
+import { comboDamage } from './CombatActor';
+import { lootFor } from './Bodies';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder';
@@ -48,7 +51,22 @@ interface Enemy {
   stride: number;
   /** Set once a body has fallen, so its sounds and events fire only once. */
   down: boolean;
+  /** Driven back by a blow: metres still to slide along x and z, over `left` seconds. */
+  shove: { x: number; z: number; left: number };
+  /** Once fallen: whether its pockets have been turned out, and whether it's been dragged out of sight. */
+  searched: boolean;
+  hidden: boolean;
 }
+
+/** How far a blow drives a man back, by what it did. */
+const SHOVE: Partial<Record<HitOutcome['result'], number>> = { hit: 0.35, guardBroken: 0.5, staggered: 0.75, knockedDown: 1.1, killed: 0.9 };
+const SHOVE_SECONDS = 0.18;
+/** Anselm closes the last of the distance himself during a wind-up, so a blow started a step short still lands. */
+const LUNGE_SPEED = 3.4;
+const LUNGE_REACH = 2.4;
+/** Seconds to drag a body out of sight, standing still over it. */
+const HIDE_SECONDS = 2.6;
+const BODY_GROUP = 'The body';
 
 const TURN_RATE = 9;
 const STRIDE = 1.4;
@@ -67,6 +85,9 @@ export class CombatSystem implements GameSystem {
   private ghost: { model: CharacterModel; x: number; z: number; alive: boolean } | null = null;
   private finishable = false;
   private fallingStone: { mesh: Mesh; y: number } | null = null;
+  /** A body being dragged off: which, and seconds of work left. */
+  private hiding: { enemy: Enemy; left: number } | null = null;
+  private playerShove = { x: 0, z: 0, left: 0 };
 
   constructor(
     private readonly scene: Scene,
@@ -93,6 +114,9 @@ export class CombatSystem implements GameSystem {
         motor: { x: spawn.x, y: spawn.y, z: spawn.z, verticalSpeed: 0, grounded: false },
         stride: 0,
         down: false,
+        shove: { x: 0, z: 0, left: 0 },
+        searched: false,
+        hidden: false,
       });
     }
     if (ghostModel) {
@@ -122,7 +146,85 @@ export class CombatSystem implements GameSystem {
       bus.on('combat:alarm', () => {
         for (const { brain } of this.enemies) brain.alert();
       }),
+      bus.on('interact:used', ({ id }) => this.useBody(id)),
     );
+  }
+
+  /** Offers over a fallen man: turn out his pockets, or drag him out of sight. */
+  private offerBody(enemy: Enemy): void {
+    const { motor, actor } = enemy;
+    const at = { x: motor.x, y: motor.y, z: motor.z };
+    if (!enemy.searched) this.bus.emit('interactable:added', { id: `body_search_${actor.id}`, position: at, prompt: 'Search his pockets', group: BODY_GROUP });
+    if (!enemy.hidden) this.bus.emit('interactable:added', { id: `body_hide_${actor.id}`, position: at, prompt: 'Drag him out of sight', group: BODY_GROUP });
+  }
+
+  private useBody(id: string): void {
+    const enemy = this.enemies.find(({ actor }) => id === `body_search_${actor.id}` || id === `body_hide_${actor.id}`);
+    if (!enemy || !enemy.down) return;
+    const kind = enemy.actor.id;
+    if (id.startsWith('body_search_')) {
+      enemy.searched = true;
+      this.bus.emit('interactable:removed', { id });
+      const loot = lootFor(kind, Math.random);
+      this.state.money += loot.money;
+      if (loot.shots) this.state.shots += loot.shots;
+      this.bus.emit('sound', { id: 'paper', volume: 0.5 });
+      this.bus.emit('banner:show', { title: 'His pockets', line: loot.line });
+      this.bus.emit('body:searched', { id: kind, kind });
+      this.bus.emit('campaign:changed', {});
+      return;
+    }
+    this.hiding = { enemy, left: HIDE_SECONDS };
+    this.player.task = 'reach';
+    this.bus.emit('sound', { id: 'body_fall', volume: 0.4, at: enemy.motor });
+  }
+
+  /** Dragging a body off: stand over it, and moving or fighting stops the work. */
+  private drag(dt: number): void {
+    const { hiding } = this;
+    if (!hiding) return;
+    const { moveX, moveY, attack, heavy, dodge } = this.input.frame;
+    const near = Math.hypot(this.player.motor.x - hiding.enemy.motor.x, this.player.motor.z - hiding.enemy.motor.z) < 2.6;
+    if (moveX !== 0 || moveY !== 0 || attack || heavy || dodge || !near) {
+      this.hiding = null;
+      this.player.task = null;
+      this.bus.emit('work:progress', { share: null });
+      return;
+    }
+    hiding.left -= dt;
+    this.bus.emit('work:progress', { share: 1 - hiding.left / HIDE_SECONDS });
+    if (hiding.left > 0) return;
+    const { enemy } = hiding;
+    this.hiding = null;
+    this.player.task = null;
+    enemy.hidden = true;
+    enemy.model.place(0, -50, 0, 0);
+    for (const prefix of ['body_search_', 'body_hide_']) this.bus.emit('interactable:removed', { id: `${prefix}${enemy.actor.id}` });
+    this.bus.emit('work:progress', { share: null });
+    this.bus.emit('body:hidden', { id: enemy.actor.id, kind: enemy.actor.id });
+    this.bus.emit('banner:show', { title: 'Out of sight', line: 'Into the shadow of the wall, and the dark coat over his face. Someone will find him. Not tonight, and not knowing who.' });
+  }
+
+  /** The last of the distance to the man he's swinging at, closed during the wind-up. */
+  private lunge(dt: number): void {
+    const actor = this.player.actor;
+    if (actor.state !== 'windup' || !actor.attack || dt <= 0) return;
+    const aim = this.lock ?? assistTarget(actor, this.foes);
+    if (!aim || !aim.health.alive) return;
+    const dx = aim.x - actor.x;
+    const dz = aim.z - actor.z;
+    const distance = Math.hypot(dx, dz);
+    const reach = actor.attack.range * 0.8;
+    if (distance <= reach || distance > actor.attack.range + LUNGE_REACH) return;
+    const speed = Math.min(LUNGE_SPEED, (distance - reach) / dt);
+    stepMotor(this.player.motor, (dx / distance) * speed, (dz / distance) * speed, dt, this.world, Config.motor);
+  }
+
+  private slide(motor: MotorState, shove: { x: number; z: number; left: number }, dt: number): void {
+    if (shove.left <= 0 || dt <= 0) return;
+    const share = Math.min(dt, shove.left) / SHOVE_SECONDS;
+    stepMotor(motor, (shove.x * share) / dt, (shove.z * share) / dt, dt, this.world, Config.motor);
+    shove.left -= dt;
   }
 
   private get foes(): CombatActor[] {
@@ -196,6 +298,7 @@ export class CombatSystem implements GameSystem {
     const free = actor.canMove && brain.state !== 'gone' && brain.state !== 'surrendered';
     const length = Math.hypot(order.moveX, order.moveZ) || 1;
     const speed = free ? order.speed : 0;
+    this.slide(motor, enemy.shove, dt);
     const beforeX = motor.x;
     const beforeZ = motor.z;
     stepMotor(motor, (order.moveX / length) * speed, (order.moveZ / length) * speed, dt, this.world, Config.motor);
@@ -245,7 +348,7 @@ export class CombatSystem implements GameSystem {
       if (attacker.struck.has(target) || !inArc(attacker, target, attack.range, attack.arcDegrees)) continue;
       if (!target.health.alive || target.state === 'finished') continue;
       attacker.struck.add(target);
-      const modifiers = attacker.isPlayer ? { damageFactor: this.madness.damageFactor, resolveFactor: this.madness.resolveFactor } : undefined;
+      const modifiers = attacker.isPlayer ? { damageFactor: this.madness.damageFactor * practiceFactors(this.state).damage * comboDamage(attacker), resolveFactor: this.madness.resolveFactor } : undefined;
       const outcome = resolveHit(attacker, target, attack, modifiers);
       this.enemies.find((enemy) => enemy.actor === target)?.brain.alert();
       this.bus.emit('noise:made', { x: attacker.x, z: attacker.z, radius: stealth.noise.fight });
@@ -253,6 +356,15 @@ export class CombatSystem implements GameSystem {
       if (SOUND[outcome.result]) this.bus.emit('sound', { id: SOUND[outcome.result], at: target });
       const impact = IMPACT[outcome.result];
       if (impact) this.bus.emit('combat:impact', { seconds: impact });
+      // The blow drives him back along its line.
+      const push = SHOVE[outcome.result];
+      if (push) {
+        const along = Math.hypot(target.x - attacker.x, target.z - attacker.z) || 1;
+        const shove = { x: ((target.x - attacker.x) / along) * push, z: ((target.z - attacker.z) / along) * push, left: SHOVE_SECONDS };
+        const enemy = this.enemies.find((item) => item.actor === target);
+        if (enemy) enemy.shove = shove;
+        else if (target === this.player.actor) this.playerShove = { x: shove.x * 0.5, z: shove.z * 0.5, left: SHOVE_SECONDS };
+      }
     }
   }
 
@@ -262,6 +374,10 @@ export class CombatSystem implements GameSystem {
     enemy.actor.die();
     this.bus.emit('sound', { id: 'body_fall', at: enemy.motor });
     this.bus.emit('combat:kill', { id: enemy.actor.id });
+    // Once he's still, his body can be searched and hidden.
+    window.setTimeout(() => {
+      if (!enemy.hidden) this.offerBody(enemy);
+    }, 1200);
     if (finishedBy === 'execution') {
       const perverse = this.madness.state === 'frenzy';
       this.bus.emit('combat:execution', { id: enemy.actor.id, perverse });
@@ -313,6 +429,9 @@ export class CombatSystem implements GameSystem {
   update(dt: number): void {
     const actor = this.player.actor;
     this.handleInput();
+    this.lunge(dt);
+    this.drag(dt);
+    this.slide(this.player.motor, this.playerShove, dt);
     this.turns.update(dt);
     this.bus.emit('stealth:awareness', { level: this.alarm });
     for (const enemy of this.enemies) this.updateEnemy(enemy, dt);
@@ -347,6 +466,8 @@ export class CombatSystem implements GameSystem {
   dispose(): void {
     this.unsubscribe.forEach((off) => off());
     this.unsubscribe = [];
+    for (const { actor } of this.enemies) for (const prefix of ['body_search_', 'body_hide_']) this.bus.emit('interactable:removed', { id: `${prefix}${actor.id}` });
+    this.bus.emit('work:progress', { share: null });
     this.bus.emit('combat:lock', { target: null });
     this.bus.emit('stealth:awareness', { level: 0 });
   }

@@ -4,6 +4,13 @@ export interface Interactable {
   id: string;
   position: Vec3;
   prompt: string;
+  /** Whose or what's offer this is, such as "Tobias". Offers in one place share a box under this name. */
+  group?: string;
+}
+
+export interface Offer {
+  id: string;
+  prompt: string;
 }
 
 export type GameOverReason = 'expelled_tuition' | 'expelled_grades' | 'mission_failed' | 'arrested';
@@ -15,7 +22,10 @@ export interface GameEvents {
   'input:interact': Record<string, never>;
   'interactable:added': Interactable;
   'interactable:removed': { id: string };
-  'interact:focus': { id: string | null; prompt: string | null };
+  /** `prompt` is the first offer; `options` holds every offer in that one place. */
+  'interact:focus': { id: string | null; prompt: string | null; options?: Offer[]; group?: string | null };
+  /** Several things can be done here: let the player pick one. */
+  'interact:offer': { title: string; options: Offer[]; question?: string };
   'interact:used': { id: string };
   /** `quiet` is a walk between rooms: a blink of dark, not the title. */
   'location:travel': { to: string; entry?: string; quiet?: boolean };
@@ -46,7 +56,23 @@ export interface GameEvents {
   'madness:vision': Record<string, never>;
   'madness:falseAlert': { text: string };
   'imp:speaks': { text: string };
-  'game:over': { reason: GameOverReason; detail?: 'death' | 'specimen_lost' | 'caught' | 'deadline' };
+  /** The Imp is talking in a dialogue, so his theme plays. */
+  'music:imp': { on: boolean };
+  /** Up onto the hearse's box, or down from it, in the street. */
+  'hearse:mount': Record<string, never>;
+  'hearse:dismount': Record<string, never>;
+  /** Experience earned by doing (`systems/Practice.ts`), a small figure on screen for it, and levels gained. */
+  'practice:gain': { skill: 'melee' | 'digging' | 'carrying' | 'agility'; amount: number };
+  'practice:tick': { text: string };
+  'practice:changed': Record<string, never>;
+  /** A body Anselm has searched, or dragged out of sight. */
+  'body:searched': { id: string; kind: string };
+  'body:hidden': { id: string; kind: string };
+  /** Anselm's health ran out. Who struck last decides whether that's the end or a night in the cells. */
+  'player:fell': Record<string, never>;
+  /** Turned back from a closed street end. */
+  'player:pushBack': { x: number; z: number };
+  'game:over': { reason: GameOverReason; detail?: 'death' | 'specimen_lost' | 'caught' | 'deadline' | 'murder' };
   'madness:adjust': { amount: number };
   'story:signal': { id: string };
   /** Plays a cutscene, then returns to this location at `at`, spends `then`, and sends the story `signal`. */

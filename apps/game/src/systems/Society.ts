@@ -13,7 +13,8 @@ export const societyData = z.object({
   repeat: z.object({ dialogue: z.string(), standing: z.number() }),
 }).parse(socialJson);
 
-export const lectures = z.array(z.object({ title: z.string(), note: z.string(), lines: z.array(z.string()).length(3) })).parse(lecturesJson);
+const question = z.object({ ask: z.string(), right: z.string(), wrong: z.string(), praise: z.string(), scorn: z.string() });
+export const lectures = z.array(z.object({ title: z.string(), note: z.string(), lines: z.array(z.string()).length(3), question })).parse(lecturesJson);
 
 export type Lecture = (typeof lectures)[number];
 

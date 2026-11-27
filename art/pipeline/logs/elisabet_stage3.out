@@ -1,0 +1,79 @@
+00:00.901  blend            | Read blend: "/mnt/arx_primary/Arx Projects/Undertaken/art/blender/chr_elisabet_v2_stage2.blend"
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:219: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:322: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+TRIS 40222 -> 24695 {'elisabet_body': 10556, 'elisabet_body.eyebrow010': 192, 'elisabet_body.eyelashes02': 368, 'elisabet_body.low-poly': 172, 'elisabet_body.shoes01': 996, 'elisabet_coat': 1965, 'elisabet_cuffs': 204, 'elisabet_hair': 5160, 'elisabet_hair_lod': 1008, 'elisabet_waistcoat': 4074}
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+INFO Draco is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_meshopt_bridge.so
+16:23:10 | INFO: Starting glTF 2.0 export
+16:23:11 | INFO: Extracting primitive: base
+16:23:11 | INFO: Primitives created: 1
+16:23:11 | INFO: Extracting primitive: eyebrow010
+16:23:11 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:23:11 | INFO: Primitives created: 1
+16:23:11 | INFO: Extracting primitive: elisabet_coat
+16:23:12 | INFO: Primitives created: 1
+16:23:12 | INFO: Extracting primitive: low-poly
+16:23:12 | INFO: Primitives created: 1
+16:23:12 | INFO: Extracting primitive: elisabet_hair
+16:23:12 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:23:12 | INFO: Primitives created: 1
+16:23:12 | INFO: Extracting primitive: eyelashes02
+16:23:12 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:23:12 | INFO: Primitives created: 1
+16:23:48 | INFO: Finished glTF 2.0 export in 37.75045156478882 s
+06:50.273  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_front.png'
+06:54.758  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_three_quarter.png'
+06:59.198  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_side.png'
+07:03.540  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_back.png'
+07:07.923  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_head_front.png'
+07:12.416  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_head_three_quarter.png'
+07:16.918  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_head_side.png'
+07:21.301  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_pose_walk.png'
+07:25.588  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_pose_walk_side.png'
+
+Info: Saved as "chr_elisabet_v2.blend"
+16:24:28 | INFO: Starting glTF 2.0 export
+16:24:28 | INFO: Extracting primitive: base
+16:24:28 | INFO: Primitives created: 1
+16:24:28 | INFO: Extracting primitive: eyebrow010
+16:24:28 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:24:28 | INFO: Primitives created: 1
+16:24:28 | INFO: Extracting primitive: elisabet_coat
+16:24:28 | INFO: Primitives created: 1
+16:24:28 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+16:24:28 | INFO: Extracting primitive: low-poly
+16:24:28 | INFO: Primitives created: 1
+16:24:28 | INFO: Extracting primitive: elisabet_hair_lod
+16:24:28 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:24:28 | INFO: Primitives created: 1
+16:24:28 | INFO: Extracting primitive: eyelashes02
+16:24:28 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:24:28 | INFO: Primitives created: 1
+16:25:04 | INFO: Finished glTF 2.0 export in 35.96870994567871 s
+08:05.450  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_lod6k_front.png'
+08:09.026  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_lod6k_three_quarter.png'
+08:12.518  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_lod6k_side.png'
+08:15.960  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_lod6k_back.png'
+08:19.498  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_lod6k_head_front.png'
+08:23.078  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_lod6k_head_three_quarter.png'
+08:26.541  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_lod6k_head_side.png'
+08:30.226  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_lod6k_pose_walk.png'
+08:33.579  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_elisabet_v2_lod6k_pose_walk_side.png'
+
+DONE hero 23687 lod 5798
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit

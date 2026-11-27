@@ -18,7 +18,7 @@ KERB = .15
 LENGTH = 38
 PITCH = math.radians(52)
 
-MATERIALS = ['mat_brick', 'mat_clapboard', 'mat_slate', 'mat_cobble', 'mat_flagstone', 'mat_stone', 'mat_wood', 'mat_iron', 'mat_glass', 'mat_glow', 'mat_sign_kovar', 'mat_sign_doors', 'mat_sign_stop', 'mat_sign_tram', 'mat_sign_chronicle', 'mat_sign_pub', 'mat_sign_hanging', 'mat_sign_ghost']
+MATERIALS = ['mat_brick', 'mat_clapboard', 'mat_slate', 'mat_cobble', 'mat_flagstone', 'mat_stone', 'mat_wood', 'mat_iron', 'mat_glass', 'mat_glow', 'mat_sign_kovar', 'mat_sign_doors', 'mat_sign_stop', 'mat_sign_tram', 'mat_sign_chronicle', 'mat_sign_pub', 'mat_sign_hanging', 'mat_sign_ghost', 'mat_sign_morgue']
 rng = random.Random(1898)
 lights = []
 
@@ -372,8 +372,6 @@ def kovar_and_sons(e, x=FACE, dy=0.0):
             bx = a + .16 + i * .19
             e.cylinder('mat_iron', (bx, wall_y + .03, KERB + .14), (bx, wall_y + .03, KERB + .52), .009, .009, 4, False)
     e.quad('mat_sign_ghost', (x + 8.4, wall_y + .012, 3.2), (x + 1.7, wall_y + .012, 3.2), (x + 1.7, wall_y + .012, 4.4), (x + 8.4, wall_y + .012, 4.4), [(0, 0), (1, 0), (1, 1), (0, 1)], out)
-    e.box('mat_flagstone', (x, y1, 0), (x_back, y1 + 3.5, KERB), 1.6, 'Z', collide=True)
-    e.box('mat_brick', (x_back, y1, 0), (x_back + .3, y1 + 3.5, 5.2), 1.2, 'x', collide=True)
     crate(e, x + 6.9, wall_y + .5, .62)
     crate(e, x + 6.2, wall_y + .45, .52)
 
@@ -635,23 +633,13 @@ def streetcar(e, cx, c0, c1):
 
 
 def streetcar_stop(e):
-    """The end of the Old Quarter line: the halt on the west side and the car on its rails, nose up the street."""
-    halt(e, -5.0, -2.7, -36.0, -27.0)
+    """The Old Quarter halt on the west pavement and the car on its rails, nose up the street. The halt keeps to the
+    pavement, so the road beside the car is clear for a hearse."""
+    halt(e, -5.15, -4.05, -36.0, -27.0)
     streetcar(e, 1.03, -37.4, -30.0)
-    # Poles against the kerb and the wire overhead.
+    poles(e, (-33, -14, 6, 26))
     e.tint = (.2, .22, .2)
-    for side in (1, -1):
-        for y in (-34, -14, 6, 26):
-            if side < 0 and y == -34:
-                continue
-            x = side * (ROAD + .08)
-            e.cylinder('mat_iron', (x, y, 0), (x, y, .9), .1, .075, 12, False)
-            e.cylinder('mat_iron', (x, y, .9), (x, y, 5.3), .06, .05, 10, False)
-            e.cylinder('mat_iron', (x, y, 5.3), (x, y, 5.5), .05, .03, 8, False)
-            e.collider((x - .09, y - .09, 0), (x + .09, y + .09, 5.2))
-    for y in (-34, -14, 6, 26):
-        e.cylinder('mat_iron', (-ROAD, y, 5.05), (ROAD, y, 5.05), .012, .012, 6, False)
-    e.cylinder('mat_iron', (1.03, -40, 5.0), (1.03, 40, 5.0), .008, .008, 4, False)
+    e.cylinder('mat_iron', (1.03, SOUTH, 5.0), (1.03, 40, 5.0), .008, .008, 4, False)
     e.tint = (1, 1, 1)
 
 
@@ -745,36 +733,454 @@ def street(e, beyond=True):
         e.quad('mat_flagstone', (-30, 38, 0), (30, 38, 0), (30, 90, 0), (-30, 90, 0), [(-15, 19), (15, 19), (15, 45), (-15, 45)], (0, 0, 1))
 
 
+# ---------------------------------------------------------------- one city (v0.5.0)
+# The Old Quarter is a crossroads now, the same streets walked and driven. High Street runs north to St. Ambrose
+# and south into Merchants Row. Wharf Lane leaves it beside Kovar & Sons, which takes the corner, and runs east
+# down to the Docks. Hill Road leaves the other side and climbs west to College Hill. Every street end runs on
+# into fog, where the next district is loaded.
+from mathutils import Matrix
+
+LANE = (8.0, 18.8)        # Wharf Lane, kerb line to kerb line of its buildings: pavement, road, pavement.
+HILL = (-13.2, -2.4)      # Hill Road, likewise, on the west side.
+WALK = 1.8                # Pavement width.
+SOUTH = -72.0             # High Street runs this far south before the fog takes it.
+EAST = 92.0               # Wharf Lane, east.
+WEST = -74.0              # Hill Road, west: a dead end now, closed by the old ropewalk's front.
+EDGE_SOUTH, EDGE_EAST, EDGE_WEST = -58.0, 64.0, -64.0   # Where the next district loads (game code mirrors these).
+
+
+def place(e, build, quarter, offset):
+    """Builds a piece facing -x at the origin in its own Env, turns it by `quarter` right angles and moves it to `offset`."""
+    sub = Env(MATERIALS)
+    sub.bevel = getattr(e, 'bevel', sub.bevel)
+    first_light = len(lights)
+    build(sub)
+    turn = Matrix.Rotation(quarter * math.pi / 2, 3, 'Z')
+    move = Vector(offset)
+    base = len(e.verts)
+    e.verts.extend(turn @ Vector(v) + move for v in sub.verts)
+    e.faces.extend(tuple(i + base for i in face) for face in sub.faces)
+    e.uvs.extend(sub.uvs)
+    e.mats.extend(sub.mats)
+    e.tints.extend(sub.tints)
+    for lo, hi in sub.colliders:
+        a, b = turn @ Vector(lo) + move, turn @ Vector(hi) + move
+        e.collider((min(a.x, b.x), min(a.y, b.y), min(a.z, b.z)), (max(a.x, b.x), max(a.y, b.y), max(a.z, b.z)))
+    e.lamps.extend(tuple(turn @ Vector(p) + move) for p in sub.lamps)
+    for i in range(first_light, len(lights)):
+        location, energy, colour = lights[i]
+        lights[i] = (turn @ Vector(location) + move, energy, colour)
+
+
+def along_x(e, y_kerb, facing, x0, x1, build):
+    """Puts a street front that `build(sub, s0, s1)` makes on a lane running along x. `facing` is +1 for a front looking
+    north (+y), -1 for one looking south. s0..s1 is the stretch of the lane it covers."""
+    if facing > 0:
+        place(e, lambda sub: build(sub, x0, x1), -1, (0, y_kerb, 0))
+    else:
+        place(e, lambda sub: build(sub, -x1, -x0), 1, (0, y_kerb, 0))
+
+
+def row_front(e, s0, s1, seed, tints, shops=False, high=(2, 3), gables_from=(0, 2), depth=7.5):
+    """A run of terraces between s0 and s1 on a front facing -x at x = 0, each 7 to 13 m wide."""
+    local = random.Random(seed)
+    s = s0
+    while s < s1 - 4:
+        w = min(local.uniform(7, 13), s1 - s)
+        if s1 - (s + w) < 4:
+            w = s1 - s
+        terrace(e, 1, s, s + w, local.randint(*high), local.choice(('mat_brick', 'mat_brick', 'mat_clapboard')), 1.2, local.choice(tints),
+                gables=local.randint(*gables_from), lean=local.choice((0, 0, .12, .2)), shop=shops and local.random() < .5, door_bay=local.randint(0, 1), depth=depth, face=0)
+        s += w
+
+
+def arched(e, f, o, cell, rise=None, depth=.26, trim='mat_stone', segments=8):
+    """A tall window with a round head, as on the Chronicle's ground floor: the opening in the wall must already include
+    the arch's height. Glass in the rectangle and a fan, the wall filled in round the arch, a ring of voussoirs, a keystone."""
+    s0, s1, z0, z1 = o
+    r = (s1 - s0) / 2 if rise is None else rise
+    sc = (s0 + s1) / 2
+    p = f.p
+    f.recess(f.material, (s0, s1, z0, z1), depth)
+    f.pane('mat_glass', (s0, s1, z0, z1), depth, cell)
+    u0, u1 = cell / 4, (cell + 1) / 4
+    out = f.outward
+    along = Vector(p(1, 0)) - Vector(p(0, 0))
+    point = lambda a, rr=r: (sc + math.cos(a) * rr, z1 + math.sin(a) * rr)
+    for k in range(segments):
+        a0, a1 = math.pi * (1 - k / segments), math.pi * (1 - (k + 1) / segments)
+        (sa, za), (sb, zb) = point(a0), point(a1)
+        uva = (u0 + (sa - s0) / (s1 - s0) * (u1 - u0), .8 + (za - z1) / r * .2)
+        uvb = (u0 + (sb - s0) / (s1 - s0) * (u1 - u0), .8 + (zb - z1) / r * .2)
+        e.quad('mat_glass', p(sc, z1, depth), p(sa, za, depth), p(sb, zb, depth), p(sc, z1, depth), [((u0 + u1) / 2, .8), uva, uvb, ((u0 + u1) / 2, .8)], out)
+        corner = (s0, z1 + r) if a1 >= math.pi / 2 - 1e-6 else (s1, z1 + r)
+        t = f.tile
+        e.quad(f.material, p(sa, za), p(*corner), p(*corner), p(sb, zb), [(sa / t, za / t), (corner[0] / t, corner[1] / t), (corner[0] / t, corner[1] / t), (sb / t, zb / t)], out)
+        # The soffit of the arch, back to the glass.
+        mid = (a0 + a1) / 2
+        inward = -(along * math.cos(mid)) - Vector((0, 0, 1)) * math.sin(mid)
+        e.quad(f.material, p(sa, za), p(sb, zb), p(sb, zb, depth), p(sa, za, depth), [(0, 0), (.3, 0), (.3, depth), (0, depth)], tuple(inward))
+        # Voussoirs, proud of the wall.
+        (sa2, za2), (sb2, zb2) = point(a0, r + .2), point(a1, r + .2)
+        e.quad(trim, p(sa, za, -.04), p(sa2, za2, -.04), p(sb2, zb2, -.04), p(sb, zb, -.04), [(0, 0), (.2, 0), (.2, .3), (0, .3)], out)
+    f.block(trim, sc - .13, sc + .13, z1 + r - .06, z1 + r + .28, -.08, .02, .6)
+    f.block(trim, s0 - .1, s1 + .1, z0 - .08, z0, -.06, depth * .6, 1.0)
+    f.block('mat_wood', sc - .03, sc + .03, z0, z1 + r - .05, depth - .04, depth - .01, .5)
+    f.block('mat_wood', s0, s1, z1 - .03, z1 + .03, depth - .04, depth - .01, .5)
+
+
+def half_timber(e, f, z0, z1, width, openings, seed):
+    """Dark oak posts, rails and braces over pale infill, between two floor lines, kept clear of the windows."""
+    local = random.Random(seed)
+    clear = lambda s, a, b: all(not (o[0] - .12 < s < o[1] + .12) for o in openings if o[2] < b and o[3] > a)
+    e.tint = (.22, .17, .13)
+    for z in (z0 + .02, z1 - .16):
+        f.block('mat_wood', 0, width, z, z + .16, -.07, .0, .5)
+    sills = sorted({round(o[2], 2) for o in openings if z0 < o[2] < z1})
+    for z in sills:
+        f.block('mat_wood', 0, width, z - .1, z, -.06, .0, .5)
+    posts = [s for s in (i * 1.2 for i in range(int(width / 1.2) + 1)) if clear(s, z0, z1)]
+    posts = sorted({0.06, width - .06, *posts})
+    for s in posts:
+        f.block('mat_wood', s - .08, s + .08, z0 + .18, z1 - .16, -.07, .0, .5)
+    for a, b in zip(posts, posts[1:]):
+        if b - a < .8 or not all(clear(s, z0, z1) for s in (a + .2, (a + b) / 2, b - .2)):
+            continue
+        lo, hi = z0 + .2, z1 - .18
+        flip = local.random() < .5
+        p0, p1 = (a + .08, lo), (b - .08, hi)
+        if flip:
+            p0, p1 = (b - .08, lo), (a + .08, hi)
+        d = Vector((p1[0] - p0[0], p1[1] - p0[1])).normalized() * .09
+        n = (-d.y, d.x)
+        corners = [(p0[0] + n[0], p0[1] + n[1]), (p1[0] + n[0], p1[1] + n[1]), (p1[0] - n[0], p1[1] - n[1]), (p0[0] - n[0], p0[1] - n[1])]
+        e.quad('mat_wood', *[f.p(s, z, -.05) for s, z in corners], [(0, 0), (1, 0), (1, .1), (0, .1)], f.outward)
+    e.tint = (1, 1, 1)
+
+
+def chronicle_front(e, x, y0, y1, flank=False):
+    """The Providence Chronicle, from chronicle_building_exterior.jpg: red brick for two floors over a stone basement,
+    two timber-framed floors above under three gables, the gilt board over a stair with iron rails, arched windows."""
+    width = y1 - y0
+    base, first, second, third, top = 1.3, 5.6, 8.6, 11.4, 14.2
+    sc = width / 2
+    brick_tint, plaster_tint = (.78, .52, .44), (.86, .80, .68)
+    # Basement: stone, with low barred windows.
+    e.tint = (.62, .6, .56)
+    f = Facade(e, x, y0, y1, 1, 'mat_stone', 1.3)
+    ground_bays = [1.5, 3.9, width - 3.9, width - 1.5] if not flank else [1.6, width / 2, width - 1.6]
+    low = [(s - .55, s + .55, .35, 1.05) for s in ground_bays]
+    door = (sc - .95, sc + .95, base, 4.0)
+    f.wall(0, base, low)
+    for o in low:
+        f.recess('mat_stone', o, .3)
+        f.pane('mat_glass', o, .3, 0)
+        for i in range(5):
+            s = o[0] + (o[1] - o[0]) * (i + .5) / 5
+            e.cylinder('mat_iron', f.p(s, o[2], -.02), f.p(s, o[3], -.02), .012, .012, 4, False)
+    f.block('mat_stone', -.05, width + .05, base - .12, base + .06, -.12, .0, 1.2)
+    # Two floors of brick, quoined, arched below and paired sashes above.
+    e.tint = brick_tint
+    f = Facade(e, x, y0, y1, 1, 'mat_brick', 1.2)
+    arches = [(s - .72, s + .72, base + .45, 3.2) for s in ground_bays]
+    opens = [(o[0], o[1], o[2], o[3] + .72) for o in arches] + ([] if flank else [door])
+    upper_bays = [1.0, 2.3, 4.6, width - 4.6, width - 2.3, width - 1.0] if not flank else [1.2, 2.5, width / 2 - .65, width / 2 + .65, width - 2.5, width - 1.2]
+    sashes = [(s - .42, s + .42, first + .5, first + 2.3) for s in upper_bays]
+    f.wall(base, second, opens + sashes)
+    for i, o in enumerate(arches):
+        arched(e, f, o, 2 if i % 3 == 1 else 1)
+    for i, o in enumerate(sashes):
+        f.window(o, (1, 2, 0, 1, 3, 2)[i % 6], 'mat_stone')
+    for s0, s1 in ((-.02, .42), (width - .42, width + .02)):
+        for i in range(int((second - base) / .6)):
+            inset = .1 if i % 2 else 0
+            a, b = (s0, s1 - inset) if s0 < 1 else (s0 + inset, s1)
+            f.block('mat_stone', a, b, base + i * .6, base + i * .6 + .54, -.05, .0, 1)
+    e.tint = (.66, .62, .56)
+    f.block('mat_stone', -.08, width + .08, first - .1, first + .14, -.14, .0, 1.2)
+    f.block('mat_stone', -.1, width + .1, second - .08, second + .2, -.22, .02, 1.2)
+    # Two floors of half-timbering: banded mullioned windows.
+    e.tint = plaster_tint
+    f = Facade(e, x, y0, y1, 1, 'mat_stone', 1.6)
+    bands = []
+    for z in (second, third):
+        for s in ([1.0, 2.2, 4.3, 5.5, width - 5.5, width - 4.3, width - 2.2, width - 1.0] if not flank else [1.1, 2.3, width / 2 - .6, width / 2 + .6, width - 2.3, width - 1.1]):
+            bands.append((s - .5, s + .5, z + .7, z + 2.2))
+    f.wall(second, top, bands)
+    for i, o in enumerate(bands):
+        f.window(o, (1, 0, 2, 1, 0, 3, 1, 0)[i % 8], 'mat_wood', 'mat_wood', depth=.16)
+    half_timber(e, f, second + .2, third, width, bands, 7 if flank else 3)
+    half_timber(e, f, third, top, width, bands, 11 if flank else 5)
+    e.tint = (.24, .19, .15)
+    f.block('mat_wood', -.08, width + .08, third - .06, third + .06, -.16, .0, .5)
+    f.block('mat_wood', -.15, width + .15, top - .08, top + .14, -.34, .02, .5)
+    for i in range(int(width / .7)):
+        f.block('mat_wood', .25 + i * .7, .4 + i * .7, top - .34, top - .08, -.28, .0, .4)
+    # Gables: plaster and timber, a window in each.
+    e.tint = plaster_tint
+    count = 1 if flank else 3
+    for i in range(count):
+        s = width * (i + .5) / count
+        front_gable(e, f, s, min(4.4, width / count - .3), top + .1, 3.6, 1 + i % 2, 'mat_stone')
+        e.tint = (.22, .17, .13)
+        f.block('mat_wood', s - .07, s + .07, top + .1, top + 3.3, -.06, .0, .5)
+        f.block('mat_wood', s - 1.6, s + 1.6, top + 1.3, top + 1.42, -.06, .0, .5)
+        e.tint = plaster_tint
+    if flank:
+        e.tint = (1, 1, 1)
+        return
+    # The door at the head of the stair: panelled double leaves under a fanlight.
+    e.tint = (.2, .24, .2)
+    f = Facade(e, x, y0, y1, 1, 'mat_brick', 1.2)
+    f.recess('mat_brick', door, .5)
+    f.block('mat_wood', door[0], door[1], door[2], 3.3, .46, .5, .6)
+    f.pane('mat_glass', (door[0] + .1, door[1] - .1, 3.36, 3.92), .48, 2)
+    for a in (door[0] + .12, sc + .06):
+        f.block('mat_wood', a, a + .76, door[2] + .2, door[2] + 1.0, .42, .46, .6)
+        f.block('mat_wood', a, a + .76, door[2] + 1.15, 3.1, .42, .46, .6)
+    e.tint = (.6, .58, .54)
+    f.block('mat_stone', door[0] - .3, door[0] - .05, base, 4.1, -.18, .0, .8)
+    f.block('mat_stone', door[1] + .05, door[1] + .3, base, 4.1, -.18, .0, .8)
+    f.block('mat_stone', door[0] - .4, door[1] + .4, 4.0, 4.22, -.24, .02, .8)
+    # Seven steps up from the pavement, iron rails curling out at the foot.
+    steps = 7
+    rise = (base - KERB) / steps
+    going = .2
+    for k in range(steps):
+        z = KERB + rise * (k + 1)
+        out = going * (steps - k)
+        f.block('mat_stone', sc - 1.4, sc + 1.4, 0, z, -out, .0, .8)
+    e.collider(f.p(sc - 1.4, 0, -going * steps), f.p(sc + 1.4, base, 0))
+    e.tint = (.16, .17, .16)
+    for s in (sc - 1.32, sc + 1.32):
+        foot, head = f.p(s, KERB + 1.0, -going * steps + .1), f.p(s, base + .95, 0)
+        e.cylinder('mat_iron', foot, head, .022, .022, 6, False)
+        for k in range(steps + 1):
+            t = k / steps
+            bottom = f.p(s, KERB + rise * k + .02, -going * (steps - k) + .1)
+            top_ = (foot[0] + (head[0] - foot[0]) * t, foot[1] + (head[1] - foot[1]) * t, foot[2] + (head[2] - foot[2]) * t)
+            e.cylinder('mat_iron', bottom, top_, .01, .01, 4, False)
+        e.cylinder('mat_iron', f.p(s, KERB, -going * steps + .1), f.p(s, KERB + 1.05, -going * steps + .1), .05, .035, 8, False)
+        e.cylinder('mat_iron', f.p(s, KERB + 1.05, -going * steps + .1), f.p(s, KERB + 1.2, -going * steps + .1), .07, .02, 8, False)
+    # Area railings along the front either side of the stair.
+    for s0, s1 in ((.2, sc - 1.5), (sc + 1.5, width - .2)):
+        for i in range(int((s1 - s0) / .16) + 1):
+            s = s0 + i * .16
+            e.cylinder('mat_iron', f.p(s, KERB, -.55), f.p(s, KERB + 1.0 + (.06 if i % 2 else 0), -.55), .008, .006, 3, False)
+        for z in (KERB + .12, KERB + .92):
+            e.cylinder('mat_iron', f.p(s0, z, -.55), f.p(s1, z, -.55), .012, .012, 4, False)
+        e.collider(f.p(s0, 0, -.6), f.p(s1, KERB + 1.0, -.5))
+    # Lanterns by the door.
+    q = (.56, .2), (.69, .2), (.69, .8), (.56, .8)
+    for s in (door[0] - .55, door[1] + .55):
+        e.cylinder('mat_iron', f.p(s, 3.0, 0), f.p(s, 3.0, -.28), .012, .012, 4, False)
+        e.cylinder('mat_iron', f.p(s, 2.9, -.28), f.p(s, 3.26, -.28), .09, .12, 4, False)
+        e.quad('mat_glass', f.p(s - .09, 2.92, -.39), f.p(s + .09, 2.92, -.39), f.p(s + .09, 3.24, -.39), f.p(s - .09, 3.24, -.39), list(q), f.outward)
+        gaslight(Vector(f.p(s, 3.1, -.5)), 26)
+        e.lamps.append(f.p(s, 3.1, -.5))
+    # The boards: the main one over the door, the trades either side, all one sheet.
+    e.tint = (1, 1, 1)
+    p = f.p
+    for (s0, s1, z0, z1), (u0, v0, u1, v1) in (
+        ((sc - 3.4, sc + 3.4, 4.3, 5.48), (0, .5, 1, 1)),
+        ((.45, 3.05, 4.45, 5.3), (0, .25, .5, .5)),
+        ((width - 3.05, width - .45, 4.45, 5.3), (.5, .25, 1, .5)),
+    ):
+        e.tint = (.3, .26, .2)
+        f.block('mat_wood', s0 - .08, s1 + .08, z0 - .08, z1 + .08, -.1, .0, .8)
+        e.tint = (1, 1, 1)
+        e.quad('mat_sign_chronicle', p(s0, z0, -.11), p(s1, z0, -.11), p(s1, z1, -.11), p(s0, z1, -.11), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], f.outward)
+
+
+def chronicle(e, y0, y1):
+    """The Chronicle on the corner of High Street and Wharf Lane: its front on High Street, its flank down the lane."""
+    x, depth = FACE, 12.0
+    chronicle_front(e, x, y0, y1)
+    # The flank, facing the lane: built as a front and turned to look south.
+    place(e, lambda sub: chronicle_front(sub, 0, -(x + depth), -x, flank=True), 1, (0, y0, 0))
+    # Back and party walls, roof and chimneys.
+    e.tint = (.78, .52, .44)
+    e.box('mat_brick', (x + depth, y0, 0), (x + depth, y1, 14.2), 1.2, 'X')
+    e.box('mat_brick', (x, y1, 0), (x + depth, y1, 14.2), 1.2, 'Y')
+    e.tint = (1, 1, 1)
+    ridge_x, ridge_z = roof_along(e, x, x + depth, y0, y1, 14.2, 1)
+    chimney(e, ridge_x, y0 + 1.2, ridge_z, 2.2)
+    chimney(e, ridge_x, y1 - 1.2, ridge_z - .3, 1.8)
+    e.collider((x, y0, 0), (x + depth, y1, 14.2))
+
+
+def poles(e, ys):
+    """The streetcar's poles stand on the pavement, never in the road, with the span wires across."""
+    e.tint = (.2, .22, .2)
+    for y in ys:
+        for side in (1, -1):
+            x = side * (ROAD + .62)
+            e.cylinder('mat_iron', (x, y, KERB), (x, y, .9), .1, .075, 12, False)
+            e.cylinder('mat_iron', (x, y, .9), (x, y, 5.3), .06, .05, 10, False)
+            e.cylinder('mat_iron', (x, y, 5.3), (x, y, 5.5), .05, .03, 8, False)
+            e.collider((x - .09, y - .09, 0), (x + .09, y + .09, 5.2))
+        e.cylinder('mat_iron', (-ROAD - .62, y, 5.05), (ROAD + .62, y, 5.05), .012, .012, 6, False)
+    e.tint = (1, 1, 1)
+
+
+def roadway(e, x0, y0, x1, y1, tile=2.0):
+    e.quad('mat_cobble', (x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0), [(x0 / tile, y0 / tile), (x1 / tile, y0 / tile), (x1 / tile, y1 / tile), (x0 / tile, y1 / tile)], (0, 0, 1))
+
+
+def pavement(e, x0, y0, x1, y1, kerb_faces):
+    """A raised flagstone pavement; `kerb_faces` names the sides that drop to the road ('x', 'X', 'y', 'Y')."""
+    e.box('mat_flagstone', (x0, y0, 0), (x1, y1, KERB), 1.6, 'Z')
+    e.tint = (.8, .8, .8)
+    e.box('mat_stone', (x0, y0, 0), (x1, y1, KERB + .002), 1.0, kerb_faces)
+    e.tint = (1, 1, 1)
+    e.collider((x0, y0, 0), (x1, y1, KERB))
+
+
+def crossroads(e):
+    """High Street from the fog in the south to St. Ambrose's fence, Wharf Lane east, Hill Road west, pavements broken at the corners."""
+    north = 41.0
+    roadway(e, -ROAD, SOUTH, ROAD, north)
+    roadway(e, ROAD, LANE[0] + WALK, EAST, LANE[1] - WALK)
+    roadway(e, WEST, HILL[0] + WALK, -ROAD, HILL[1] - WALK)
+    # High Street pavements, east and west, broken where the cross streets come in.
+    for y0, y1 in ((SOUTH, LANE[0] + WALK), (LANE[1] - WALK, north)):
+        pavement(e, ROAD, y0, FACE, y1, 'x' + ('y' if y0 > SOUTH else '') + ('Y' if y1 < north else ''))
+    for y0, y1 in ((SOUTH, HILL[0] + WALK), (HILL[1] - WALK, north)):
+        pavement(e, -FACE, y0, -ROAD, y1, 'X' + ('y' if y0 > SOUTH else '') + ('Y' if y1 < north else ''))
+    # The cross streets' pavements.
+    pavement(e, FACE, LANE[0], EAST, LANE[0] + WALK, 'Y')
+    pavement(e, FACE, LANE[1] - WALK, EAST, LANE[1], 'y')
+    pavement(e, WEST, HILL[0], -FACE, HILL[0] + WALK, 'Y')
+    pavement(e, WEST, HILL[1] - WALK, -FACE, HILL[1], 'y')
+    # Corners: a pavement square where the kerbs meet.
+    pavement(e, ROAD, LANE[0], FACE, LANE[0] + WALK, 'xY')
+    pavement(e, ROAD, LANE[1] - WALK, FACE, LANE[1], 'xy')
+    pavement(e, -FACE, HILL[0], -ROAD, HILL[0] + WALK, 'XY')
+    pavement(e, -FACE, HILL[1] - WALK, -ROAD, HILL[1], 'Xy')
+    # Ground everywhere, so nothing walkable can drop through the world.
+    e.collider((-150, -150, -1), (150, 150, 0))
+    for rail in (-1.5, -.55, .55, 1.5):   # the horse tram's two lines
+        e.quad('mat_stone', (rail - .022, -40, .006), (rail + .022, -40, .006), (rail + .022, north, .006), (rail - .022, north, .006), [(0, 0), (.1, 0), (.1, 6), (0, 6)], (0, 0, 1))
+    # Beyond the fence: a ground plane under the church.
+    e.quad('mat_flagstone', (-30, 38, 0), (30, 38, 0), (30, 90, 0), (-30, 90, 0), [(-15, 19), (15, 19), (15, 45), (-15, 45)], (0, 0, 1))
+    # Waste ground behind the backs of every row, so no gap ever opens on nothing.
+    e.tint = (.5, .48, .46)
+    for x0, y0, x1, y1 in ((FACE, SOUTH, 40, LANE[0]), (FACE, LANE[1], 40, 38), (-40, HILL[1], -FACE, 38), (-40, SOUTH, -FACE, HILL[0]),
+                           (40, SOUTH, EAST, LANE[0]), (40, LANE[1], EAST, 60), (WEST, HILL[1], -40, 60), (WEST, SOUTH, -40, HILL[0])):
+        e.quad('mat_flagstone', (x0, y0, -.01), (x1, y0, -.01), (x1, y1, -.01), (x0, y1, -.01), [(x0 / 3, y0 / 3), (x1 / 3, y0 / 3), (x1 / 3, y1 / 3), (x0 / 3, y1 / 3)], (0, 0, 1))
+    e.tint = (1, 1, 1)
+
+
+def street_on(e, far, y0, y1, seed, lamps=True):
+    """Carries a district's street on past its end, from y0 to y1, lined both sides, so it runs into the fog toward the
+    next district instead of stopping at a wall."""
+    lo, hi = min(y0, y1), max(y0, y1)
+    roadway(e, -ROAD, lo, ROAD, hi)
+    pavement(e, ROAD, lo, FACE, hi, 'x')
+    pavement(e, -FACE, lo, -ROAD, hi, 'X')
+    e.tint = (.5, .48, .46)
+    for x0, x1 in ((FACE, 40), (-40, -FACE)):
+        e.quad('mat_flagstone', (x0, lo, -.01), (x1, lo, -.01), (x1, hi, -.01), (x0, hi, -.01), [(x0 / 3, lo / 3), (x1 / 3, lo / 3), (x1 / 3, hi / 3), (x0 / 3, hi / 3)], (0, 0, 1))
+    e.tint = (1, 1, 1)
+    tints = ((.96, .90, .86), (.82, .86, .88), (.72, .74, .76), (.86, .82, .80))
+    for side, k in ((1, 0), (-1, 1)):
+        local = random.Random(seed + k)
+        y = lo
+        while y < hi - 4:
+            w = min(local.uniform(8, 12), hi - y)
+            terrace(far, side, y, y + w, local.randint(2, 3), local.choice(('mat_brick', 'mat_clapboard')), 1.2, local.choice(tints), gables=local.randint(0, 2), lean=local.choice((0, .14)))
+            y += w
+    if lamps:
+        for k, y in enumerate(range(int(lo) + 6, int(hi), 14)):
+            lamp(e, (1 if k % 2 else -1) * (ROAD + .42), y)
+
+
+def far_rows(far):
+    """The cross streets and the south end, lined to the fog. Nobody reaches these fronts, so they skip the bevel."""
+    warm, cool, grey = (.96, .90, .86), (.82, .86, .88), (.72, .74, .76)
+    tints = (warm, cool, grey, (.86, .82, .80), (.82, .76, .72))
+    # Wharf Lane: south side from behind Kovar's, north side from behind the Chronicle.
+    along_x(far, LANE[0], 1, FACE + 11.4, EAST - 4, lambda sub, a, b: row_front(sub, a, b, 31, tints, shops=True))
+    along_x(far, LANE[1], -1, FACE + 12.4, EAST - 4, lambda sub, a, b: row_front(sub, a, b, 37, tints, high=(3, 4)))
+    # Hill Road, both sides.
+    along_x(far, HILL[0], 1, WEST + 4, -FACE, lambda sub, a, b: row_front(sub, a, b, 41, tints, shops=True))
+    along_x(far, HILL[1], -1, WEST + 4, -FACE, lambda sub, a, b: row_front(sub, a, b, 43, tints))
+    # High Street south of the halt, both sides, on into the fog.
+    for side, seed in ((1, 47), (-1, 53)):
+        local = random.Random(seed)
+        y = SOUTH + 2
+        while y < -38:
+            w = min(local.uniform(8, 12), -38 - y)
+            terrace(far, side, y, y + w, local.randint(2, 3), local.choice(('mat_brick', 'mat_clapboard')), 1.2, local.choice(tints), gables=local.randint(0, 2), lean=local.choice((0, .14)))
+            y += w
+
+
+def morgue(e):
+    """The City Morgue's back door on Hill Road: a painted board, a barred door, one gas lamp. Bodies leave by it at night."""
+    x, y = -44.0, HILL[0]
+    e.tint = (1, 1, 1)
+    e.quad('mat_sign_morgue', (x + 2.6, y + .1, 3.2), (x - 2.6, y + .1, 3.2), (x - 2.6, y + .1, 3.85), (x + 2.6, y + .1, 3.85), [(0, 0), (1, 0), (1, 1), (0, 1)], (0, 1, 0))
+    e.tint = (.3, .28, .26)
+    e.box('mat_wood', (x - 2.7, y + .02, 3.12), (x + 2.7, y + .09, 3.93), .8, 'YzZxX')
+    e.tint = (.32, .3, .3)
+    e.box('mat_iron', (x - .7, y + .02, KERB), (x + .7, y + .08, 2.5), .5, 'YxXZ')
+    e.tint = (.18, .18, .18)
+    for i in range(7):
+        bx = x - .6 + i * .2
+        e.cylinder('mat_iron', (bx, y + .12, KERB + .1), (bx, y + .12, 2.4), .015, .015, 4, False)
+    e.tint = (1, 1, 1)
+    e.cylinder('mat_iron', (x + 1.2, y + .05, 2.9), (x + 1.2, y + .4, 2.9), .02, .02, 4, False)
+    e.cylinder('mat_glass', (x + 1.2, y + .4, 2.62), (x + 1.2, y + .4, 2.88), .1, .12, 6, True)
+    gaslight(Vector((x + 1.2, y + .55, 2.7)), 30)
+    e.lamps.append((x + 1.2, y + .45, 2.75))
+
+
+def ropewalk(e):
+    """Hill Road's dead end: the long brick front of the old ropewalk across the lane, its loading doors shut."""
+    def front(sub):
+        terrace(sub, 1, 0.0, HILL[1] - HILL[0] + 4.0, 3, 'mat_brick', 1.2, (.74, .62, .56), shop=False, door_bay=1, depth=9, face=0)
+    place(e, front, 2, (WEST, HILL[1] + 2.0, 0))
+
+
 def build():
     e = Env(MATERIALS)
-    street(e)
+    far = Env(MATERIALS)
+    far.bevel = 0
+    crossroads(e)
 
     warm = (.96, .90, .86)
     cool = (.82, .86, .88)
     grey = (.72, .74, .76)
+    # East side: two old houses, a shop, Kovar & Sons on the corner of Wharf Lane, the Chronicle across it.
     terrace(e, 1, -38, -31, 3, 'mat_brick', 1.2, warm)
     terrace(e, 1, -31, -24, 2, 'mat_clapboard', 1.2, cool, gables=1, lean=.22)
-    terrace(e, 1, -24, -11, 3, 'mat_brick', 1.2, (.86, .82, .80), shop=True, door_bay=2, sign=('mat_sign_chronicle', 1.4, 10.8))
+    terrace(e, 1, -24, -11, 3, 'mat_brick', 1.2, (.86, .82, .80), shop=True, door_bay=2)
     kovar_and_sons(e)
-    terrace(e, 1, 11.5, 22, 3, 'mat_brick', 1.2, (.92, .84, .80), lean=.12)
-    terrace(e, 1, 22, 38, 3, 'mat_clapboard', 1.2, grey, gables=2)
+    chronicle(e, LANE[1], 32.4)
+    terrace(e, 1, 32.4, 38, 2, 'mat_brick', 1.2, (.82, .70, .62))
+    e.quad('mat_sign_chronicle', (FACE - .09, 37.6, 2.62), (FACE - .09, 32.8, 2.62), (FACE - .09, 32.8, 3.18), (FACE - .09, 37.6, 3.18), [(0, 0), (.5, 0), (.5, .25), (0, .25)], (-1, 0, 0))
 
+    # West side: the Captain's Rest on the corner of Hill Road.
     terrace(e, -1, -38, -24, 3, 'mat_clapboard', 1.2, (.86, .90, .84), gables=2, lean=.18)
-    terrace(e, -1, -24, -12, 3, 'mat_brick', 1.2, warm, shop=True, door_bay=1, sign=('mat_sign_pub', 1.0, 10.8))
-    terrace(e, -1, -10.4, 2, 2, 'mat_clapboard', 1.2, (.78, .76, .72), gables=1, lean=.25)
-    terrace(e, -1, 2, 14, 3, 'mat_brick', 1.2, (.86, .86, .84), gables=1)
+    terrace(e, -1, -24, HILL[0], 3, 'mat_brick', 1.2, warm, shop=True, door_bay=1, sign=('mat_sign_pub', 1.0, 9.8))
+    terrace(e, -1, HILL[1], 14, 3, 'mat_brick', 1.2, (.86, .86, .84), gables=1)
     terrace(e, -1, 14, 25, 3, 'mat_brick', 1.2, (.82, .76, .72), shop=True, door_bay=1, lean=.1)
     terrace(e, -1, 25, 38, 2, 'mat_clapboard', 1.2, cool, gables=1, lean=.2)
+    far_rows(far)
+    morgue(e)
 
-    # Alley gap and the street's southern end.
-    e.box('mat_flagstone', (-FACE - 7.5, -12, 0), (-FACE, -10.4, KERB), 1.6, 'Z', collide=True)
-    e.box('mat_brick', (-FACE - 7.5, -12, 0), (-FACE - 7.3, -10.4, 7), 1.2, 'X', collide=True)
-    warehouse_end(e)
-
-    for y in (-23, -11.3, -4.5, 9.2, 20, 35):
+    for y in (-52, -44, -23, -11.3, -4.5, 9.2, 20, 35):
         lamp(e, ROAD + .42, y)
-    for y in (-25, -17, -1, 15, 30):
+    for y in (-48, -25, -17, -1, 15, 30):
         lamp(e, -ROAD - .42, y)
+    for x in (14, 30, 46, 60):
+        lamp(e, x, LANE[0] + WALK - .42)
+        lamp(e, x + 8, LANE[1] - WALK + .42)
+    for x in (-14, -30, -46, -60):
+        lamp(e, x, HILL[1] - WALK + .42)
+        if x - 8 > WEST + 3:
+            lamp(e, x - 8, HILL[0] + WALK - .42)
+    ropewalk(e)
     streetcar_stop(e)
 
     for x, y in ((-5.0, -18.6), (-5.0, -19.4), (4.9, -22.5), (-5.0, 11.2)):
@@ -788,7 +1194,7 @@ def build():
     church(e)
     for x, y, tall in ((-9, 46, 11), (11, 48, 13), (-13, 56, 14), (15, 60, 12), (-6, 42, 8), (9, 41, 7)):
         yew(e, x, y, tall)
-    return e
+    return e, far
 
 
 def main():
@@ -808,8 +1214,16 @@ def main():
             image.pack()
         materials.append(E.plain_material(name, image))
 
-    e = build()
+    e, far = build()
+    e.colliders.extend(far.colliders)
+    e.lamps.extend(far.lamps)
     obj = e.finish('env_old_quarter', materials)
+    part = far.finish('env_old_quarter_far', materials)
+    bpy.ops.object.select_all(action='DESELECT')
+    part.select_set(True)
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.join()
     print('TRIS env_old_quarter', sum(len(p.vertices) - 2 for p in obj.data.polygons), 'colliders', len(e.colliders), 'lights', len(lights))
 
     scene = bpy.context.scene
@@ -837,6 +1251,15 @@ def main():
     extras.append(empty('SPAWN_parked', (FACE + 3.9, -7.75, KERB)))
     extras.append(empty('INT_streetcar', (-.1, -31, 0)))
     extras.append(empty('INT_row', (3.3, -24, 0)))
+    # Where the next district loads, and where people and the hearse arrive from it.
+    extras.append(empty('SPAWN_from_merchants_row', (1.8, EDGE_SOUTH + 4, 0)))
+    extras.append(empty('SPAWN_walk_merchants_row', (4.5, EDGE_SOUTH + 4, KERB)))
+    # Wharf Lane climbs east to Blackwater Hill.
+    extras.append(empty('SPAWN_from_blackwater_hill', (EDGE_EAST - 4, LANE[1] - WALK - 1.8, 0)))
+    extras.append(empty('SPAWN_walk_blackwater_hill', (EDGE_EAST - 4, LANE[1] - WALK / 2, KERB)))
+    extras.append(empty('SPAWN_garage_out', (1.9, -7.75, 0)))
+    extras.append(empty('SPAWN_ambrose_gate', (1.9, 31.5, 0)))
+    extras.append(empty('INT_ambrose_gate', (0, 36.8, 0)))
     extras.extend(E.lamp_empties(e))
     kit.export(obj, 'env_old_quarter', extra=extras, baked=True)
     kit.save_blend('env_old_quarter')

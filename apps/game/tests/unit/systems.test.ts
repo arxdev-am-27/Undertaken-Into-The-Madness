@@ -37,7 +37,7 @@ describe('InteractionSystem', () => {
     system.update();
     system.update();
     expect(focus).toHaveBeenCalledTimes(1);
-    expect(focus).toHaveBeenCalledWith({ id: 'door', prompt: 'Open door' });
+    expect(focus).toHaveBeenCalledWith(expect.objectContaining({ id: 'door', prompt: 'Open door' }));
   });
 
   it('ignores it from too far away or when facing away', () => {
@@ -71,7 +71,25 @@ describe('InteractionSystem', () => {
     bus.on('interact:focus', focus);
     bus.emit('interactable:added', { id: 'door', position: { x: 0, y: 0, z: 1.5 }, prompt: 'Close door' });
     system.update();
-    expect(focus).toHaveBeenCalledWith({ id: 'door', prompt: 'Close door' });
+    expect(focus).toHaveBeenCalledWith(expect.objectContaining({ id: 'door', prompt: 'Close door' }));
+  });
+
+  it('puts the offers in one place in one box, and asks which when used', () => {
+    const { bus, system } = setup();
+    bus.emit('interactable:added', { id: 'talk', position: { x: 3, y: 0, z: 1.5 }, prompt: 'Talk', group: 'Tobias' });
+    bus.emit('interactable:added', { id: 'work', position: { x: 3, y: 0, z: 1.5 }, prompt: 'Ask for work', group: 'Tobias' });
+    const focus = vi.fn();
+    const offer = vi.fn();
+    const used = vi.fn();
+    bus.on('interact:focus', focus);
+    bus.on('interact:offer', offer);
+    bus.on('interact:used', used);
+    bus.emit('player:moved', { position: { x: 3, y: 0, z: 0 }, heading: 0 });
+    system.update();
+    expect(focus).toHaveBeenLastCalledWith(expect.objectContaining({ group: 'Tobias', options: [{ id: 'talk', prompt: 'Talk' }, { id: 'work', prompt: 'Ask for work' }] }));
+    bus.emit('input:interact', {});
+    expect(offer).toHaveBeenCalledWith({ title: 'Tobias', options: [{ id: 'talk', prompt: 'Talk' }, { id: 'work', prompt: 'Ask for work' }] });
+    expect(used).not.toHaveBeenCalled();
   });
 
   it('stops listening after dispose', () => {

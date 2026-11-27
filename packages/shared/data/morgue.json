@@ -1,0 +1,15 @@
+{
+  "price": 10,
+  "line": "The night attendant counts the money twice, looks up the street, and wheels out what nobody claimed.",
+  "closed": "The coroner's men are about by day. The back door opens after dark, and only for cash.",
+  "short": "The attendant wants ten dollars, and he wants to see it first.",
+  "done": "He has nothing more for you tonight. \"One a night, and you were never here.\"",
+  "bodies": [
+    { "name": "An unnamed sailor", "age": 34, "cause": "Drowned off the Long Wharf", "specimen": { "type": "whole", "freshness": 0.62, "condition": 0.6, "traits": ["strong", "unmarked"] } },
+    { "name": "A pauper woman", "age": 52, "cause": "Exposure, Water Street", "specimen": { "type": "whole", "freshness": 0.7, "condition": 0.55, "traits": ["unmarked"] } },
+    { "name": "A mill hand", "age": 19, "cause": "Crushed in the carding room", "specimen": { "type": "whole", "freshness": 0.75, "condition": 0.45, "traits": ["young"] } },
+    { "name": "An old soldier", "age": 61, "cause": "Consumption, the almshouse", "specimen": { "type": "whole", "freshness": 0.66, "condition": 0.5, "traits": ["wasted lungs"] } },
+    { "name": "A stevedore", "age": 28, "cause": "Knifed outside the Captain's Rest", "specimen": { "type": "whole", "freshness": 0.8, "condition": 0.6, "traits": ["strong", "young"] } },
+    { "name": "A foundling", "age": 23, "cause": "Laudanum, a rented room", "specimen": { "type": "whole", "freshness": 0.72, "condition": 0.7, "traits": ["young", "unmarked"] } }
+  ]
+}

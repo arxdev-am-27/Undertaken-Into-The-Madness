@@ -1,0 +1,90 @@
+00:00.925  blend            | Read blend: "/mnt/arx_primary/Arx Projects/Undertaken/art/blender/chr_halmos_v2_stage2.blend"
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:216: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:319: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+TRIS 41876 -> 22809 {'halmos_body': 8612, 'halmos_body.eyebrow001': 192, 'halmos_body.eyelashes01': 368, 'halmos_body.low-poly': 172, 'halmos_body.shoes01': 995, 'halmos_buttons': 720, 'halmos_coat': 3664, 'halmos_cravat': 384, 'halmos_cuffs': 461, 'halmos_hair': 3280, 'halmos_hair_lod': 600, 'halmos_shirt': 876, 'halmos_shirtfront': 144, 'halmos_trousers': 1835, 'halmos_waistcoat': 506}
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+INFO Draco is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_meshopt_bridge.so
+14:57:58 | INFO: Starting glTF 2.0 export
+14:57:58 | INFO: Extracting primitive: base
+14:57:59 | INFO: Primitives created: 1
+14:57:59 | INFO: Extracting primitive: eyebrow001
+14:57:59 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:57:59 | INFO: Primitives created: 1
+14:57:59 | INFO: Extracting primitive: halmos_coat
+14:58:00 | INFO: Primitives created: 1
+14:58:00 | INFO: Extracting primitive: low-poly
+14:58:00 | INFO: Primitives created: 1
+14:58:00 | INFO: Extracting primitive: halmos_hair
+14:58:00 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:58:00 | INFO: Primitives created: 1
+14:58:00 | INFO: Extracting primitive: eyelashes01
+14:58:00 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:58:00 | INFO: Primitives created: 1
+14:58:35 | INFO: Finished glTF 2.0 export in 37.31644654273987 s
+04:14.953  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_front.png'
+04:19.153  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_three_quarter.png'
+04:23.232  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_side.png'
+04:27.319  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_back.png'
+04:31.315  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_head_front.png'
+04:35.482  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_head_three_quarter.png'
+04:39.643  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_head_side.png'
+04:43.673  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_pose_walk.png'
+04:47.656  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_pose_walk_side.png'
+
+Info: Saved as "chr_halmos_v2.blend"
+14:59:12 | INFO: Starting glTF 2.0 export
+14:59:12 | INFO: Extracting primitive: base
+14:59:12 | INFO: Primitives created: 1
+14:59:12 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+14:59:12 | INFO: Extracting primitive: eyebrow001
+14:59:12 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:59:12 | INFO: Primitives created: 1
+14:59:12 | WARNING: Mesh halmos_coat is not valid, and may be exported wrongly
+14:59:12 | INFO: Extracting primitive: halmos_coat
+14:59:12 | INFO: Primitives created: 1
+14:59:13 | INFO: Extracting primitive: low-poly
+14:59:13 | INFO: Primitives created: 1
+14:59:13 | INFO: Extracting primitive: halmos_hair_lod
+14:59:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:59:13 | INFO: Primitives created: 1
+14:59:13 | INFO: Extracting primitive: eyelashes01
+14:59:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:59:13 | INFO: Primitives created: 1
+14:59:48 | INFO: Finished glTF 2.0 export in 35.846445083618164 s
+05:27.491  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_lod6k_front.png'
+05:31.058  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_lod6k_three_quarter.png'
+05:34.435  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_lod6k_side.png'
+05:37.885  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_lod6k_back.png'
+05:41.261  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_lod6k_head_front.png'
+05:44.597  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_lod6k_head_three_quarter.png'
+05:47.887  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_lod6k_head_side.png'
+05:51.363  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_lod6k_pose_walk.png'
+05:54.722  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_halmos_v2_lod6k_pose_walk_side.png'
+
+DONE hero 22209 lod 5798
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit

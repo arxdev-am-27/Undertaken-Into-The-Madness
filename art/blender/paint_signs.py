@@ -78,7 +78,49 @@ two_lines('KOVAR  &  SONS', 'FUNERAL DIRECTORS  &  EMBALMERS', 2048, 200, (26, 2
 door_glass('sign_doors.png')
 board('OLD QUARTER LINE', 'STREETCAR STOP', 768, 128, (44, 30, 22), (205, 180, 120), 'sign_stop.png')
 fascia('NEW PROVIDENCE TRAMWAY', 1024, 64, (86, 60, 40), (214, 190, 130), 'sign_tram.png')
-board('THE NEW PROVIDENCE CHRONICLE', None, 1024, 128, (58, 44, 30), (200, 186, 150), 'sign_chronicle.png')
+
+
+def chronicle(name):
+    """The Chronicle's boards from chronicle_building_exterior.jpg, on one sheet so they cost one material:
+    the main board over the stair in the top half, the two side boards below it."""
+    W, H = 1024, 512
+    ground, gilt, rim = (30, 34, 28), (214, 182, 104), (150, 120, 60)
+    image = Image.new('RGB', (W, H), ground)
+    draw = ImageDraw.Draw(image)
+    serif = '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'
+    plain = '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'
+
+    def centred(box, words, size, fill, face=serif):
+        font = ImageFont.truetype(face, size)
+        x0, y0, x1, y1 = box
+        l, t, r, b = draw.textbbox((0, 0), words, font=font)
+        draw.text(((x0 + x1 - (r - l)) / 2 - l, (y0 + y1 - (b - t)) / 2 - t), words, font=font, fill=fill)
+
+    # Main board, 0..256: a gilt double frame, the name, the edition between rules, the trades.
+    draw.rectangle((6, 6, W - 7, 249), outline=rim, width=4)
+    draw.rectangle((16, 16, W - 17, 239), outline=gilt, width=2)
+    centred((0, 26, W, 120), 'PROVIDENCE CHRONICLE', 70, gilt)
+    centred((0, 124, W, 160), 'THE  EVENING  EDITION', 26, gilt, plain)
+    for x0, x1 in ((150, 330), (W - 330, W - 150)):
+        draw.line((x0, 142, x1, 142), fill=gilt, width=2)
+    centred((0, 166, W, 232), 'DAILY NEWS, PRINTING & TELEGRAPH', 46, gilt)
+    # The crest over the board's top edge: EST. 1898.
+    draw.rectangle((W / 2 - 70, 0, W / 2 + 70, 22), fill=ground, outline=gilt, width=2)
+    centred((W / 2 - 70, 0, W / 2 + 70, 22), 'EST. 1898', 16, gilt, plain)
+    # Side boards, 256..384 left and right.
+    for x0, top, under in ((0, 'PROVIDENCE', 'NEWS ROOMS'), (512, 'PRINTING PRESSES', 'BINDERY')):
+        draw.rectangle((x0 + 6, 262, x0 + 505, 377), outline=rim, width=4)
+        draw.rectangle((x0 + 14, 270, x0 + 497, 369), outline=gilt, width=2)
+        centred((x0, 274, x0 + 512, 322), top, 40, gilt)
+        centred((x0, 320, x0 + 512, 366), under, 40, gilt)
+    # Neighbours' fascias, 384..512: J.H. Reed and the City Assessor, as on the sheet.
+    for x0, words in ((0, 'J.H. REED  DRY GOODS'), (512, 'CITY ASSESSOR')):
+        draw.rectangle((x0 + 6, 390, x0 + 505, 505), fill=(40, 34, 26), outline=rim, width=3)
+        centred((x0, 396, x0 + 512, 500), words, 38, (200, 180, 130))
+    weathered(image, 1).save(os.path.join(HERE, 'textures', name))
+
+
+chronicle('sign_chronicle.png')
 board("THE CAPTAIN'S REST", None, 1024, 128, (52, 30, 24), (190, 165, 110), 'sign_pub.png')
 
 
@@ -181,3 +223,4 @@ def carved(words, width, height, name):
 
 
 carved('ASHCOMBE COLLEGE OF MEDICINE', 1024, 80, 'sign_college.png')
+two_lines('CITY  MORGUE', 'OFFICE OF THE CORONER  ·  NO ADMITTANCE AFTER DARK', 1024, 160, (30, 30, 32), (186, 186, 176), 'sign_morgue.png')

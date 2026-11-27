@@ -1,0 +1,92 @@
+00:00.894  blend            | Read blend: "/mnt/arx_primary/Arx Projects/Undertaken/art/blender/chr_matthias_v2_stage2.blend"
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:216: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:319: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+TRIS 42398 -> 23171 {'matthias_body': 8684, 'matthias_body.eyebrow001': 192, 'matthias_body.eyelashes01': 368, 'matthias_body.low-poly': 172, 'matthias_body.shoes01': 996, 'matthias_buttons': 720, 'matthias_chain': 180, 'matthias_coat': 3762, 'matthias_cravat': 384, 'matthias_cuffs': 412, 'matthias_hair': 3360, 'matthias_hair_lod': 684, 'matthias_shirt': 900, 'matthias_shirtfront': 128, 'matthias_trousers': 1711, 'matthias_waistcoat': 518}
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+INFO Draco is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_meshopt_bridge.so
+14:33:48 | INFO: Starting glTF 2.0 export
+14:33:49 | INFO: Extracting primitive: base
+14:33:49 | INFO: Primitives created: 1
+14:33:49 | INFO: Extracting primitive: eyebrow001
+14:33:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:33:49 | INFO: Primitives created: 1
+14:33:49 | INFO: Extracting primitive: matthias_coat
+14:33:50 | INFO: Primitives created: 1
+14:33:50 | INFO: Extracting primitive: low-poly
+14:33:50 | INFO: Primitives created: 1
+14:33:50 | INFO: Extracting primitive: matthias_hair
+14:33:50 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:33:50 | INFO: Primitives created: 1
+14:33:50 | INFO: Extracting primitive: eyelashes01
+14:33:50 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:33:50 | INFO: Primitives created: 1
+14:34:26 | INFO: Finished glTF 2.0 export in 37.31636595726013 s
+04:20.079  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_front.png'
+04:24.374  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_three_quarter.png'
+04:28.368  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_side.png'
+04:32.474  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_back.png'
+04:36.483  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_head_front.png'
+04:40.636  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_head_three_quarter.png'
+04:44.686  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_head_side.png'
+04:48.831  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_pose_walk.png'
+04:52.910  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_pose_walk_side.png'
+
+Info: Saved as "chr_matthias_v2.blend"
+14:35:03 | INFO: Starting glTF 2.0 export
+14:35:03 | INFO: Extracting primitive: base
+14:35:03 | INFO: Primitives created: 1
+14:35:03 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+14:35:03 | INFO: Extracting primitive: eyebrow001
+14:35:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:35:03 | INFO: Primitives created: 1
+14:35:03 | WARNING: Mesh matthias_coat is not valid, and may be exported wrongly
+14:35:03 | INFO: Extracting primitive: matthias_coat
+14:35:03 | INFO: Primitives created: 1
+14:35:03 | INFO: Extracting primitive: low-poly
+14:35:03 | INFO: Primitives created: 1
+14:35:03 | INFO: Extracting primitive: matthias_hair_lod
+14:35:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:35:03 | INFO: Primitives created: 1
+14:35:03 | INFO: Extracting primitive: eyelashes01
+14:35:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:35:03 | INFO: Primitives created: 1
+14:35:39 | INFO: Finished glTF 2.0 export in 35.93078374862671 s
+05:32.641  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_lod6k_front.png'
+05:36.203  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_lod6k_three_quarter.png'
+05:39.573  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_lod6k_side.png'
+05:42.960  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_lod6k_back.png'
+05:46.441  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_lod6k_head_front.png'
+05:49.976  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_lod6k_head_three_quarter.png'
+05:53.473  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_lod6k_head_side.png'
+05:57.087  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_lod6k_pose_walk.png'
+06:00.574  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_matthias_v2_lod6k_pose_walk_side.png'
+
+DONE hero 22487 lod 5794
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit

@@ -6,7 +6,7 @@ import type { DialogueOverlay } from '../ui/DialogueOverlay';
 
 interface Guide {
   id: string;
-  /** `enter:<location>` or `focus:<interactable>`. */
+  /** `enter:<location>`, `focus:<interactable>`, or `drive` for the first time at the reins. */
   on: string;
   needs?: 'specimens';
   /** A screen to open once the lesson is said. */
@@ -33,8 +33,12 @@ export class Guides implements GameSystem {
     this.bus = bus;
     this.unsubscribe.push(
       bus.on('location:entered', ({ id }) => this.signal(`enter:${id}`)),
-      bus.on('interact:focus', ({ id }) => {
-        if (id) this.signal(`focus:${id}`);
+      bus.on('interact:focus', ({ id, options }) => {
+        // Any offer in the box counts: the hearse's lesson is about getting in, even if plugging in is listed first.
+        for (const offer of options ?? (id ? [{ id }] : [])) this.signal(`focus:${offer.id}`);
+      }),
+      bus.on('hearse:status', (status) => {
+        if (status) this.signal('drive');
       }),
     );
   }

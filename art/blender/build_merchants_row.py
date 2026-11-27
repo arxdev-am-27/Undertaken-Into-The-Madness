@@ -59,14 +59,12 @@ def build():
     terrace(e, -1, -6, 10, 3, 'mat_brick', 1.2, (.82, .76, .72), shop=True, door_bay=2, sign=('mat_sign_marsh', 2.0, 13.8))
     terrace(e, -1, 10, 26, 3, 'mat_clapboard', 1.2, cool, lean=.2)
     terrace(e, -1, 26, 38, 3, 'mat_brick', 1.2, grey)
-    Q.warehouse_end(e)
-    # The north end stays open: the street runs down to the water, masts in the fog.
-    e.tint = (.5, .5, .52)
-    e.box('mat_stone', (-FACE, 40, 0), (FACE, 40.4, 1.1), 1.2, 'xXyYZ', collide=True)
-    for x, tall in ((-4, 24), (3, 26), (9, 21), (-11, 20)):
-        e.cylinder('mat_wood', (x, 62, 0), (x, 62, tall), .22, .08, 6, False, 3)
-        e.cylinder('mat_wood', (x - 4, 62, tall * .72), (x + 4, 62, tall * .72), .07, .05, 4, False, 3)
-    e.tint = (1, 1, 1)
+    # The north end runs on into the fog, up to the Old Quarter's High Street.
+    far = Env(MATERIALS)
+    far.bevel = 0
+    Q.street_on(e, far, 41, 76, 61)
+    # The south end runs on toward College Hill, into the fog.
+    Q.street_on(e, far, -76, -40, 67)
     for side in (-1, 1):
         for y in (-30, -12, 6, 24):
             lamp(e, side * (Q.ROAD + .42), y + (2 if side > 0 else -3))
@@ -80,19 +78,21 @@ def build():
         barrel(e, x, y)
     washing(e, -14, -FACE, FACE, 7.6)
     washing(e, 12, -FACE, FACE, 7.1)
-    return e
+    return e, far
 
 
 def main():
     kit.reset_scene()
-    e = build()
+    e, far = build()
     extras = [
-        empty('SPAWN_player', (0, -34, 0)), empty('INT_exit', (0, -37, 0)),
+        empty('SPAWN_player', (-1.8, 54, 0)),
+        empty('SPAWN_from_old_quarter', (-1.8, 54, 0)), empty('SPAWN_walk_old_quarter', (-4.5, 54, KERB)),
+        empty('SPAWN_from_college_hill', (1.8, -54, 0)), empty('SPAWN_walk_college_hill', (4.5, -54, KERB)),
         empty('SPAWN_van_0', (2.6, -3, 0)), empty('SPAWN_van_1', (-2.4, 21, 0)),
         empty('INT_tailor', (FACE - .3, -14.8, KERB)), empty('INT_gunsmith', (FACE - .3, 0, KERB)),
         empty('INT_medical', (-FACE + .3, -14, KERB)), empty('INT_auction', (-FACE + .3, 2, KERB)),
     ]
-    D.finish(e, 'env_merchants_row', MATERIALS, lights, extras, size=1536)
+    D.finish(e, 'env_merchants_row', MATERIALS, lights, extras, size=1536, also=[far])
 
 
 if __name__ == '__main__':

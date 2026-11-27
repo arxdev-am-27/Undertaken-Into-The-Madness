@@ -9,10 +9,11 @@ import { canSpend } from '../../systems/Days';
 import { Atmosphere } from '../Atmosphere';
 import type { LocationManifest } from '../LocationManifest';
 import { StreetLife } from '../StreetLife';
-import { Portal } from '../Portal';
 import { Station } from '../Station';
 import { errandStage, redeem } from '../../systems/Errands';
 import { loadBakedLocation } from './Baked';
+import { StreetEdges } from '../StreetEdges';
+import { streetHearse, walkSpawn } from './StreetHearse';
 import type { LocationContent } from './Location';
 
 const HOURS = {
@@ -23,7 +24,7 @@ const HOURS = {
 };
 
 /** Tailor, gunsmith, surgical supply and auction rooms. Shut after the afternoon. */
-export async function buildMerchantsRow(scene: Scene, assets: AssetManager, manifest: LocationManifest, _arrivingFrom: string | null, _input: InputManager, state: GameState): Promise<LocationContent> {
+export async function buildMerchantsRow(scene: Scene, assets: AssetManager, manifest: LocationManifest, arrivingFrom: string | null, input: InputManager, state: GameState): Promise<LocationContent> {
   const hour = HOURS[state.calendar.phase];
   scene.metadata = { wind: 1.1 };
   const sky = new HemisphericLight('light_sky', new Vector3(0.1, 1, 0.1), scene);
@@ -42,11 +43,13 @@ export async function buildMerchantsRow(scene: Scene, assets: AssetManager, mani
     walks: [[{ x: 4.7, z: -30 }, { x: 4.7, z: 30 }], [{ x: -4.7, z: 30 }, { x: -4.7, z: -30 }]],
     parked: vans.map(({ x, z }) => ({ file: 'prop_van.glb', x, z, heading: Math.PI })),
   });
+  const hearse = await streetHearse(scene, assets, state, 'merchants_row', arrivingFrom, point, input, world);
   return {
-    spawn: { ...point('SPAWN_player'), yaw: Math.PI },
+    spawn: hearse?.spawn ?? walkSpawn('merchants_row', arrivingFrom, point) ?? { ...point('SPAWN_player'), yaw: 0 },
     world,
     systems: [life, new Atmosphere(scene, state, { density: 0.026, lamps, mist: 0.6 }), 
-      new Portal('row_out', point('INT_exit'), 'Back to the Old Quarter', 'old_quarter'),
+      new StreetEdges('merchants_row', undefined, scene),
+      ...(hearse ? [hearse.drive] : []),
       counter('shop_tailor', 'tailor', 'E. Vance, tailoring'),
       counter('shop_gunsmith', 'gunsmith', 'Hobb & Son, gunsmiths'),
       counter('shop_medical', 'medical', 'Pruitt\'s Surgical Supply'),
@@ -62,6 +65,7 @@ export async function buildMerchantsRow(scene: Scene, assets: AssetManager, mani
         }
       }),
     ],
+    ...(hearse ? { drive: hearse.drive } : {}),
     residents: [],
     surface: 'stone',
     ambience: 'amb_street',

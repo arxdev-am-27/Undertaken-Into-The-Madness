@@ -1683,9 +1683,11 @@ def attach_cloak(rig, c):
     sheet([ring(z, w, d, f, y, folds=.016 if r < 2 else 0, count=5) for r, (z, w, d, f, y) in enumerate(hood)], .56, .92, hood_weight)
     sheet([ring(z, w, d, f, y, grow=.955) for z, w, d, f, y in hood], .975, .985, hood_weight)
     ragged = [rng.uniform(.0, .075) for _ in range(columns)]
-    sheet([ring(1.525, .165, .135, 18, folds=.01), ring(1.46, .255, .172, 16, folds=.03, count=9), ring(1.39, .315, .200, 14, folds=.045, count=9), ring(1.29, .352, .225, 13, folds=.06, count=9), ring(1.19, .375, .240, 12, folds=.07, count=9, hem=ragged)], .30, .55, cape_weight)
+    # Fitted, after anselm_night_hooded_cloak_sheet.jpg: it falls close from the shoulders like clothing, not out like a tent
+    # (the owner's note on v0.4.0). Wide enough at arm height for the arms, shallow front to back, shallow folds.
+    sheet([ring(1.525, .160, .130, 20, folds=.008), ring(1.46, .240, .160, 30, folds=.018, count=9), ring(1.39, .290, .180, 36, folds=.025, count=9), ring(1.29, .315, .192, 38, folds=.032, count=9), ring(1.19, .330, .200, 40, folds=.036, count=9, hem=ragged)], .30, .55, cape_weight)
     tatter = [rng.uniform(.0, .12) * (1.6 if rng.random() < .2 else 1) for _ in range(columns)]
-    sheet([ring(z, w, d, f, y, folds=a, count=8, hem=tatter if r == 6 else None) for r, (z, w, d, f, y, a) in enumerate([(1.43, .28, .165, 64, .012, .01), (1.24, .335, .205, 60, .022, .035), (1.04, .365, .225, 57, .028, .05), (.84, .392, .245, 54, .032, .06), (.64, .418, .265, 51, .036, .07), (.46, .438, .28, 48, .04, .075), (.34, .452, .292, 46, .042, .08)])], 0, .28, back_weight)
+    sheet([ring(z, w, d, f, y, folds=a, count=8, hem=tatter if r == 6 else None) for r, (z, w, d, f, y, a) in enumerate([(1.43, .27, .160, 64, .012, .006), (1.24, .325, .190, 60, .020, .02), (1.04, .335, .200, 58, .024, .026), (.84, .340, .208, 56, .026, .03), (.64, .345, .214, 54, .028, .034), (.46, .350, .222, 52, .030, .036), (.34, .352, .228, 51, .030, .038)])], 0, .28, back_weight)
 
     mesh = bpy.data.meshes.new('chr_anselm_cloak')
     mesh.from_pydata([tuple(v) for v in verts], [], faces)

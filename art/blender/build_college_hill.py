@@ -902,7 +902,10 @@ def build():
     terrace(e, 1, 25.8, 38, 3, 'mat_brick', 1.2, (.9, .86, .82))
     terrace(e, 1, -38, -22.2, 3, 'mat_brick', 1.2, (.9, .86, .82))
     Q.warehouse_end(e)
-    Q.halt(e, -5.0, -2.7, 26.0, 35.0)
+    Q.halt(e, -5.15, -4.05, 26.0, 35.0)
+    Q.street_on(e, far, 41, 76, 71, lamps=False)
+    for k, y in enumerate((47, 61, 73)):
+        electric_lamp(e, (1 if k % 2 else -1) * (Q.ROAD + .42), y)
     Q.streetcar(e, 1.03, 28.0, 35.4)
     for y in (-30, -16, 16, 30):
         electric_lamp(e, Q.ROAD + .42, y)
@@ -916,6 +919,7 @@ def main():
     e, far = build()
     extras = [
         empty('SPAWN_player', (-2.4, 28, 0)), empty('INT_omnibus', (-.1, 33, 0)),
+        empty('SPAWN_from_merchants_row', (-1.8, 54, 0)), empty('SPAWN_walk_merchants_row', (-4.5, 54, KERB)),
         empty('INT_college', (TOWER - 1.0, 0, 1.55)), empty('SPAWN_college', (TOWER - 1.1, 5.9, KERB)),
         empty('INT_mansion', (-HOUSE_X + .4, 0, .6)), empty('SPAWN_mansion', (-HOUSE_X + 5, 0, KERB)),
         empty('INT_garden_door', (BACK + .6, 1.75, KERB)), empty('SPAWN_green', (BACK + 2.5, 1.75, KERB)),

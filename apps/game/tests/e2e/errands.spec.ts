@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { boot, goTo, place } from './helpers';
+import { boot, goTo, place, pick } from './helpers';
 
 const state = (page: Page) => page.evaluate(() => window.__undertaken!.campaign());
 const go = async (page: Page, location: string) => {
@@ -32,6 +32,7 @@ test('Edmund Pike on the green: his pawned case from Marsh\'s, and the bone saw 
   await goTo(page, -44, -1.8, -44, -2.9);
   await expect(page.locator('.prompt')).toContainText('student on the bench', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'student on the bench');
   await talkThrough(page);
   expect((await state(page)).flags).toEqual(expect.arrayContaining(['pike_met', 'pike_asked']));
 
@@ -39,6 +40,7 @@ test('Edmund Pike on the green: his pawned case from Marsh\'s, and the bone saw 
   await goTo(page, 4.0, -3.4, 5.1, -3.4);
   await expect(page.locator('.prompt')).toContainText('Pike\'s ticket', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Pike\'s ticket');
   await expect.poll(async () => (await state(page)).flags, { timeout: 10_000 }).toContain('pike_case');
   expect((await state(page)).money).toBe(3);
 
@@ -46,6 +48,7 @@ test('Edmund Pike on the green: his pawned case from Marsh\'s, and the bone saw 
   await goTo(page, -44, -1.8, -44, -2.9);
   await expect(page.locator('.prompt')).toContainText('father\'s case', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'father\'s case');
   await expect.poll(async () => (await state(page)).inventory, { timeout: 10_000 }).toContain('saw');
   await expect(page.locator('.banner')).toContainText('Amputation saw', { timeout: 10_000 });
   expect(errors).toEqual([]);
@@ -88,6 +91,7 @@ test('a lecture plays in the theatre, full of students, then the morning is spen
   await goTo(page, 7.2, -9, 8.4, -9);
   await expect(page.locator('.prompt')).toContainText('Attend the lecture', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Attend the lecture');
   await expect(page.locator('.cinematic-card')).toContainText('Anatomy', { timeout: 30_000 });
   await expect(page.locator('.cinematic-caption')).toBeVisible({ timeout: 15_000 });
   const crowd = await page.evaluate(() => window.__undertaken!.scene()!.transformNodes.filter((node) => node.name.startsWith('extra_')).length);

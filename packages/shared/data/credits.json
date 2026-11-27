@@ -54,22 +54,22 @@
       "source": "opengameart.org/content/horror-atmosphere"
     },
     {
-      "work": "Emotional piano loop",
-      "by": "extenz",
-      "license": "CC0",
-      "source": "opengameart.org/content/emotional-piano-loop"
-    },
-    {
-      "work": "windy ambient noise",
-      "by": "Some Weirdo",
-      "license": "CC0",
-      "source": "opengameart.org/content/windy-ambient-noise"
-    },
-    {
       "work": "Loopable Dungeon Ambience",
       "by": "JaggedStone",
       "license": "CC0",
       "source": "opengameart.org/content/loopable-dungeon-ambience"
+    },
+    {
+      "work": "Danse macabre, Op. 40 (Saint-Saëns)",
+      "by": "Conducted by Jean Fourestier, 1953, from the Bibliothèque nationale de France",
+      "license": "Public domain",
+      "source": "commons.wikimedia.org/wiki/File:Saint-Saëns_-_Danse_macabre_(Fourestier,_1953).flac"
+    },
+    {
+      "work": "Gnossiennes Nos. 1, 2 and 3 (Satie)",
+      "by": "La Pianista",
+      "license": "Public domain",
+      "source": "commons.wikimedia.org/wiki/File:Satie_-_Gnossienne_1.ogg"
     }
   ]
 }

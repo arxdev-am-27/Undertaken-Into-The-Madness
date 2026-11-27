@@ -85,7 +85,8 @@ export class EnemyBrain {
   }
 
   private spot(): void {
-    this.state = 'chasing';
+    // A watchman's first thought is the bell: he runs to raise the others, unless he's stopped first.
+    this.state = this.bell && !this.alarmRaised ? 'ringing' : 'chasing';
     this.spotted = true;
     this.awareness.level = 1;
     this.lost = 0;
@@ -104,6 +105,11 @@ export class EnemyBrain {
       return;
     }
     const unaware = state === 'waiting' || state === 'patrolling' || state === 'investigating';
+    // A rival resurrectionist doesn't wonder: the moment he sees Anselm, he comes for him.
+    if (unaware && this.flanks && sight.seen) {
+      this.spot();
+      return;
+    }
     if (unaware) {
       this.awareness.update(dt, sight.seen, distance, sight.range);
       if (this.awareness.level >= 1) this.spot();

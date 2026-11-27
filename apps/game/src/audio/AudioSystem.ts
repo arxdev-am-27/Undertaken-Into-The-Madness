@@ -7,10 +7,14 @@ import type { AudioManager } from './AudioManager';
 const HEARING_RANGE = 26;
 /** One track for each kind of place. Sources and licences are in `credits.json`. */
 const MUSIC: Record<string, string> = {
-  old_quarter: 'music_wind', merchants_row: 'music_wind', college_hill: 'music_wind', docks: 'music_wind', city_roads: 'music_wind',
-  kovar_parlor: 'music_piano', kovar_house: 'music_piano', ashcombe: 'music_piano', ashcombe_mansion: 'music_piano',
+  old_quarter: 'music_gnossienne_3', merchants_row: 'music_gnossienne_3', college_hill: 'music_gnossienne_3', docks: 'music_gnossienne_3', blackwater_hill: 'music_gnossienne_2', ashworth_grounds: 'music_horror',
+  kovar_parlor: 'music_gnossienne_1', kovar_house: 'music_gnossienne_1', ashcombe: 'music_gnossienne_1', ashcombe_mansion: 'music_gnossienne_2',
   st_ambrose: 'music_horror', moll_warehouse: 'music_cellar',
 };
+/** Danse Macabre belongs to the Imp and to Madness: it takes over when he speaks, and while the mind is going. */
+const MADNESS_TRACK = 'music_madness';
+const MADNESS_FROM = 60;
+const IMP_HOLD = 45;
 const SILENT_BELOW = 8;
 
 /** Turns game events into sound. It lives for the whole session, because audio carries across locations. */
@@ -20,6 +24,9 @@ export class AudioSystem implements GameSystem {
   private madness = 0;
   private beat = 0;
   private whisperIn = 18;
+  private place: string | null = null;
+  private impFor = 0;
+  private impTalking = false;
 
   constructor(private readonly audio: AudioManager) {}
 
@@ -35,7 +42,17 @@ export class AudioSystem implements GameSystem {
       }),
       bus.on('location:entered', ({ id, ambience }) => {
         this.audio.setAmbience(ambience);
-        this.audio.setMusic(MUSIC[id] ?? null);
+        this.place = MUSIC[id] ?? null;
+        this.chooseMusic();
+      }),
+      bus.on('imp:speaks', () => {
+        this.impFor = IMP_HOLD;
+        this.chooseMusic();
+      }),
+      bus.on('music:imp', ({ on }) => {
+        this.impTalking = on;
+        if (on) this.impFor = IMP_HOLD;
+        this.chooseMusic();
       }),
       bus.on('hearse:status', (status) => {
         if (status) this.audio.setDrone('hearse_hum', 0.25 + status.speed * 0.05, 0.7 + status.speed * 0.07);
@@ -44,12 +61,22 @@ export class AudioSystem implements GameSystem {
       bus.on('madness:changed', ({ value }) => {
         this.madness = value;
         this.audio.setMuffle(Math.max(0, value - 45) / 55);
+        this.chooseMusic();
       }),
     );
   }
 
+  private chooseMusic(): void {
+    const imp = this.impTalking || this.impFor > 0 || this.madness >= MADNESS_FROM;
+    this.audio.setMusic(imp ? MADNESS_TRACK : this.place);
+  }
+
   /** The heartbeat is the signature sound: it quickens and swells with Madness. */
   update(dt: number): void {
+    if (this.impFor > 0) {
+      this.impFor -= dt;
+      if (this.impFor <= 0) this.chooseMusic();
+    }
     if (this.madness >= SILENT_BELOW) {
       this.beat -= dt;
       if (this.beat <= 0) {

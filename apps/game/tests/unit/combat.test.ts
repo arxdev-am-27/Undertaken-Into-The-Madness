@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CombatActor } from '../../src/combat/CombatActor';
+import { CombatActor, comboDamage } from '../../src/combat/CombatActor';
 import { attacks, enemies, rules } from '../../src/combat/CombatData';
 import { resolveHit } from '../../src/combat/DamageResolver';
 import { AttackTurns, EnemyBrain } from '../../src/combat/EnemyBrain';
@@ -100,13 +100,37 @@ describe('attack timing', () => {
     run(actor, 0.14);
     expect(actor.attackKind).toBe('heavy');
 
+    // Pressed while the blow is still landing, long before the chain can cut in: forgotten.
     const stale = player();
     stale.pressAttack('light');
     stale.update(1 / 60, false);
-    run(stale, (light.recoveryMs - 300) / 1000);
+    run(stale, (light.activeStartMs + 10) / 1000);
     stale.pressAttack('heavy');
-    run(stale, 0.45);
+    run(stale, (light.recoveryMs - light.activeStartMs) / 1000 + 0.2);
     expect(stale.state).toBe('idle');
+  });
+
+  it('chains light blows: each one cuts into the last one\'s recovery, and the third lands hardest', () => {
+    const actor = player();
+    const combos: number[] = [];
+    actor.pressAttack('light');
+    actor.update(1 / 60, false);
+    combos.push(actor.combo);
+    for (let blow = 0; blow < 2; blow++) {
+      // Press late in the swing, as a player mashing the button would.
+      run(actor, (light.activeEndMs + 60) / 1000 - actor.attackTime / 1000);
+      actor.pressAttack('light');
+      const swings = actor.swings;
+      for (let i = 0; i < 60 && actor.swings === swings; i++) actor.update(1 / 60, false);
+      combos.push(actor.combo);
+    }
+    expect(combos).toEqual([1, 2, 3]);
+    expect(comboDamage(actor)).toBeGreaterThan(comboDamage({ combo: 1 }));
+    // A pause breaks the chain.
+    run(actor, 2);
+    actor.pressAttack('light');
+    actor.update(1 / 60, false);
+    expect(actor.combo).toBe(1);
   });
 
   it('commits: dodging is refused mid-swing but allowed in recovery', () => {

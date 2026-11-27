@@ -1,0 +1,81 @@
+00:00.918  blend            | Read blend: "/mnt/arx_primary/Arx Projects/Undertaken/art/blender/chr_margit_v2_stage2.blend"
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:219: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:322: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+TRIS 42166 -> 26614 {'margit_body': 10750, 'margit_body.eyebrow010': 192, 'margit_body.eyelashes02': 368, 'margit_body.low-poly': 172, 'margit_body.shoes01': 996, 'margit_coat': 1966, 'margit_cuffs': 132, 'margit_hair': 5500, 'margit_hair_lod': 852, 'margit_shirtfront': 1620, 'margit_waistcoat': 4066}
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+INFO Draco is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_meshopt_bridge.so
+16:14:28 | INFO: Starting glTF 2.0 export
+16:14:28 | INFO: Extracting primitive: base
+16:14:29 | INFO: Primitives created: 1
+16:14:29 | INFO: Extracting primitive: eyebrow010
+16:14:29 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:14:29 | INFO: Primitives created: 1
+16:14:29 | INFO: Extracting primitive: margit_coat
+16:14:30 | INFO: Primitives created: 1
+16:14:30 | INFO: Extracting primitive: low-poly
+16:14:30 | INFO: Primitives created: 1
+16:14:30 | INFO: Extracting primitive: margit_hair
+16:14:30 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:14:31 | INFO: Primitives created: 1
+16:14:31 | INFO: Extracting primitive: eyelashes02
+16:14:31 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:14:31 | INFO: Primitives created: 1
+16:15:08 | INFO: Finished glTF 2.0 export in 39.911925077438354 s
+08:17.893  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_front.png'
+08:22.817  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_three_quarter.png'
+08:27.483  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_side.png'
+08:32.302  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_back.png'
+08:37.430  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_head_front.png'
+08:42.469  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_head_three_quarter.png'
+08:47.066  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_head_side.png'
+08:51.864  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_pose_walk.png'
+08:56.306  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_pose_walk_side.png'
+
+Info: Saved as "chr_margit_v2.blend"
+16:15:51 | INFO: Starting glTF 2.0 export
+16:15:51 | INFO: Extracting primitive: base
+16:15:51 | INFO: Primitives created: 1
+16:15:51 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+16:15:51 | INFO: Extracting primitive: eyebrow010
+16:15:51 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:15:51 | INFO: Primitives created: 1
+16:15:51 | INFO: Extracting primitive: margit_coat
+16:15:51 | INFO: Primitives created: 1
+16:15:51 | INFO: Extracting primitive: low-poly
+16:15:51 | INFO: Primitives created: 1
+16:15:51 | INFO: Extracting primitive: margit_hair_lod
+16:15:51 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:15:51 | INFO: Primitives created: 1
+16:15:51 | INFO: Extracting primitive: eyelashes02
+16:15:51 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:15:51 | INFO: Primitives created: 1
+16:16:29 | INFO: Finished glTF 2.0 export in 37.92433571815491 s
+09:38.353  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_lod6k_front.png'
+09:41.876  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_lod6k_three_quarter.png'
+09:45.289  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_lod6k_side.png'
+09:48.763  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_lod6k_back.png'
+09:52.325  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_lod6k_head_front.png'
+09:56.106  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_lod6k_head_three_quarter.png'
+09:59.812  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_lod6k_head_side.png'
+10:03.303  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_lod6k_pose_walk.png'
+10:06.838  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_margit_v2_lod6k_pose_walk_side.png'
+
+DONE hero 25762 lod 5798
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit

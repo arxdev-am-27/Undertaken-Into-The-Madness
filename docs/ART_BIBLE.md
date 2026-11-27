@@ -26,21 +26,29 @@ Think late-90s/early-2000s horror: low-poly silhouettes, painted textures, heavy
 
 ## 3. Geometry Budgets (triangles)
 
-| Asset | Budget |
-|---|---|
-| Player (Anselm) | 4,000–6,000 |
-| Key NPCs | 3,000–5,000 |
-| Common enemies / crowd | 1,500–3,000 |
-| Vehicles | 3,000–6,000 (wheels separate) |
-| Weapons | 200–800 |
-| Props | 50–1,000 |
-| Modular building piece | 200–1,500 |
+Raised across the board on 2026-11-16 by the owner, after the Anselm v2 rebuild showed that the old caps, not the
+phones, were holding the look back. Every character ships two files: the hero model and a LOD at about a quarter of
+its triangles, for distance and crowds. (Switching to the LOD at distance is still to be added to the engine; as of 2026-11-16 the game loads one file per character.)
+
+| Asset | Hero | LOD (distance, crowds) |
+|---|---|---|
+| Player (Anselm) | 18,000–24,000 | 5,000–6,000 |
+| Key NPCs (Tobias, Wren, Hale, Clara, Moll…) | 12,000–20,000 | 3,500–5,000 |
+| Common enemies / crowd | 5,000–10,000 | 1,500–3,000 |
+| Vehicles | 10,000–20,000 (wheels separate) | 3,000–6,000 |
+| Weapons | 800–3,000 | — |
+| Props | 200–4,000 | — |
+| Modular building piece | 800–5,000 | — |
+| Prologue film (pre-rendered) | no cap: film models are built for the camera | — |
+
+Reference: Anselm v2 is about 21,900 triangles hero and 5,800 LOD. On a phone, no more than about 6 hero-detail
+characters are on screen at once; the rest use their LODs.
 
 Silhouette first: if it reads in fog at 30 meters, it's done.
 
 ## 4. Textures
 
-- Sizes: 128–512 px for props, 512 for characters, 1024 atlases per location kit.
+- Sizes (raised 2026-11-16): 256–1024 px for props; characters get a 1024 skin and a 1024–2048 clothing atlas (the player 2048, key NPCs 1024–2048, crowd 512–1024); 1024–2048 atlases per location kit.
 - Hand-painted or photo-sourced, then **downscaled and color-reduced**. No PBR clutter needed: use base color plus occasional roughness. Lightmaps are baked.
 - Texel density is consistent within a kit (about 128 px/m on the environment).
 - Location kits may use one tiling texture per surface (brick, clapboard, slate) instead of a single atlas, which stays sharper at street level for a few extra draw calls.

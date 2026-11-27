@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { goTo } from './helpers';
+import { goTo, pick, goOn } from './helpers';
 
 const state = (page: Page) => page.evaluate(() => window.__undertaken!.campaign());
 const go = async (page: Page, id: string) => {
@@ -26,6 +26,9 @@ async function use(page: Page, prompt: string, x: number, z: number, faceX: numb
   await goTo(page, x, z, faceX, faceZ);
   await expect(page.locator('.prompt')).toContainText(prompt, { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  // Several offers in one place open a box to pick from.
+  const offer = page.locator('.dialogue-choices button', { hasText: prompt });
+  if (await offer.count()) await offer.first().click();
 }
 
 test('Missions 01 to 05: from the arrival to the first tuition paid', async ({ page }) => {
@@ -68,7 +71,7 @@ test('Missions 01 to 05: from the arrival to the first tuition paid', async ({ p
   await use(page, 'Speak to Dr. Wren', -2.8, -12.2, -3.9, -12.2);
   await talkThrough(page);
   await go(page, 'kovar_parlor');
-  await use(page, 'Speak to Tobias', -2.2, -6, -2.2, -7);
+  await use(page, 'Talk', -2.2, -6, -2.2, -7);
   await talkThrough(page);
   expect((await state(page)).flags).toEqual(expect.arrayContaining(['wren_offer', 'cellar_key']));
   await use(page, 'death notices', -4.6, -8.2, -5.8, -8.2);
@@ -104,9 +107,21 @@ test('Missions 01 to 05: from the arrival to the first tuition paid', async ({ p
   await use(page, 'Load the coffin bay', 2, -16.4, 1, -16.4);
   await use(page, 'Get in the hearse', 2, -15, 1, -15);
   await page.waitForFunction(() => window.__undertaken!.hearse() !== null, undefined, { timeout: 60_000 });
-  await page.evaluate(() => window.__undertaken!.placeHearse(-130, 2, Math.PI));
+  // South down High Street, through Merchants Row, to College Hill, then round to the college.
+  await page.evaluate(() => window.__undertaken!.placeHearse(-1.9, 54, 0));
+  await page.keyboard.down('KeyW');
+  await goOn(page, 'merchants_row');
+  await page.keyboard.up('KeyW');
+  await page.waitForFunction(() => window.__undertaken!.hearse() !== null, undefined, { timeout: 60_000 });
+  await page.evaluate(() => window.__undertaken!.placeHearse(-1.9, 54, 0));
+  await page.keyboard.down('KeyW');
+  await goOn(page, 'college_hill');
+  await page.keyboard.up('KeyW');
+  await page.waitForFunction(() => window.__undertaken!.hearse() !== null, undefined, { timeout: 60_000 });
+  await page.evaluate(() => window.__undertaken!.placeHearse(-1.9, 1, Math.PI));
   await expect(page.locator('.prompt')).toContainText('back door', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'back door');
   await page.waitForFunction(() => window.__undertaken!.state() === 'ashcombe', undefined, { timeout: 60_000 });
   await use(page, 'Speak to Dr. Wren', -2.8, -12.2, -3.9, -12.2);
   await page.locator('.trade .panel-row button').click();
@@ -131,7 +146,7 @@ test('keys that work a conversation don\'t reach through it to the world', async
     const state = window.__undertaken!.campaign();
     state.story = { mission: 'three_days_grace', step: 1 };
   });
-  await use(page, 'Speak to Tobias', -2.2, -6, -2.2, -7);
+  await use(page, 'Talk', -2.2, -6, -2.2, -7);
   await expect(page.locator('.dialogue')).toBeVisible();
   await page.keyboard.press('KeyE');
   await page.keyboard.press('KeyE');

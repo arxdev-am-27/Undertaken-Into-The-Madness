@@ -1,0 +1,94 @@
+{
+ "fps": 24,
+ "frames": 1250,
+ "lines": [
+  {
+   "file": "dora1.wav",
+   "frame": 130
+  },
+  {
+   "file": "anselm1.wav",
+   "frame": 232
+  },
+  {
+   "file": "racz1.wav",
+   "frame": 520
+  },
+  {
+   "file": "racz2.wav",
+   "frame": 690,
+   "gain": 0.3
+  },
+  {
+   "file": "anselm2.wav",
+   "frame": 896,
+   "gain": 0.7
+  },
+  {
+   "file": "racz3.wav",
+   "frame": 952
+  }
+ ],
+ "hiss": {
+  "from": 675,
+  "peak": 790,
+  "cut": 856
+ },
+ "crash": 856,
+ "carriage": {
+  "from": 331,
+  "to": 520
+ },
+ "room_tone": {
+  "library": [
+   1,
+   426
+  ],
+  "hall": [
+   427,
+   1250
+  ]
+ },
+ "fade_out": [
+  1220,
+  1250
+ ],
+ "shots": [
+  [
+   "lib_wide",
+   1
+  ],
+  [
+   "lib_anselm",
+   217
+  ],
+  [
+   "lib_window",
+   331
+  ],
+  [
+   "hall_wide",
+   427
+  ],
+  [
+   "hall_close",
+   673
+  ],
+  [
+   "hall_tray",
+   811
+  ],
+  [
+   "hall_few",
+   881
+  ],
+  [
+   "hall_racz",
+   941
+  ],
+  [
+   "hall_margit",
+   1041
+  ]
+ ]
+}

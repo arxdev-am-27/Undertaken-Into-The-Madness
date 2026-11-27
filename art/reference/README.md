@@ -38,7 +38,7 @@ The owner's concept art for *Undertaken: Into the Madness*. Sheets titled "The I
 | File | Shows | Prompt | Original name |
 |---|---|---|---|
 | `old_quarter_street.jpg` | Admiral's Head Pub, boarding house, O'Malley's Grocery, tram tracks | Env 16 | `1793985222677.jpg` |
-| `captains_rest_pub.jpg` | The Captain's Rest: exterior, back room door, bar interior | Env 17 | `1793985217155.jpg` |
+| `Captains Rest/captains_rest_concept.jpg` (was `captains_rest_pub.jpg`) | The Captain's Rest: exterior, back room door, bar interior | Env 17 | `1793985217155.jpg` |
 | `chronicle_newspaper_exterior.jpg` | Painted sign, front windows, delivery door | Env 18 | `1793985188442.jpg` |
 | `chronicle_newspaper_interior.jpg` | Presses, type cases, composing tables | Env 18 | `1793985177233.jpg` |
 | `chronicle_building_exterior.jpg` | Providence Chronicle building, stairs, carts, a crowded street: a guide to street life | Added later | `1794072129396.jpg` |
@@ -112,6 +112,31 @@ The folder has no apostrophe, because Arx Cloud can't open a folder with one in 
 | `Rival Crew/rival_bruiser_sheet.jpg` | Bruiser: heavy patched coat, flat cap, crooked nose, hammer | Enemy 2 | `1794029251616.jpg` |
 | `Equipment/resurrectionist_equipment_sheet.jpg` | Shovels, spade, rope, sack, carrying handles, gloves, lantern, pry bar | Enemy 15 | `1794029668689.jpg` |
 | `Equipment/watchman_and_restraint_equipment_sheet.jpg` | Nightstick, whistle, cuffs, keys, lantern, notebook, cap; asylum restraints and frame | Enemy 16-17 | `1794029949967.jpg` |
+| `Anselm/anselm_face_closeup_front.jpg` | Anselm's face, front, flat light: the face target for the v2 head | Face close-ups (prompts.md) | Left half of `1794871408091.jpg` |
+| `Anselm/anselm_face_closeup_profile.jpg` | Anselm's face, true side profile | Face close-ups, profile follow-up | Left half of `1794871413339.jpg` |
+| `Tobias/tobias_face_closeup_front.jpg` | Tobias "Toby" Kovar, front: balding, grey stubble beard, ruddy nose and cheeks, black frock coat and stock | Face close-ups (prompts.md) | Right half of `1794871408091.jpg` |
+| `Tobias/tobias_face_closeup_profile.jpg` | Toby, true side profile; frayed coat edge | Face close-ups, profile follow-up | Right half of `1794871413339.jpg` |
+| `Main Cast/anselm_tobias_closeup_front_pair.jpg` | Both front close-ups as delivered | Face close-ups | `1794871408091.jpg` |
+| `Main Cast/anselm_tobias_closeup_profile_pair.jpg` | Both profile close-ups as delivered | Face close-ups | `1794871413339.jpg` |
+
+
+## Characters: Prologue Cast (`Characters and Movement/Prologue Cast/`, added 2026-11-16)
+
+Prompts are in `Prologue Cast/prompts.md`. Each sheet has front, side and back views, a front face and a profile head, and props.
+
+| File | Shows | Prompt | Original name |
+|---|---|---|---|
+| `matthias_sheet.jpg` | Dr. Matthias Kovary: black frock coat, bowler, grey waistcoat and watch chain, salt-and-pepper beard; dispatch case, instrument roll, pocket watch | Matthias | `1794871357587.jpg` |
+| `elisabet_sheet.jpg` | Elisabet Kovary: plum travelling suit, feathered hat, braid, cameo, gloves, boots, parasol; ticket wallet "Adriatic Steamship Co. Varenna-Trieste" | Elisabet | `1794871363049.jpg` |
+| `margit_sheet.jpg` | Margit, housekeeper: black dress, white apron, keys, grey bun; ledger, carnation, bell | Margit | `1794871365975.jpg` |
+| `dora_sheet.jpg` | Dóra, housemaid: black dress, ruffled apron and cap, freckles; tea service, feather duster | Dóra | `1794871378405.jpg` |
+| `imre_sheet.jpg` | Imre, house steward: tailcoat, white gloves, grey hair, moustache; card salver, house keys, oil lamp | Imre | `1794871383719.jpg` |
+| `racz_sheet.jpg` | Captain Lorant Rácz, Royal Police: navy tunic with red piping, peaked cap, riding boots, moustache; telegram, notebook, sabre | Rácz | `1794871388948.jpg` |
+| `halmos_sheet.jpg` | Advocate Benedek Halmos, family lawyer: black frock coat, grey trousers, pince-nez, side whiskers, ink-stained hands; will, envelope, pen | Halmos | `1794871402285.jpg` |
+
+Over these sheets:
+- **Kovary skin:** Matthias, Elisabet and Toby are built light Mediterranean olive (the Anselm v2 target), whatever tone a sheet or photo shows. Toby keeps the ruddy nose and cheeks as a tint on top.
+- **Small text:** the height-ruler labels on `dora_sheet.jpg` and the sheet music on `elisabet_sheet.jpg` are garbled. Ignore them. Dóra is about 5 ft 4 in.
 
 ## UI
 
@@ -147,3 +172,40 @@ The folder has no apostrophe, because Arx Cloud can't open a folder with one in 
 - **Lamps at Kovar & Sons:** gas, per GDD §6. Ignore the electric-style pendants in `kovar_embalming_room.jpg` and `kovar_basement_lab.jpg`.
 - **The Kovar building:** `kovar_exterior_gable_garage.jpg` replaces the three-storey corner, at the same spot on the street: two floors, the attic behind the oval window as the third, the cellar below, and the garage alongside.
 - **The final Failure's outfit:** a tattered version of the regular Failure outfit from `failures_sheet.png`, with blood stains.
+
+## Old Quarter: Captains Rest (flat sheets, added 2026-11-15)
+
+Straight-on sheets made to be projected onto models, in `New Providence Locations/Old Quarter/Captains Rest/`.
+
+| File | Shows | Original name |
+|---|---|---|
+| `captains_rest_concept.jpg` | The earlier concept: exterior, back room door, bar interior | `1793985217155.jpg` |
+| `captains_rest_front_elevation.jpg` | Street front: brick, sign board, door, small-pane windows, five sashes above | `1794776628816.jpg` |
+| `captains_rest_side_elevation.jpg` | Gable end: painted "FINE ALE - EST. 1891", cellar hatch, drainpipe | `1794776631658.jpg` |
+| `captains_rest_interior_window_wall.jpg` | Long wall opposite the bar: two windows, notices, wall lamps, wainscot | `1794776634354.jpg` |
+| `captains_rest_interior_end_walls.jpg` | Entrance wall and the curtained BACK ROOM wall, side by side | `1794776637350.jpg` |
+| `captains_rest_floor_and_ceiling.jpg` | Floorboards (left) and beamed ceiling (right) | `1794776640221.jpg` |
+| `captains_rest_furniture_sheet.jpg` | Bar counter, stools, tables, chairs, casks, crates, lamps, tankards, bottles | `1794776643186.jpg` |
+| `captains_rest_paper_notices.jpg` | Twelve printed notices and posters | `1794776646941.jpg` |
+
+Open: the wall behind the bar (back-bar shelves and mirror) has no sheet yet.
+
+## Townsfolk (`Characters and Movement/Townsfolk/`, added 2026-11-08)
+
+| File | Shows | Used for | Original name |
+|---|---|---|---|
+| `townspersons_sheet.jpg` | Labourer, seamstress, fisherman, nurse, front and back | `chr_townswoman` (the seamstress) | `1794175486994.jpg` |
+| `carriage_drivers_sheet.jpg` | Carriage drivers A and B, with face close-ups and gloves | `chr_townsman` (driver A), `chr_carter` (driver B) | `1794175491004.jpg` |
+| `children_sheet.jpg` | A labourer's boy and a factory girl | Not built yet | `1794175494470.jpg` |
+
+## Video References (`Video References/`, complete copies taken from the owner's N20 on 2026-11-15)
+
+| File | Shows | Length | Original name |
+|---|---|---|---|
+| `la_noire_free_roam_ps5.mp4` | L.A. Noire free roam: walking, driving, traffic, crowds | 14:03 | `LA Noire PS5 - Free Roam - FreeRoamGuy (1080p).mp4` |
+| `la_noire_ign_gameplay.mp4` | L.A. Noire street footage (IGN) | 3:36 | `videoplayback (1).mp4` |
+| `new_york_1900s_street_life.mp4` | New York around 1900: harbour, Lower Broadway, Lower East Side | 1:43 | `videoplayback (3).mp4` |
+| `witcher_1_combat.mp4` | Chained sword combos, staggers | 1:11 | `The Witcher 1 Combat - Detonator Gaming (1080p).mp4` |
+| `dark_souls_2_fume_knight_boss_fight.mp4` | Boss fight: weight, dodges, stamina | 4:09 | `Dark Souls 2 Fume Knight Boss Fight (4K 60fps) - Boss Fight Database (1080p).mp4` |
+| `bloodborne_first_gameplay_trailer.mp4` | Gothic streets, lamplight, crowds with torches | 1:40 | `Bloodborne_Project_Beast_First_Gameplay_Trailer` |
+| `bloodborne_short_clip.mp4` | A ten-second Bloodborne clip | 0:10 | `World_s_First_Bloodborne_in_10_sec_bloodborne` |

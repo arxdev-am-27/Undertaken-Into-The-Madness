@@ -1,3 +1,4 @@
+import { Material } from '@babylonjs/core/Materials/material';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
@@ -15,6 +16,12 @@ function convert(source: PBRMaterial, scene: Scene): StandardMaterial {
   material.sideOrientation = source.sideOrientation;
   material.backFaceCulling = source.backFaceCulling;
   material.twoSidedLighting = !source.backFaceCulling;
+  // glTF alphaMode MASK (hair cards, brows, lashes): cut out by the texture's alpha, still drawn opaque, so depth holds.
+  if (source.transparencyMode === PBRMaterial.PBRMATERIAL_ALPHATEST && material.diffuseTexture) {
+    material.diffuseTexture.hasAlpha = true;
+    material.alphaCutOff = source.alphaCutOff;
+    material.transparencyMode = Material.MATERIAL_ALPHATEST;
+  }
   return material;
 }
 

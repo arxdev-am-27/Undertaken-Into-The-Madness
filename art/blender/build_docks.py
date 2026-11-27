@@ -32,10 +32,13 @@ def ground(e):
     # Nothing past the edge but water, except along the pier.
     e.collider((EDGE, Y0 - 4, 0), (EDGE + .5, -8.5, 3))
     e.collider((EDGE, 3.5, 0), (EDGE + .5, Y1 + 4, 3))
-    e.collider((-BACK - 10, Y0 - 4, 0), (EDGE, Y0, 6))
     e.collider((-BACK - 10, Y1, 0), (EDGE, Y1 + 4, 6))
     # Tram-gauge rails along the quay for the cargo trucks.
     e.tint = (.5, .5, .5)
+    # South, the quay road carries on past the last warehouse into the fog: Wharf Lane, up to the Old Quarter.
+    e.quad('mat_cobble', (-BACK, -76, 0), (EDGE, -76, 0), (EDGE, Y0, 0), (-BACK, Y0, 0), [(-BACK / tile, -76 / tile), (EDGE / tile, -76 / tile), (EDGE / tile, Y0 / tile), (-BACK / tile, Y0 / tile)], (0, 0, 1))
+    e.collider((-40, -80, -1), (EDGE, Y0, 0))
+    e.collider((EDGE, -80, 0), (EDGE + .5, Y0 - 4, 3))
     for x in (4.6, 6.0):
         e.quad('mat_stone', (x - .03, Y0, .006), (x + .03, Y0, .006), (x + .03, Y1, .006), (x - .03, Y1, .006), [(0, 0), (.1, 0), (.1, 8), (0, 8)], (0, 0, 1))
     e.tint = (1, 1, 1)
@@ -121,7 +124,7 @@ def build():
     pier(e)
     ship(e)
     warm, soot = (.74, .7, .68), (.56, .56, .58)
-    for y0, y1, tint, floors in ((-44, -26, warm, 3), (-26, -8, soot, 4), (-8, 12, warm, 4), (12, 30, soot, 3), (30, 44, warm, 3)):
+    for y0, y1, tint, floors in ((-76, -62, soot, 3), (-62, -44, warm, 4), (-44, -26, warm, 3), (-26, -8, soot, 4), (-8, 12, warm, 4), (12, 30, soot, 3), (30, 44, warm, 3)):
         terrace(e, -1, y0, y1, floors, 'mat_brick', 1.2, tint, door_bay=1, depth=14, face=BACK)
     # Moll's door: chalk on the planks of the third warehouse.
     e.tint = (.8, .8, .78)
@@ -145,7 +148,8 @@ def main():
     kit.reset_scene()
     e = build()
     extras = [
-        empty('SPAWN_player', (-2, -40, 0)), empty('INT_exit', (-2, -42.6, 0)),
+        empty('SPAWN_player', (-2, -40, 0)),
+        empty('SPAWN_from_blackwater_hill', (2, -54, 0)), empty('SPAWN_walk_blackwater_hill', (-7, -54, 0)),
         empty('INT_moll', (-BACK + .35, 1.4, 0)), empty('SPAWN_from_moll', (-BACK + 2, 1.4, 0)),
         empty('SPAWN_hearse', (3, -36, 0)), empty('INT_hearse', (3, -34, 0)),
         empty('SPAWN_rival', (2, 12, 0)), empty('SPAWN_bruiser', (-3, 18, 0)),

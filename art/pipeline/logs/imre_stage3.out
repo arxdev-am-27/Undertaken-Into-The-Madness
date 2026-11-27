@@ -1,0 +1,90 @@
+00:00.922  blend            | Read blend: "/mnt/arx_primary/Arx Projects/Undertaken/art/blender/chr_imre_v2_stage2.blend"
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:216: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:319: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+TRIS 42346 -> 23538 {'imre_body': 8722, 'imre_body.eyebrow001': 192, 'imre_body.eyelashes01': 368, 'imre_body.low-poly': 172, 'imre_body.shoes01': 995, 'imre_buttons': 720, 'imre_coat': 3594, 'imre_cravat': 384, 'imre_cuffs': 362, 'imre_hair': 4100, 'imre_hair_lod': 600, 'imre_shirt': 914, 'imre_shirtfront': 120, 'imre_trousers': 1667, 'imre_waistcoat': 628}
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+INFO Draco is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_meshopt_bridge.so
+14:42:11 | INFO: Starting glTF 2.0 export
+14:42:11 | INFO: Extracting primitive: base
+14:42:11 | INFO: Primitives created: 1
+14:42:11 | INFO: Extracting primitive: eyebrow001
+14:42:11 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:42:11 | INFO: Primitives created: 1
+14:42:12 | INFO: Extracting primitive: imre_coat
+14:42:12 | INFO: Primitives created: 1
+14:42:12 | INFO: Extracting primitive: low-poly
+14:42:12 | INFO: Primitives created: 1
+14:42:12 | INFO: Extracting primitive: imre_hair
+14:42:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:42:13 | INFO: Primitives created: 1
+14:42:13 | INFO: Extracting primitive: eyelashes01
+14:42:13 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:42:13 | INFO: Primitives created: 1
+14:42:47 | INFO: Finished glTF 2.0 export in 36.67326378822327 s
+05:17.131  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_front.png'
+05:21.361  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_three_quarter.png'
+05:25.733  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_side.png'
+05:30.267  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_back.png'
+05:34.295  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_head_front.png'
+05:38.520  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_head_three_quarter.png'
+05:42.536  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_head_side.png'
+05:46.669  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_pose_walk.png'
+05:50.686  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_pose_walk_side.png'
+
+Info: Saved as "chr_imre_v2.blend"
+14:43:25 | INFO: Starting glTF 2.0 export
+14:43:25 | INFO: Extracting primitive: base
+14:43:25 | INFO: Primitives created: 1
+14:43:25 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+14:43:25 | INFO: Extracting primitive: eyebrow001
+14:43:25 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:43:25 | INFO: Primitives created: 1
+14:43:25 | WARNING: Mesh imre_coat is not valid, and may be exported wrongly
+14:43:25 | INFO: Extracting primitive: imre_coat
+14:43:25 | INFO: Primitives created: 1
+14:43:25 | INFO: Extracting primitive: low-poly
+14:43:25 | INFO: Primitives created: 1
+14:43:25 | INFO: Extracting primitive: imre_hair_lod
+14:43:26 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:43:26 | INFO: Primitives created: 1
+14:43:26 | INFO: Extracting primitive: eyelashes01
+14:43:26 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:43:26 | INFO: Primitives created: 1
+14:44:00 | INFO: Finished glTF 2.0 export in 34.90151524543762 s
+06:29.499  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_lod6k_front.png'
+06:33.040  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_lod6k_three_quarter.png'
+06:36.467  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_lod6k_side.png'
+06:39.904  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_lod6k_back.png'
+06:43.306  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_lod6k_head_front.png'
+06:46.782  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_lod6k_head_three_quarter.png'
+06:50.313  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_lod6k_head_side.png'
+06:53.871  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_lod6k_pose_walk.png'
+06:57.253  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_imre_v2_lod6k_pose_walk_side.png'
+
+DONE hero 22938 lod 5798
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit

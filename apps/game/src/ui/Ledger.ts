@@ -10,6 +10,7 @@ import type { SaveManager } from '../save/SaveManager';
 import { Panel } from './Panel';
 import { errandNotes } from '../systems/Errands';
 import { useTonic } from './TradeScreen';
+import { MAX_LEVEL, PRACTICE_NAMES, PRACTISED, levelFor, practice, progressFor } from '../systems/Practice';
 
 const LABELS: Record<string, string> = { auto_a: 'Autosave', auto_b: 'Autosave', slot_1: 'Slot 1', slot_2: 'Slot 2', slot_3: 'Slot 3' };
 
@@ -64,6 +65,7 @@ export class Ledger extends Panel {
     if (state.soiled > 0) this.note(state.soiled > 1 ? 'There is blood on your clothes. Change at the attic wardrobe before the Hill sees you.' : 'Grave dirt on your clothes. Change at the attic wardrobe before the Hill sees you.');
     for (const specimen of state.specimens) this.note(`In the cellar: ${specimen.name}${specimen.preserved ? ', embalmed' : ''}.`);
     for (const line of errandNotes(state)) this.note(line);
+    this.practice();
     const tonics = state.inventory.filter((item) => item === 'tonic').length;
     if (tonics) this.button(`Take a nerve tonic (${tonics})`, () => {
       useTonic(state, this.bus);
@@ -106,6 +108,28 @@ export class Ledger extends Panel {
     this.button('Import save', () => this.importFile(atDesk), true, tools);
     this.sheet.append(tools);
     this.closeButton();
+  }
+
+  /** What he's got better at by doing it: a level and a bar for each. */
+  private practice(): void {
+    const book = practice(this.state);
+    const list = document.createElement('div');
+    list.className = 'practice-list';
+    for (const skill of PRACTISED) {
+      const level = levelFor(book[skill]);
+      const row = document.createElement('div');
+      row.className = 'practice-row';
+      const name = document.createElement('span');
+      name.textContent = `${PRACTICE_NAMES[skill]} ${level}${level >= MAX_LEVEL ? ' (mastered)' : ''}`;
+      const bar = document.createElement('span');
+      bar.className = 'practice-bar';
+      const fill = document.createElement('span');
+      fill.style.width = `${Math.round(progressFor(book[skill]) * 100)}%`;
+      bar.append(fill);
+      row.append(name, bar);
+      list.append(row);
+    }
+    this.sheet.append(list);
   }
 
   private async exportNewest(slot: string): Promise<void> {

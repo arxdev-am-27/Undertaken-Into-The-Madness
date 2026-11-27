@@ -1,0 +1,23 @@
+{"ts": 1794840180.861, "event": "scene03_set_built", "seconds": 0.94, "books": 590, "objects": 128}
+{"ts": 1794840282.813, "event": "scene03_frame_time", "seconds": 101.95, "engine": "eevee", "seconds_per_frame": 101.9, "resolution": "1920x1080", "samples": 64, "device": "CPU"}
+{"ts": 1794840362.448, "event": "scene03_frame_time", "seconds": 79.64, "engine": "cycles", "seconds_per_frame": 79.5, "resolution": "1920x1080", "samples": 128, "device": "CPU"}
+{"ts": 1794840387.436, "event": "scene03_set_built", "seconds": 0.92, "books": 590, "objects": 128}
+{"ts": 1794840454.38, "event": "scene03_frame_time", "seconds": 66.94, "engine": "cycles", "seconds_per_frame": 66.9, "resolution": "1920x1080", "samples": 64, "device": "CPU"}
+{"ts": 1794840476.125, "event": "scene03_set_built", "seconds": 0.91, "books": 590, "objects": 128}
+{"ts": 1794840542.067, "event": "scene03_frame_time", "seconds": 65.94, "engine": "cycles", "seconds_per_frame": 65.9, "resolution": "1920x1080", "samples": 64, "device": "CPU"}
+{"ts": 1794840552.925, "event": "scene03_set_built", "seconds": 0.92, "books": 590, "objects": 128}
+{"ts": 1794848410.36, "event": "scene03_shot", "seconds": 7857.4, "engine": "cycles", "frames": 120, "scale": 100}
+{"ts": 1794848432, "event": "scene03_video", "file": "art/film/renders/scene03_test_pushin.mp4", "frames": 120, "fps": 24, "codec": "h264 crf17", "seconds_per_frame_avg": 65.5, "peak_cpu_c": 62, "delivered": "/mnt/arx_primary/users/Anderson_Marcano/undertaken_scene03_test_pushin.mp4"}
+{"ts": 1794848453.3, "event": "scene03_set_built", "seconds": 0.94, "books": 590, "objects": 128}
+{"ts": 1794848910.34, "event": "scene03_set_built", "seconds": 0.91, "books": 590, "objects": 128}
+{"ts": 1794849412.099, "event": "scene03_set_built", "seconds": 0.93, "books": 590, "objects": 128}
+{"ts": 1794849456.763, "event": "scene03_set_built", "seconds": 0.92, "books": 590, "objects": 128}
+{"ts": 1794857296.274, "event": "scene03_shot", "seconds": 7839.5, "engine": "cycles", "frames": 120, "scale": 100}
+{"ts": 1794857313, "event": "scene03_video", "version": 2, "change": "coat weights fixed (unweighted verts filled, no arm weights on torso front)", "frames": 120, "render_wall_s": 7774, "peak_cpu_c": 62, "files": ["art/film/renders/scene03_test_pushin.mp4", "art/film/renders/scene03_coat_fix_compare.mp4"], "delivered": "/mnt/arx_primary/users/Anderson_Marcano"}
+{"step": "lineup_video", "file": "art/blender/review/prologue_cast_lineup.mp4", "cast": "halmos,racz,imre,matthias,elisabet,margit,dora", "engine": "EEVEE CPU 16 samples 1280x720, idle clip, 360 turn 11 s"}
+{"step": "lineup_video", "file": "art/blender/review/prologue_cast_lineup.mp4", "cast": "halmos,racz,imre,matthias,elisabet,margit,dora", "engine": "EEVEE CPU 16 samples 1280x720, idle clip, 360 turn 11 s"}
+{"ts": 1795795658.666, "event": "scene03_blocking", "seconds": 3.64, "shots": 9, "frames": 1250, "cast": ["anselm", "dora", "imre", "racz", "margit"]}
+{"ts": 1795795759.939, "event": "scene03_blocking", "seconds": 3.85, "shots": 9, "frames": 1250, "cast": ["anselm", "dora", "imre", "racz", "margit"]}
+{"ts": 1795795817.822, "event": "scene03_blocking", "seconds": 3.83, "shots": 9, "frames": 1250, "cast": ["anselm", "dora", "imre", "racz", "margit"]}
+{"ts": 1795795820.827, "event": "scene03_preview", "seconds": 3, "frames": 1, "engine": "cycles cpu 16spp oidn 640x360"}
+{"ts": 1795795853.699, "event": "scene03_blocking", "seconds": 4.07, "shots": 9, "frames": 1250, "cast": ["anselm", "dora", "imre", "racz", "margit"]}

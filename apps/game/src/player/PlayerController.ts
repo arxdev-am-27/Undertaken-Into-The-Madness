@@ -1,3 +1,4 @@
+import { XP } from '../systems/Practice';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder';
@@ -84,6 +85,10 @@ export class PlayerController implements GameSystem {
   crouched = false;
   /** The body in the sack slows everything down. */
   carrying = false;
+  private lastSwing = 0;
+  /** Practice: a carrier who has done it before walks faster under the load. */
+  carryFactor = 1;
+  private carried = 0;
   /** A clip held while working, such as digging. Work ends when the player moves. */
   task: string | null = null;
   lanternOpen = true;
@@ -185,13 +190,18 @@ export class PlayerController implements GameSystem {
 
     const sin = Math.sin(this.cameraYaw);
     const cos = Math.cos(this.cameraYaw);
-    const targetSpeed = amount > 0 ? (sprint ? player.sprintSpeed : player.walkSpeed * amount * (blocking ? player.guardSpeed : 1) * (this.crouched ? stealth.crouchSpeed : 1) * (this.carrying ? stealth.carrySpeed : 1)) : 0;
+    const targetSpeed = amount > 0 ? (sprint ? player.sprintSpeed : player.walkSpeed * amount * (blocking ? player.guardSpeed : 1) * (this.crouched ? stealth.crouchSpeed : 1) * (this.carrying ? Math.min(1, stealth.carrySpeed * this.carryFactor) : 1)) : 0;
     const scale = amount > 0 ? targetSpeed / amount : 0;
     const targetX = (moveX * cos + moveY * sin) * scale;
     const targetZ = (-moveX * sin + moveY * cos) * scale;
 
     const wasDodging = this.dodge.kind !== null;
-    this.dodge.update(dt, dodge && !dead && !this.carrying, moveX * cos + moveY * sin, -moveX * sin + moveY * cos, this.heading, () => actor.beginDodge());
+    this.dodge.update(dt, dodge && !dead && !this.carrying, moveX * cos + moveY * sin, -moveX * sin + moveY * cos, this.heading, () => {
+      const rolled = actor.beginDodge();
+      // A roll in the middle of a fight teaches more than one on an empty street.
+      if (rolled) this.bus.emit('practice:gain', { skill: 'agility', amount: this.armed ? XP.dodge : 1 });
+      return rolled;
+    });
     if (wasDodging && !this.dodge.kind) actor.endDodge();
     if (this.dodge.started) {
       this.bus.emit('sound', { id: this.dodge.kind === 'forward' ? 'roll' : 'swing_light', volume: 0.7 });
@@ -226,6 +236,13 @@ export class PlayerController implements GameSystem {
 
     if (sprint && this.speed > player.walkSpeed) actor.stamina.drain(rules.sprintPerSecond * (this.hooded ? stealth.hood.sprintDrain : 1) * dt);
     this.footsteps(dt);
+    if (this.carrying) {
+      this.carried += this.speed * dt;
+      if (this.carried >= 2) {
+        this.bus.emit('practice:gain', { skill: 'carrying', amount: this.carried * XP.carryMetre });
+        this.carried = 0;
+      }
+    }
 
     actor.x = motor.x;
     actor.z = motor.z;
@@ -237,7 +254,7 @@ export class PlayerController implements GameSystem {
     if (dead && !this.wasDead) {
       this.wasDead = true;
       this.bus.emit('sound', { id: 'body_fall' });
-      this.bus.emit('game:over', { reason: 'mission_failed', detail: 'death' });
+      this.bus.emit('player:fell', {});
     }
     if (actor.health.value <= 0 && actor.state !== 'dead') actor.die();
     this.bus.emit('player:stats', {
@@ -286,7 +303,9 @@ export class PlayerController implements GameSystem {
     const fighting = combatClip(this.actor);
     if (fighting) {
       this.clip = fighting.name;
-      this.model?.play(fighting.name, fighting.loop, fighting.speed);
+      const fresh = fighting.swing !== undefined && fighting.swing !== this.lastSwing;
+      if (fighting.swing !== undefined) this.lastSwing = fighting.swing;
+      this.model?.play(fighting.name, fighting.loop, fighting.speed, fresh);
       return;
     }
     if (this.dodge.kind) {

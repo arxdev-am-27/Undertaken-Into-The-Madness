@@ -46,8 +46,9 @@ export async function buildKovarParlor(scene: Scene, assets: AssetManager, manif
       new Threshold(point('INT_hall'), 0.9, (bus) => bus.emit('location:travel', { to: 'kovar_house', quiet: true })),
       new Threshold(point('INT_cellar_door'), 0.75, (bus) => bus.emit('location:travel', { to: 'kovar_house', entry: 'cellar', quiet: true }), () => (state.flags.includes('cellar_key') ? null : { title: 'Bolted', line: 'Tobias keeps the key on his watch chain. He has stopped mentioning the stairs.' })),
       new Curios('kovar_parlor'),
-      new Station('work_tobias', { ...tobias, x: tobias.x + 1.2 }, () => 'Ask Tobias for work', (bus) => bus.emit('screen:open', { id: 'jobs', detail: 'tobias' })),
-      new Station('talk_tobias', tobias, () => 'Speak to Tobias', (bus) => bus.emit('talk', { who: 'tobias' })),
+      // One box for Tobias: talk first, then work.
+      new Station('talk_tobias', tobias, () => 'Talk', (bus) => bus.emit('talk', { who: 'tobias' }), 'Tobias'),
+      new Station('work_tobias', tobias, () => 'Ask for work', (bus) => bus.emit('screen:open', { id: 'jobs', detail: 'tobias' }), 'Tobias'),
       new Station('talk_prosper', visitor, (now) => (wants(now, 'use:talk_prosper') ? 'Speak to the visitor' : prosperIn(now) ? 'Speak to Mr. Prosper' : null), (bus, now) => {
         if (wants(now, 'use:talk_prosper')) return;
         bus.emit('talk', { who: 'prosper' });

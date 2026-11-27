@@ -32,7 +32,7 @@ export function newGameState(contentVersion: string, nightSeed: number): GameSta
     missions: {},
     story: { mission: 'a_poor_welcome', step: 0 },
     flags: [],
-    hearse: { charge: 1, hidden: false, cargo: false, at: 'home' },
+    hearse: { charge: 1, hidden: false, cargo: false, at: 'home', plugged: true },
     vehicle: 'hearse',
     garage: [],
     soiled: 0,

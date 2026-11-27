@@ -10,6 +10,7 @@ const ENDINGS: Record<GameEvents['game:over']['reason'], { title: string; line: 
 const DETAILS: Record<string, { title: string; line: string }> = {
   specimen_lost: { title: 'The sack was lost', line: 'Dr. Wren does not take excuses, and the bill doesn\'t either.' },
   caught: { title: 'Taken', line: 'A constable\'s hand on his collar, and nothing left to explain it with.' },
+  murder: { title: 'Taken', line: 'They found the watchman where he fell. By first light there were constables at the door of Kovar & Sons, and Inspector Hale on the stair asking for the nephew.' },
   deadline: { title: 'Too late', line: 'The day came and went, and Anselm had nothing to show for it.' },
 };
 

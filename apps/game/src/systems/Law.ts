@@ -12,11 +12,26 @@ export const lawData = z.object({
   arrest: z.object({ level: z.number(), evidence: z.number() }),
   watchedFrom: z.number(),
   searchPerLevel: z.number(),
+  /** Dollars, for breaking curfew and trespassing: what being taken by the watch costs instead of the game. */
+  fine: z.number(),
 }).parse(lawJson);
+
+/** Men who arrest rather than kill: beaten by one of them, Anselm wakes up fined, not dead. */
+export const LAWFUL = new Set(['watchman', 'constable']);
+
+/** Taken by the watch: the fine, the sack left behind, and the talk. Returns what was paid. */
+export function takenByTheWatch(state: GameState): number {
+  const paid = Math.min(state.money, lawData.fine);
+  state.money -= paid;
+  state.carrying = null;
+  state.flags = state.flags.filter((flag) => flag !== 'alarm_raised');
+  raise(state, 'st_ambrose', 'caught', state.hooded);
+  return paid;
+}
 
 export const DISTRICTS: readonly District[] = ['old_quarter', 'st_ambrose', 'college_hill', 'docks'];
 
-const WHERE: Record<string, District> = { old_quarter: 'old_quarter', kovar_parlor: 'old_quarter', kovar_house: 'old_quarter', st_ambrose: 'st_ambrose', ashcombe: 'college_hill', college_hill: 'college_hill', ashcombe_mansion: 'college_hill', docks: 'docks', moll_warehouse: 'docks', city_roads: 'old_quarter' };
+const WHERE: Record<string, District> = { old_quarter: 'old_quarter', kovar_parlor: 'old_quarter', kovar_house: 'old_quarter', st_ambrose: 'st_ambrose', ashcombe: 'college_hill', college_hill: 'college_hill', ashcombe_mansion: 'college_hill', docks: 'docks', moll_warehouse: 'docks', blackwater_hill: 'college_hill', ashworth_grounds: 'st_ambrose' };
 
 export const districtOf = (location: string): District => WHERE[location] ?? 'old_quarter';
 
@@ -50,8 +65,19 @@ export function shedHood(state: GameState, district: District): number {
   return shed;
 }
 
-export function leaveEvidence(state: GameState, type: string, district: District, hooded: boolean): void {
-  state.evidence.push({ id: `ev_${state.evidence.length + 1}`, type, district, discovered: false, hooded });
+export function leaveEvidence(state: GameState, type: string, district: District, hooded: boolean, kind?: string): void {
+  state.evidence.push({ id: `ev_${state.evidence.length + 1}`, type, district, discovered: false, hooded, ...(kind ? { kind } : {}) });
+}
+
+/** The body of a watchman or constable left in the open: found at first light, and traced to the shop. */
+export function openMurder(state: GameState): boolean {
+  return state.evidence.some((item) => item.type === 'body' && !item.discovered && !item.concealed && (item.kind === 'watchman' || item.kind === 'constable'));
+}
+
+/** Dragged out of sight: when it's found, no one can say when, or who. */
+export function concealBody(state: GameState, kind: string): void {
+  const body = [...state.evidence].reverse().find((item) => item.type === 'body' && item.kind === kind && !item.concealed);
+  if (body) body.concealed = true;
 }
 
 /** Suspicion fades with quiet days. Evidence doesn't fade: it waits to be found, and finding it raises Suspicion. */
@@ -75,7 +101,8 @@ export function dawn(state: GameState, random: () => number): number {
 /** Hale needs both: belief and proof. */
 export function arrestDue(state: GameState): boolean {
   const { level, evidence } = lawData.arrest;
-  return worstLevel(state) >= level && state.evidence.filter((item) => item.discovered).length >= evidence;
+  // A hidden body, found, is a mystery: it raises Suspicion but proves nothing against anyone.
+  return worstLevel(state) >= level && state.evidence.filter((item) => item.discovered && !item.concealed).length >= evidence;
 }
 
 /** Whether a constable's check finds the body. No one searches a hearse at first: it takes more than Suspected for a man to lift the floor. */

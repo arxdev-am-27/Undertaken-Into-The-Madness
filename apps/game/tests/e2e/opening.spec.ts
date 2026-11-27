@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { nextFrames, player } from './helpers';
+import { nextFrames, player, pick } from './helpers';
 
 const budget = { drawCalls: 150 * 1.1, triangles: 150_000 * 1.1 };
 
@@ -34,6 +34,7 @@ test('the opening plays, skips into the parlor, and the door leads to the street
   await page.keyboard.up('KeyW');
   await expect(page.locator('.prompt')).toContainText('Step outside', { timeout: 15_000 });
   await page.keyboard.press('KeyE');
+  await pick(page, 'Step outside');
   await page.waitForFunction(() => window.__undertaken!.state() === 'old_quarter', undefined, { timeout: 60_000 });
 
   await expect.poll(async () => (await player(page)).grounded, { timeout: 15_000 }).toBe(true);

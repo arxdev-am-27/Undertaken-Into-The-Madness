@@ -1,112 +1,116 @@
 {
-  "worth": 16,
-  "missed": 12,
-  "papers": {
-    "identify": [
-      {
-        "prompt": "The bone that forms the point of the elbow.",
-        "options": [
-          "The olecranon of the ulna",
-          "The head of the radius",
-          "The medial epicondyle"
-        ],
-        "answer": 0
-      },
-      {
-        "prompt": "The muscle that draws the arm away from the side.",
-        "options": [
-          "Pectoralis major",
-          "Deltoid",
-          "Biceps brachii"
-        ],
-        "answer": 1
-      },
-      {
-        "prompt": "The nerve that runs behind the medial epicondyle.",
-        "options": [
-          "Radial",
-          "Median",
-          "Ulnar"
-        ],
-        "answer": 2
-      },
-      {
-        "prompt": "The great vein that returns blood from the leg, along its inner side.",
-        "options": [
-          "The great saphenous",
-          "The femoral artery",
-          "The popliteal"
-        ],
-        "answer": 0
-      }
+ "worth": 16,
+ "missed": 12,
+ "papers": {
+  "identify": [
+   {
+    "prompt": "The bone that forms the point of the elbow.",
+    "options": [
+     "The olecranon of the ulna",
+     "The head of the radius",
+     "The medial epicondyle"
     ],
-    "dissect": [
-      {
-        "prompt": "Open the front of the forearm. Put the layers in order, outermost first.",
-        "steps": [
-          "Skin",
-          "Superficial fascia",
-          "Deep fascia",
-          "Flexor muscles"
-        ]
-      },
-      {
-        "prompt": "Open the abdominal wall at the midline. Put the layers in order, outermost first.",
-        "steps": [
-          "Skin",
-          "Fat and fascia",
-          "Linea alba",
-          "Peritoneum"
-        ]
-      },
-      {
-        "prompt": "Reach the brain through the crown. Put the layers in order, outermost first.",
-        "steps": [
-          "Scalp",
-          "Skull",
-          "Dura mater",
-          "Pia mater"
-        ]
-      }
+    "answer": 0
+   },
+   {
+    "prompt": "The muscle that draws the arm away from the side.",
+    "options": [
+     "Pectoralis major",
+     "Deltoid",
+     "Biceps brachii"
     ],
-    "diagnose": [
-      {
-        "prompt": "A stoker, thirty. Sudden crushing pain in the chest, grey skin, cold sweat, dead within the hour.",
-        "options": [
-          "Coronary thrombosis",
-          "Typhoid",
-          "Phthisis"
-        ],
-        "answer": 0
-      },
-      {
-        "prompt": "A seamstress, twenty-four. Months of cough, blood on the handkerchief, wasted to the bone.",
-        "options": [
-          "Scarlet fever",
-          "Phthisis",
-          "Cholera"
-        ],
-        "answer": 1
-      },
-      {
-        "prompt": "A child's nurse. Rose spots on the belly, three weeks of rising fever, the Old Quarter's water.",
-        "options": [
-          "Measles",
-          "Apoplexy",
-          "Typhoid"
-        ],
-        "answer": 2
-      },
-      {
-        "prompt": "A carter, fifty. Fell in the road, one side of the face slack, breathing like a saw.",
-        "options": [
-          "Apoplexy",
-          "Lockjaw",
-          "Phthisis"
-        ],
-        "answer": 0
-      }
+    "answer": 1
+   },
+   {
+    "prompt": "The nerve that runs behind the medial epicondyle.",
+    "options": [
+     "Radial",
+     "Median",
+     "Ulnar"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "The great vein that returns blood from the leg, along its inner side.",
+    "options": [
+     "The great saphenous",
+     "The femoral artery",
+     "The popliteal"
+    ],
+    "answer": 0
+   }
+  ],
+  "dissect": [
+   {
+    "prompt": "Open the front of the forearm. Put the layers in order, outermost first.",
+    "steps": [
+     "Skin",
+     "Superficial fascia",
+     "Deep fascia",
+     "Flexor muscles"
     ]
-  },
-  "failed": 8
+   },
+   {
+    "prompt": "Open the abdominal wall at the midline. Put the layers in order, outermost first.",
+    "steps": [
+     "Skin",
+     "Fat and fascia",
+     "Linea alba",
+     "Peritoneum"
+    ]
+   },
+   {
+    "prompt": "Reach the brain through the crown. Put the layers in order, outermost first.",
+    "steps": [
+     "Scalp",
+     "Skull",
+     "Dura mater",
+     "Pia mater"
+    ]
+   }
+  ],
+  "diagnose": [
+   {
+    "prompt": "A stoker, thirty. Sudden crushing pain in the chest, grey skin, cold sweat, dead within the hour.",
+    "options": [
+     "Coronary thrombosis",
+     "Typhoid",
+     "Phthisis"
+    ],
+    "answer": 0
+   },
+   {
+    "prompt": "A seamstress, twenty-four. Months of cough, blood on the handkerchief, wasted to the bone.",
+    "options": [
+     "Scarlet fever",
+     "Phthisis",
+     "Cholera"
+    ],
+    "answer": 1
+   },
+   {
+    "prompt": "A child's nurse. Rose spots on the belly, three weeks of rising fever, the Old Quarter's water.",
+    "options": [
+     "Measles",
+     "Apoplexy",
+     "Typhoid"
+    ],
+    "answer": 2
+   },
+   {
+    "prompt": "A carter, fifty. Fell in the road, one side of the face slack, breathing like a saw.",
+    "options": [
+     "Apoplexy",
+     "Lockjaw",
+     "Phthisis"
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ "failed": 8,
+ "lecture": {
+  "right": 3,
+  "wrong": 2
+ }
 }

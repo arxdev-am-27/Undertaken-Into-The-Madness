@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { boot, goTo, nextFrames, player } from './helpers';
+import { boot, goTo, nextFrames, player, pick } from './helpers';
 
 const state = (page: import('@playwright/test').Page) => page.evaluate(() => window.__undertaken!.campaign());
 const spend = (page: import('@playwright/test').Page, action: string) => page.evaluate((id) => window.__undertaken!.emit('time:spend', id), action);
@@ -15,6 +15,7 @@ test('a full cycle: read a notice, rob the grave by night, sell by day, pay tuit
   await goTo(page, 0, -35.2, 0, -36.6);
   await expect(page.locator('.prompt')).toContainText('Enter St. Ambrose');
   await page.keyboard.press('KeyE');
+  await pick(page, 'Enter St. Ambrose');
   await expect(page.locator('.banner')).toContainText('Not by daylight');
   expect((await state(page)).location).toBe('old_quarter');
 
@@ -41,6 +42,7 @@ test('a full cycle: read a notice, rob the grave by night, sell by day, pay tuit
   await goTo(page, 0, -39.5, 0, -38.4);
   await expect(page.locator('.prompt')).toContainText('Carry the sack out');
   await page.keyboard.press('KeyE');
+  await pick(page, 'Carry the sack out');
   await arrive(page, 'old_quarter');
 
   const after = await state(page);
@@ -59,6 +61,7 @@ test('a full cycle: read a notice, rob the grave by night, sell by day, pay tuit
   await goTo(page, -2.6, -12.2, -3.9, -12.2);
   await expect(page.locator('.prompt')).toContainText('Speak to Dr. Wren');
   await page.keyboard.press('KeyE');
+  await pick(page, 'Speak to Dr. Wren');
   await page.locator('.trade .panel-row button').click();
   await expect(page.locator('.trade')).toContainText('nothing to offer');
   await page.locator('.trade .panel-close').click();
@@ -69,7 +72,9 @@ test('a full cycle: read a notice, rob the grave by night, sell by day, pay tuit
   await goTo(page, -0.3, -3.9, -0.9, -3.9);
   await expect(page.locator('.prompt')).toContainText('Pay the bursar');
   await page.keyboard.press('KeyE');
-  await expect(page.locator('.banner')).toContainText('Paid in full');
+  await pick(page, 'Pay the bursar');
+  // Notices take turns now: this one waits behind whatever was showing.
+  await expect(page.locator('.banner')).toContainText('Paid in full', { timeout: 20_000 });
   expect((await state(page)).tuitionPaid).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -83,6 +88,7 @@ test('an unpaid bill expels him, and reloading brings the save back', async ({ p
   await goTo(page, -24.6, -3, -23.4, -3);
   await expect(page.locator('.prompt')).toContainText('Sit at the desk');
   await page.keyboard.press('KeyE');
+  await pick(page, 'Sit at the desk');
   await page.locator('.ledger .panel-row', { hasText: 'Slot 1' }).first().getByRole('button', { name: 'Save here' }).click();
   await expect(page.locator('.ledger .panel-row', { hasText: 'Slot 1' }).getByRole('button', { name: 'Load' })).toBeVisible();
   await page.locator('.ledger .panel-close').click();

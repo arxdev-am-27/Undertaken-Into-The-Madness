@@ -31,7 +31,7 @@ export class ChurchyardGate implements GameSystem {
       bus.emit('sound', { id: 'gate_creak' });
       if (this.state.hearse.at === 'st_ambrose') {
         if (carrying) this.state.hearse.cargo = true;
-        bus.emit('location:travel', { to: 'city_roads' });
+        bus.emit('location:travel', { to: 'old_quarter', entry: 'ambrose_drive' });
         return;
       }
       bus.emit('night:ended', {});

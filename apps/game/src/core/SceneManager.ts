@@ -1,3 +1,5 @@
+import { buildBlackwaterHill } from '../world/Locations/BlackwaterHill';
+import { buildAshworthGrounds } from '../world/Locations/AshworthGrounds';
 import type { Engine } from '@babylonjs/core/Engines/engine';
 import type { GameState } from '@undertaken/shared';
 import { Scene } from '@babylonjs/core/scene';
@@ -10,7 +12,6 @@ import { buildCollegeHill } from '../world/Locations/CollegeHill';
 import { buildDocks } from '../world/Locations/Docks';
 import { buildMerchantsRow } from '../world/Locations/MerchantsRow';
 import { buildMollWarehouse } from '../world/Locations/MollWarehouse';
-import { buildCityRoads } from '../world/Locations/CityRoads';
 import { buildKovarHouse } from '../world/Locations/KovarHouse';
 import { buildKovarParlor } from '../world/Locations/KovarParlor';
 import { buildOldQuarter } from '../world/Locations/OldQuarter';
@@ -30,9 +31,10 @@ const builders: Record<string, LocationBuilder> = {
   college_hill: buildCollegeHill,
   ashcombe_mansion: buildAshcombeMansion,
   merchants_row: buildMerchantsRow,
+  blackwater_hill: buildBlackwaterHill,
+  ashworth_grounds: buildAshworthGrounds,
   docks: buildDocks,
   moll_warehouse: buildMollWarehouse,
-  city_roads: buildCityRoads,
   st_ambrose: buildStAmbrose,
 };
 

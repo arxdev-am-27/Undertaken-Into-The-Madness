@@ -1,4 +1,5 @@
-"""A townsman of New Providence in a short overcoat and a bowler, for the streets. A crowd model, its face from a student on the benches in ashcombe_anatomy_theater.jpg."""
+"""A townsman of New Providence, after Carriage Driver A on the owner's carriage_drivers_sheet.jpg: flat cap, dark charcoal coat,
+wool waistcoat, canvas trousers. A crowd model; his face from the sheet's close-up."""
 import os
 import sys
 
@@ -8,17 +9,17 @@ from character import Cast, build_character, portrait_map
 build_character(Cast(
     name='townsman',
     crowd_tris=2900,
-    sheet='../New Providence Locations/College Hill/Ashcombe College/ashcombe_anatomy_theater.jpg',
-    face_map=portrait_map(321, 165, 170.6, 2.6),
-    scale=1.0,
-    jaw=1.05, brow=1.15, nose=1.1,
-    coat_hem=.62,
-    style='bowler', tie='long', tame_highlight=False,
+    sheet='Townsfolk/carriage_drivers_sheet.jpg',
+    face_map=portrait_map(67.5, 263, 292.5, 15, 1),
+    scale=.97,
+    jaw=1.1, brow=1.15, nose=1.1,
+    coat_hem=.82,
+    style='flat_cap', tie='none', tame_highlight=False,
     palette={
-        'hair_dark': '#1f1813', 'hair_light': '#3d3128',
-        'coat': '#3a3430', 'coat_dark': '#221e1b', 'coat_worn': '#5b524a', 'lapel': '#2e2925', 'button': '#2b2622',
-        'vest': '#463c33', 'vest_dark': '#29231d', 'vest_line': '#5e5145',
-        'trousers': '#34302c', 'trousers_dark': '#201d1a', 'pinstripe': '#433e39', 'boot': '#1e1611', 'boot_light': '#3f2e23',
-        'tie': '#1a1412', 'tie_light': '#332824',
+        'hair_dark': '#151210', 'hair_light': '#2a2420',
+        'coat': '#2f302f', 'coat_dark': '#1b1c1b', 'coat_worn': '#4a4a46', 'lapel': '#262726', 'button': '#1e1e1c',
+        'vest': '#3a3632', 'vest_dark': '#22201d', 'vest_line': '#4d4842',
+        'trousers': '#5a5440', 'trousers_dark': '#3a3628', 'pinstripe': '#5f5946', 'boot': '#1e1611', 'boot_light': '#3f2e23',
+        'tie': '#3d4a58', 'tie_light': '#56677a',
     },
 ))

@@ -1,0 +1,83 @@
+00:00.883  blend            | Read blend: "/mnt/arx_primary/Arx Projects/Undertaken/art/blender/chr_dora_v2_stage2.blend"
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:219: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/mnt/arx_primary/Arx Projects/Undertaken/art/blender/build_human_v2_export.py:322: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+TRIS 42764 -> 27267 {'dora_body': 10536, 'dora_body.eyebrow010': 192, 'dora_body.eyelashes02': 368, 'dora_body.low-poly': 172, 'dora_body.shoes01': 996, 'dora_boots': 728, 'dora_coat': 1966, 'dora_cuffs': 199, 'dora_hair': 4746, 'dora_hair_lod': 936, 'dora_shirtfront': 2316, 'dora_waistcoat': 4112}
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+INFO Draco is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/arxcloud_dev27/.local/opt/blender-5.2.3/lib/libbf_intern_meshopt_bridge.so
+16:31:21 | INFO: Starting glTF 2.0 export
+16:31:22 | INFO: Extracting primitive: base
+16:31:22 | INFO: Primitives created: 1
+16:31:22 | INFO: Extracting primitive: eyebrow010
+16:31:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:31:22 | INFO: Primitives created: 1
+16:31:23 | INFO: Extracting primitive: dora_coat
+16:31:23 | INFO: Primitives created: 1
+16:31:23 | INFO: Extracting primitive: low-poly
+16:31:23 | INFO: Primitives created: 1
+16:31:23 | INFO: Extracting primitive: dora_hair
+16:31:24 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:31:24 | INFO: Primitives created: 1
+16:31:24 | INFO: Extracting primitive: eyelashes02
+16:31:24 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:31:24 | INFO: Primitives created: 1
+16:32:04 | INFO: Finished glTF 2.0 export in 42.4866886138916 s
+06:31.866  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_front.png'
+06:36.339  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_three_quarter.png'
+06:40.500  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_side.png'
+06:44.713  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_back.png'
+06:48.952  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_head_front.png'
+06:53.249  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_head_three_quarter.png'
+06:57.629  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_head_side.png'
+07:02.042  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_pose_walk.png'
+07:06.283  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_pose_walk_side.png'
+
+Info: Saved as "chr_dora_v2.blend"
+16:32:42 | INFO: Starting glTF 2.0 export
+16:32:43 | INFO: Extracting primitive: base
+16:32:43 | INFO: Primitives created: 1
+16:32:43 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+16:32:43 | INFO: Extracting primitive: eyebrow010
+16:32:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:32:43 | INFO: Primitives created: 1
+16:32:43 | INFO: Extracting primitive: dora_coat
+16:32:43 | INFO: Primitives created: 1
+16:32:43 | INFO: Extracting primitive: low-poly
+16:32:43 | INFO: Primitives created: 1
+16:32:43 | INFO: Extracting primitive: dora_hair_lod
+16:32:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:32:43 | INFO: Primitives created: 1
+16:32:43 | INFO: Extracting primitive: eyelashes02
+16:32:43 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:32:43 | INFO: Primitives created: 1
+16:33:23 | INFO: Finished glTF 2.0 export in 40.45706605911255 s
+07:50.580  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_lod6k_front.png'
+07:54.028  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_lod6k_three_quarter.png'
+07:57.417  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_lod6k_side.png'
+08:00.878  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_lod6k_back.png'
+08:04.360  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_lod6k_head_front.png'
+08:07.793  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_lod6k_head_three_quarter.png'
+08:11.256  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_lod6k_head_side.png'
+08:14.749  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_lod6k_pose_walk.png'
+08:18.133  render           | Saved: '/mnt/arx_primary/Arx Projects/Undertaken/art/blender/review/chr_dora_v2_lod6k_pose_walk_side.png'
+
+DONE hero 26331 lod 5799
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:35:05)
+
+Blender quit

@@ -41,3 +41,17 @@ export async function place(page: Page, x: number, y: number, z: number, yaw: nu
   await expect.poll(async () => (await player(page)).grounded, { timeout: 15_000 }).toBe(true);
   await nextFrames(page, 2);
 }
+
+/** After Use: if several offers share the place, a box lists them, and this picks the one wanted. */
+export async function pick(page: Page, offer: string): Promise<void> {
+  const button = page.locator('.dialogue-choices button', { hasText: offer });
+  if (await button.count()) await button.first().click();
+}
+
+/** At a street end the fog asks whether to go on: say yes, and wait for the next zone. */
+export async function goOn(page: Page, to: string): Promise<void> {
+  const yes = page.locator('.dialogue-choices button', { hasText: 'Go on to' });
+  await expect(yes).toBeVisible({ timeout: 30_000 });
+  await yes.click();
+  await page.waitForFunction((id) => window.__undertaken!.state() === id, to, { timeout: 60_000 });
+}

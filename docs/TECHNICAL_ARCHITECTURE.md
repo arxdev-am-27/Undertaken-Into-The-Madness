@@ -193,7 +193,7 @@ Every location ships a manifest at `public/assets/locations/<id>/manifest.json`:
 | Draw calls | ≤ 150 | ≤ 400 |
 | Triangles on screen | ≤ 150k | ≤ 500k |
 | Texture memory | ≤ 128 MB | ≤ 384 MB |
-| Location download | ≤ 15 MB | — |
+| Location download | ≤ 20 MB (first visit; shared models are cached) | — |
 
 Use instancing for gravestones, lamps, and fences, and freeze static meshes.
 

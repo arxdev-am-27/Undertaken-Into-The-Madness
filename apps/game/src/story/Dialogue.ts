@@ -97,6 +97,11 @@ export class Conversation {
     return this.wary ? [] : this.node?.choices ?? [];
   }
 
+  /** The line on screen is the last: moving on closes the conversation. */
+  get atEnd(): boolean {
+    return !this.wary && this.node !== null && !this.node.next && !(this.node.choices?.length);
+  }
+
   /** Moves on from a line with no choices. Returns what the line just left does to the world. */
   advance(): Effects | null {
     if (this.wary) {

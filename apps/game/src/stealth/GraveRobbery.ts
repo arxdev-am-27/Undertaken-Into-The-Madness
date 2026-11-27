@@ -1,3 +1,4 @@
+import { XP, factors } from '../systems/Practice';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
@@ -32,6 +33,8 @@ export interface GravePlot {
 export class GraveRobbery implements GameSystem {
   private bus!: EventBus;
   private state!: GameState;
+  /** Seconds dug since the last experience was counted. */
+  private dug = 0;
   private unsubscribe: (() => void)[] = [];
   private notice: Notice | null = null;
   private plot: GravePlot | null = null;
@@ -238,7 +241,13 @@ export class GraveRobbery implements GameSystem {
     }
 
     const filling = this.dig.stage === 'filling';
-    this.stroke = this.dig.work(dt);
+    // A practised digger moves the same earth in less time.
+    this.stroke = this.dig.work(dt * factors(this.state).dig);
+    this.dug += dt;
+    if (this.dug >= 1) {
+      this.bus.emit('practice:gain', { skill: 'digging', amount: Math.floor(this.dug) * XP.digSecond });
+      this.dug -= Math.floor(this.dug);
+    }
     this.bus.emit('work:progress', { share: this.dig.progress });
     if (this.stroke) {
       const { x, z } = player.motor;

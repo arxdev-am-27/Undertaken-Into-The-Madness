@@ -12,7 +12,8 @@ const job = z.object({
   location: z.string().optional(),
   x: z.number().optional(),
   z: z.number().optional(),
-  stop: z.object({ x: z.number(), z: z.number() }).optional(),
+  /** Where the hearse stops for a pickup: a street district, game x and z. */
+  stop: z.object({ location: z.string(), x: z.number(), z: z.number() }).optional(),
   prompt: z.string(),
   loaded: z.string().optional(),
   done: z.string(),
