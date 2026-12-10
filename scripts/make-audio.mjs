@@ -269,4 +269,4 @@ rmSync(work, { recursive: true, force: true });
 console.log(`${Object.keys(sounds).length} sounds written to ${out}`);
 
 // Recorded CC0 sounds replace the synthesized ones of the same name. Sources are in credits.json.
-for (const file of readdirSync('art/audio/cc0')) if (/\.(ogg|m4a)$/.test(file)) copyFileSync(join('art/audio/cc0', file), join('apps/game/public/assets/audio', file));
+for (const file of readdirSync('audio/cc0')) if (/\.(ogg|m4a)$/.test(file)) copyFileSync(join('audio/cc0', file), join('apps/game/public/assets/audio', file));

@@ -21,21 +21,6 @@ apps/android/capacitor-cordova-android-plugins/
 *.apk
 *.aab
 
-# Blender autosaves
-*.blend1
-
-# Blender scripts
-__pycache__/
-
-# Reference videos are large and not ours to redistribute
-art/reference/Video References/
-
-# Music not cleared for a public repo (kept locally): YouTube rips, and the 1953 Danse macabre recording,
-# public domain in France but protected in the US until 2063. The game's other tracks are CC0/PD (see credits.json).
-art/audio/*.mp3
-art/audio/pd/danse_macabre_*
+# The 1953 Danse macabre recording is public domain in France but protected in the US until 2063; kept locally only.
+# The game's other tracks are CC0/PD (see credits.json).
 apps/game/public/assets/music/music_madness.*
-
-# Generated frames and model review stills: the scripts regenerate them. Finished MP4s are kept.
-art/film/renders/**/*.png
-art/blender/review/

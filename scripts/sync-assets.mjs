@@ -1,10 +1,15 @@
 // Copies exported art into the game and writes each location's manifest, so manifests can't drift by hand.
+// The art lives in its own private repo, a sibling folder (../Undertaken Art); UNDERTAKEN_ART overrides it.
+// Without it, the exports already in public/assets are kept and only the manifests are rewritten.
 import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const exportsDir = join(root, 'art/exports');
+const artDir = process.env.UNDERTAKEN_ART ?? join(root, '..', 'Undertaken Art', 'art');
+const exportsDir = join(artDir, 'exports');
+const haveArt = existsSync(exportsDir);
+if (!haveArt) console.log(`No art repo at ${artDir}: keeping the exports already in public/assets.`);
 const assetsDir = join(root, 'apps/game/public/assets');
 const { version } = JSON.parse(await import('node:fs').then((fs) => fs.readFileSync(join(root, 'apps/game/package.json'), 'utf8')));
 
@@ -28,15 +33,17 @@ mkdirSync(join(assetsDir, 'models'), { recursive: true });
 mkdirSync(join(assetsDir, 'textures'), { recursive: true });
 
 function publish(file, folder) {
-  const source = join(exportsDir, file);
-  if (!existsSync(source)) throw new Error(`Missing export: ${file}`);
   const target = join(assetsDir, folder, file);
-  copyFileSync(source, target);
+  if (haveArt) {
+    const source = join(exportsDir, file);
+    if (!existsSync(source)) throw new Error(`Missing export: ${file}`);
+    copyFileSync(source, target);
+  } else if (!existsSync(target)) throw new Error(`Missing asset: ${file} (no art repo to copy it from)`);
   return statSync(target).size;
 }
 
 for (const [location, { models, textures, audio, shared }] of Object.entries(locations)) {
-  if (location === 'kovar_parlor' && !existsSync(join(exportsDir, models[0]))) continue;
+  if (location === 'kovar_parlor' && !existsSync(join(haveArt ? exportsDir : join(assetsDir, 'models'), models[0]))) continue;
   let sizeBytes = 0;
   for (const file of [...models, ...shared]) sizeBytes += publish(file, 'models');
   for (const file of textures) sizeBytes += publish(file, 'textures');
